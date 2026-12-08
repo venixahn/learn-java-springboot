@@ -1,44 +1,44 @@
-# learn-java-springboot
+<p align="center">
+  <img src="assets/banner.png" alt="Java & Spring Boot: a legacy giant, but still useful" width="100%">
+</p>
 
-Learning the Java language, its ecosystem, and Spring Boot, one byte-sized lesson at a time.
+<p align="center">
+  Learning <b>Java</b>, its <b>ecosystem</b>, and <b>Spring Boot</b>, one byte-sized lesson at a time.
+</p>
 
-👉 **Start here: [lectures/ROADMAP.md](lectures/ROADMAP.md)**
+---
 
-## Layout
+## 📚 Curriculum
 
-Notes and code are kept separate, matched by the same lesson name:
+| Part | Topics | Progress |
+|---|---|---|
+| **1. Core Java** | types, control flow, OOP, collections, generics, lambdas, streams | ✅ 18 / 18 |
+| **2. Ecosystem** | JVM, jar, Maven, JUnit, logging, Gradle | ⏳ 0 / 7 |
+| **3. Spring Boot** | DI, REST, config, JPA, validation, testing | ⏳ 0 / 9 |
 
-```
-lectures/                                  # 📖 markdown notes only
-├── ROADMAP.md                             # all lessons, checked off as we go
-├── 01-how-hello-world-runs.md
-├── 02-variables-and-primitive-types.md
-└── ...
-code/                                      # ☕ runnable code only
-├── 01-how-hello-world-runs/
-│   └── Main.java
-├── 02-variables-and-primitive-types/
-│   ├── Variables.java                     # the lesson's full example
-│   └── Ex1…Ex6*.java                      # exercises
-└── ...
-```
+👉 **Full lesson list: [ROADMAP](lectures/ROADMAP.md)**
 
-## Running a lesson's code
+Every lesson has short notes with diagrams, a runnable example, and exercises. All the output shown comes from real runs.
 
-From inside a lesson's code folder:
+## 🚀 Quick start
 
 ```bash
 cd code/02-variables-and-primitive-types
-javac -d out *.java        # compile everything into ./out (git-ignored)
-java -cp out Variables     # run a class by name
+javac -d out *.java
+java -cp out Variables
 ```
 
-From lesson 18 on, code uses **packages** in a `src/` tree. Those lessons show their exact commands, e.g.:
+Lessons 18 and later use packages. Each of those lessons shows its exact commands.
 
-```bash
-cd code/18-packages-imports-and-access-modifiers
-javac -d out $(find src -name "*.java")
-java -cp out com.example.shop.Main     # run by fully qualified class name
+## 🗂️ Layout
+
+```
+lectures/   📖 notes   →  NN-topic.md
+code/       ☕ code    →  NN-topic/
 ```
 
-Requires JDK 25+.
+Notes and code share the same lesson name.
+
+---
+
+<p align="center"><sub>Requires JDK 25+</sub></p>
