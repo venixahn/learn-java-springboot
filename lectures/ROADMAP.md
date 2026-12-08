@@ -5,7 +5,7 @@ Byte-sized lessons, each with code examples and diagrams. A box is checked once 
 ## Part 1 — Core Java
 
 - [x] [01 — How Hello World runs (javac, bytecode, JVM)](01-how-hello-world-runs.md)
-- [ ] 02 — Variables & primitive types
+- [x] [02 — Variables & primitive types](02-variables-and-primitive-types.md)
 - [ ] 03 — Operators & strings
 - [ ] 04 — Control flow (`if`, `switch`, loops)
 - [ ] 05 — Methods
