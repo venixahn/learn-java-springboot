@@ -1,4 +1,4 @@
-// Exercise 3: delete a semicolon and compile. Read the error carefully.
+// Exercise 3: the compiler error for a missing semicolon, and the fixed line.
 //
 // Broken version:
 //     System.out.println("Hello, Java!")

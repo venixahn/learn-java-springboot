@@ -138,9 +138,9 @@ sequenceDiagram
 
 1. **Class loading:** the JVM looks through the classpath for `Main.class`. It also loads the classes `Main` uses (`System`, `PrintStream`, `String`…) from the JDK's built-in modules.
 2. **Verification:** the bytecode is checked so it can't do anything illegal (like corrupting memory).
-3. **Execution:** the JVM looks for the exact method `public static void main(String[] args)` and calls it.
+3. **Execution:** the JVM finds the `main` method and calls it. Here that's the classic `public static void main(String[] args)`.
    - At first the bytecode is **interpreted** (one instruction at a time).
-   - Code that runs often ("hot" code) is compiled to native machine code by the **JIT (Just-In-Time) compiler**, which makes it fast. For Hello World this never kicks in, but it matters a lot for servers like Spring Boot apps.
+   - Code that runs often ("hot" code) is compiled to native machine code by the **JIT (Just-In-Time) compiler**, which makes it fast. Your `main` runs only once, so it's never JIT-compiled, but the JIT matters a lot for long-running servers like Spring Boot apps.
 4. **Exit:** when `main` finishes (and no other threads are running), the JVM shuts down.
 
 ---
@@ -151,13 +151,17 @@ sequenceDiagram
 public static void main(String[] args)
 ```
 
-| Keyword | Why it's needed |
+This is the **classic** entry point. It's the one you'll see almost everywhere, including in Spring Boot apps.
+
+| Keyword | What it does |
 |---|---|
-| `public` | The JVM is calling it from "outside", so it must be visible |
+| `public` | Visible from anywhere, including the launcher calling it from "outside" |
 | `static` | It belongs to the class itself, so the JVM can call it **without creating a `Main` object** first |
 | `void` | Returns nothing (exit codes go through `System.exit(n)` instead) |
 | `main` | The JVM looks for this exact name |
 | `String[] args` | Command-line arguments: `java -cp out Main foo bar` → `args = ["foo", "bar"]` |
+
+Java 25 relaxed these rules: `main` may also be non-`public`, non-`static`, and have no parameters. For an instance `main()` (no `static`), the launcher creates the object for you.
 
 > 🆕 Since Java 25 you can write a much shorter "compact" program. This is a complete, valid program:
 > ```java
@@ -229,7 +233,7 @@ Everything after the class name ends up in `args`. Spaces split arguments unless
 
 ### 2. Edit without recompiling: [`Ex2StaleClass.java`](../code/01-how-hello-world-runs/Ex2StaleClass.java)
 
-Run in a scratch copy: compile, change `"Version 1"` to `"Version 2"` in the source, then run again **without** `javac`:
+This transcript (from a scratch copy) compiles, changes `"Version 1"` to `"Version 2"` in the source, and runs again **without** `javac`:
 
 ```text
 $ javac -d out Ex2StaleClass.java
@@ -335,11 +339,11 @@ jshell> $5 ==> 1.4142135623730951
 jshell> |  Goodbye
 ```
 
-No class, no `main`, no `javac`. Results you don't name are saved as `$1`, `$2`, and so on. Run plain `jshell` to type interactively, and `/exit` to quit. It's great for quick experiments.
+No class, no `main`, no `javac`. Results you don't name are saved as `$1`, `$2`, and so on. The number is the snippet's ID: `int x = 10` was snippet 3, which is why the list jumps from `$2` to `$4`. Run plain `jshell` to type interactively, and `/exit` to quit. It's great for quick experiments.
 
 ## Recap
 
 - `javac` turns **source → bytecode** and catches errors early.
 - `java` starts the **JVM**, which loads, verifies, and executes bytecode, and JIT-compiles hot code.
 - `-cp` (classpath) tells the JVM **where to find classes**.
-- The entry point is `public static void main(String[] args)`.
+- The classic entry point is `public static void main(String[] args)` (Java 25 also accepts simpler forms like `void main()`).

@@ -14,7 +14,7 @@ public class Variables {
 
         System.out.println("Item:     " + item + " (grade " + grade + ")");
         System.out.println("In stock: " + inStock);
-        System.out.println("Subtotal: " + subtotal / 100 + "." + subtotal % 100);
+        System.out.println("Subtotal: " + String.format("%d.%02d", subtotal / 100, subtotal % 100));
         System.out.println("Total:    " + total / 100.0);
     }
 }

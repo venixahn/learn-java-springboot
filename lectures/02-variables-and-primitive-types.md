@@ -23,15 +23,20 @@ score = score + 5; // re-assign (now 105)
 
 But you **can't read a local variable before giving it a value**. The compiler stops you:
 
+```java
+int x;
+System.out.println(x);  // ❌ x was never given a value
+```
+
 ```text
 error: variable x might not have been initialized
 ```
 
 ```mermaid
 flowchart LR
-    A["Declare<br/><code>int score;</code>"] --> B["Assign<br/><code>score = 100;</code>"]
-    B --> C["Use<br/><code>println(score)</code>"]
-    B --> D["Re-assign<br/><code>score = 105;</code>"]
+    A["Declare<br/>int score;"] --> B["Assign<br/>score = 100;"]
+    B --> C["Use<br/>println(score)"]
+    B --> D["Re-assign<br/>score = 105;"]
     D --> C
 ```
 
@@ -45,22 +50,24 @@ The type never changes. Once `score` is an `int`, it can only ever hold `int` va
 
 | Type | Size | Range / values | Example literal |
 |---|---|---|---|
-| `byte` | 8 bit | -128 … 127 | `(byte) 10` |
-| `short` | 16 bit | -32,768 … 32,767 | `(short) 1000` |
+| `byte` | 8 bit | -128 … 127 | `10` |
+| `short` | 16 bit | -32,768 … 32,767 | `1000` |
 | **`int`** | 32 bit | about ±2.1 billion | `42`, `1_000_000` |
 | `long` | 64 bit | about ±9.2 quintillion | `3_000_000_000L` |
 | `float` | 32 bit | about 7 decimal digits of precision | `3.14f` |
 | **`double`** | 64 bit | about 15–16 decimal digits of precision | `3.14`, `1e9` |
 | **`boolean`** | — | `true` / `false` | `true` |
-| `char` | 16 bit | one UTF-16 character | `'A'`, `'\n'` |
+| `char` | 16 bit | one UTF-16 code unit (most characters; some emoji need two) | `'A'`, `'\n'` |
+
+There's no special `byte` or `short` literal: `byte b = 10;` just works, because Java accepts an `int` literal that fits in the range.
 
 ```mermaid
 flowchart TB
     P["8 primitive types"] --> N["Numbers"]
     P --> B["boolean"]
     P --> C["char<br/>(a single character, stored as a number)"]
-    N --> I["Whole numbers<br/>byte · short · <b>int</b> · long"]
-    N --> F["Decimals<br/>float · <b>double</b>"]
+    N --> I["Whole numbers<br/>byte · short · int · long"]
+    N --> F["Decimals<br/>float · double"]
 ```
 
 **Rule of thumb:** use `int` for whole numbers, `double` for decimals, and `boolean` for yes/no. Use `long` when values can exceed about 2 billion (IDs, timestamps, file sizes). You'll rarely need `byte`, `short` or `float`.
@@ -148,14 +155,14 @@ MAX_USERS = 200;  // ❌ error: cannot assign a value to final variable MAX_USER
 
 ## Type conversion
 
-### Widening: automatic and safe
+### Widening: automatic
 
-A smaller type fits into a bigger one, so Java converts it for you:
+Along these arrows Java converts for you, with no cast needed, and the value never overflows:
 
 ```mermaid
 flowchart LR
-    byte --> short --> int --> long --> float --> double
-    char --> int
+    B["byte"] --> S["short"] --> I["int"] --> L["long"] --> F["float"] --> D["double"]
+    C["char"] --> I
 ```
 
 ```java
@@ -164,12 +171,18 @@ long l = i;     // ✅ int → long, automatic
 double d = l;   // ✅ long → double, automatic
 ```
 
+One catch: going from `int` or `long` to `float` or `double` can **round off the low digits**, because a `float` only keeps about 7 digits (and `long` → `float` squeezes 64 bits into 32):
+
+```java
+System.out.println((float) 16_777_217);  // 1.6777216E7 (the last 7 became a 6)
+```
+
 ### Narrowing: you must cast explicitly
 
 Going the other way can lose information, so Java makes you say so with a **cast** `(type)`:
 
 ```java
-int i = 3.5;          // ❌ error: possible lossy conversion from double to int
+int bad = 3.5;        // ❌ error: incompatible types: possible lossy conversion from double to int
 int i = (int) 3.99;   // ✅ 3. The decimal part is chopped off, NOT rounded
 byte b = (byte) 200;  // ✅ compiles, but gives -56 (the value wraps around!)
 ```
@@ -199,7 +212,7 @@ System.out.println(big + 1);   // -2147483648 😱 no error, no warning
 flowchart LR
     A["2,147,483,646"] -->|+1| B["2,147,483,647<br/>(MAX_VALUE)"]
     B -->|+1| C["-2,147,483,648<br/>(MIN_VALUE)"]
-    C -.->|wraps around like an odometer| A
+    C -->|+1| E["-2,147,483,647<br/>…keeps counting up from here"]
 ```
 
 Fix: use `long`, or `Math.addExact(a, b)`, which throws an error on overflow instead of silently going wrong.
@@ -224,8 +237,8 @@ System.out.println(0.1 + 0.2);   // 0.30000000000000004
 
 ```java
 byte a = 1, b = 2;
-byte c = a + b;   // ❌ error: possible lossy conversion from int to byte
-int  c = a + b;   // ✅ byte + byte gives an int
+byte c = a + b;   // ❌ error: incompatible types: possible lossy conversion from int to byte
+int sum = a + b;  // ✅ byte + byte gives an int
 ```
 
 ---
@@ -275,7 +288,7 @@ public class Variables {
 
         System.out.println("Item:     " + item + " (grade " + grade + ")");
         System.out.println("In stock: " + inStock);
-        System.out.println("Subtotal: " + subtotal / 100 + "." + subtotal % 100);
+        System.out.println("Subtotal: " + String.format("%d.%02d", subtotal / 100, subtotal % 100));
         System.out.println("Total:    " + total / 100.0);
     }
 }
@@ -288,7 +301,7 @@ Subtotal: 149.97
 Total:    161.97
 ```
 
-(`%` is the remainder operator: `14997 % 100` is `97`. More operators next lesson.)
+(`%` is the remainder operator: `14997 % 100` is `97`. More operators next lesson. In `String.format`, `%02d` pads the cents to two digits, so 14905 cents prints as `149.05`, not `149.5`.)
 
 ---
 
