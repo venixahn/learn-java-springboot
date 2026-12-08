@@ -16,7 +16,7 @@ Byte-sized lessons: notes live here in `lectures/NN-topic.md`, and the matching 
 - [x] [10 — Interfaces & abstract classes](10-interfaces-and-abstract-classes.md)
 - [x] [11 — Records & enums](11-records-and-enums.md)
 - [x] [12 — Exceptions](12-exceptions.md)
-- [ ] 13 — Collections (`List`, `Set`, `Map`)
+- [x] [13 — Collections (`List`, `Set`, `Map`)](13-collections.md)
 - [ ] 14 — Generics
 - [ ] 15 — Lambdas & functional interfaces
 - [ ] 16 — Streams
