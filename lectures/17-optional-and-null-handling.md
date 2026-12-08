@@ -1,5 +1,9 @@
 # 17 — `Optional` & null handling
 
+<!-- nav -->
+[← 16 — Streams](16-streams.md) · [📋 Roadmap](ROADMAP.md) · [18 — Packages, imports & access modifiers →](18-packages-imports-and-access-modifiers.md)
+<!-- /nav -->
+
 > **Goal:** Know where `null`s come from, stop them early with the `Objects` helpers and checked constructors, and use `Optional<T>` to make "there might be no value" part of a method's return type, without the common misuses.
 
 ## The null problem
@@ -498,3 +502,9 @@ An `Optional` that is itself `null` brings the NPE straight back, and an `Option
 - `map`, `filter`, `flatMap` and `or` build chains that skip everything after the first empty result; `ifPresent`/`ifPresentOrElse` act on the value; `flatMap(Optional::stream)` drops empties in a stream.
 - Use `Optional` as a return type only: not for fields, parameters or collections, and never return `null` where an `Optional` is expected. `OptionalInt`, `OptionalLong` and `OptionalDouble` avoid boxing.
 - Repository `findById` methods return `Optional`, as Spring Data's do (lesson 31). Libraries also use `@Nullable`-style annotations for tools to check.
+
+---
+
+<!-- nav -->
+[← 16 — Streams](16-streams.md) · [📋 Roadmap](ROADMAP.md) · [18 — Packages, imports & access modifiers →](18-packages-imports-and-access-modifiers.md)
+<!-- /nav -->

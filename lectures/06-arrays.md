@@ -1,5 +1,9 @@
 # 06 — Arrays
 
+<!-- nav -->
+[← 05 — Methods](05-methods.md) · [📋 Roadmap](ROADMAP.md) · [07 — Classes & objects →](07-classes-and-objects.md)
+<!-- /nav -->
+
 > **Goal:** Store many values of one type in a single fixed-size array, loop over it, understand that an array variable is a reference, and use the `java.util.Arrays` helpers.
 
 ## What an array is
@@ -548,3 +552,9 @@ Keeping a separate `size` and doubling the capacity when full is how a growable 
 - A 2D array is an array of row arrays, and rows may differ in length (jagged).
 - `String[] args`, `split`'s result and varargs parameters are all ordinary arrays.
 - Arrays can't grow; `ArrayList` (lesson 13) can.
+
+---
+
+<!-- nav -->
+[← 05 — Methods](05-methods.md) · [📋 Roadmap](ROADMAP.md) · [07 — Classes & objects →](07-classes-and-objects.md)
+<!-- /nav -->

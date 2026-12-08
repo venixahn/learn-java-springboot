@@ -1,5 +1,9 @@
 # 09 — Inheritance & polymorphism
 
+<!-- nav -->
+[← 08 — Encapsulation, constructors & `static`](08-encapsulation-constructors-static.md) · [📋 Roadmap](ROADMAP.md) · [10 — Interfaces & abstract classes →](10-interfaces-and-abstract-classes.md)
+<!-- /nav -->
+
 > **Goal:** Build a class on top of another with `extends`, override its methods, and use one parent-type variable to work with many kinds of objects, while knowing what the compiler checks and what the JVM decides at runtime.
 
 ## Why inheritance?
@@ -564,3 +568,9 @@ horsepower: 150
 - Override `toString` for readable output. If you override `equals(Object)`, override `hashCode` too, using the same fields (why it matters: lesson 13; records do it for you: lesson 11).
 - `final` methods can't be overridden and `final` classes (like `String`) can't be extended.
 - Java has single inheritance (interfaces: lesson 10). For "has-a" relationships, prefer composition: hold the other object in a field.
+
+---
+
+<!-- nav -->
+[← 08 — Encapsulation, constructors & `static`](08-encapsulation-constructors-static.md) · [📋 Roadmap](ROADMAP.md) · [10 — Interfaces & abstract classes →](10-interfaces-and-abstract-classes.md)
+<!-- /nav -->

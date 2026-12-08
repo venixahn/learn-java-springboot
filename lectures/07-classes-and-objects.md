@@ -1,5 +1,9 @@
 # 07 — Classes & objects
 
+<!-- nav -->
+[← 06 — Arrays](06-arrays.md) · [📋 Roadmap](ROADMAP.md) · [08 — Encapsulation, constructors & `static` →](08-encapsulation-constructors-static.md)
+<!-- /nav -->
+
 > **Goal:** Define your own class with fields and instance methods, create objects with `new`, understand that a variable holds a reference to an object, and know what `null`, `this`, `toString()`, `==`/`equals` and garbage collection mean for objects.
 
 ## A class is a blueprint, an object is an instance
@@ -551,3 +555,9 @@ Only the latest `Blob` is reachable at any moment, so the GC keeps freeing the o
 - `println(obj)` calls `toString()`: the default is `ClassName@hash`, so write your own. The default `equals` is the same as `==`.
 - `new Item[4]` makes four `null` references, not four objects; copying the array shares the objects.
 - Unreachable objects are collected by the garbage collector automatically, at a time the JVM chooses.
+
+---
+
+<!-- nav -->
+[← 06 — Arrays](06-arrays.md) · [📋 Roadmap](ROADMAP.md) · [08 — Encapsulation, constructors & `static` →](08-encapsulation-constructors-static.md)
+<!-- /nav -->

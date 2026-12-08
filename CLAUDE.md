@@ -25,6 +25,7 @@ Follow the existing lessons (e.g. `lectures/03-operators-and-strings.md`):
    - Start with a short intro and a ```bash block (`cd code/NN-topic`, `javac -d out *.java`, `java -cp out …`).
    - Then, for each exercise: a `### N. Title: [link]` heading, a ```text block of the **real captured output**, and 1–2 sentences on what it shows.
 5. `## Recap` as a bullet list.
+6. Prev/next navigation bars at the top and bottom. Don't write them by hand: after ticking the lesson in the ROADMAP, run `python3 tools/update-nav.py`, which refreshes every lesson (so the previous lesson's "next" link updates too).
 
 ## Rules
 

@@ -1,5 +1,9 @@
 # 11 — Records & enums
 
+<!-- nav -->
+[← 10 — Interfaces & abstract classes](10-interfaces-and-abstract-classes.md) · [📋 Roadmap](ROADMAP.md) · [12 — Exceptions →](12-exceptions.md)
+<!-- /nav -->
+
 > **Goal:** Replace hand-written data classes with one-line **records**, model a fixed set of choices with **enums**, and combine records with a `sealed` interface so that a `switch` can check every case at compile time.
 
 ## Records: data classes in one line
@@ -549,3 +553,9 @@ voucher SPRING10 -> fee 10
 - Enums can have fields, a (private) constructor and methods, and a constant can override a method in its own body. Store names or fields, not ordinals.
 - A switch expression over an enum, or over a `sealed` type, is exhaustive without a `default`; a missing case is a compile error.
 - A `sealed interface` plus records, with a switch over **record patterns** like `case Circle(double r) ->`, lets the compiler check that every kind of data is handled.
+
+---
+
+<!-- nav -->
+[← 10 — Interfaces & abstract classes](10-interfaces-and-abstract-classes.md) · [📋 Roadmap](ROADMAP.md) · [12 — Exceptions →](12-exceptions.md)
+<!-- /nav -->

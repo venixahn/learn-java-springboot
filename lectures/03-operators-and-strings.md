@@ -1,5 +1,9 @@
 # 03 — Operators & Strings
 
+<!-- nav -->
+[← 02 — Variables & primitive types](02-variables-and-primitive-types.md) · [📋 Roadmap](ROADMAP.md) · [04 — Control flow (`if`, `switch`, loops) →](04-control-flow.md)
+<!-- /nav -->
+
 > **Goal:** Calculate and compare values with Java's operators, and work with text using `String`, its methods, and `StringBuilder`, without falling into the `==` trap.
 
 ## Arithmetic operators
@@ -759,3 +763,9 @@ Math.pow(2, 10) = 1024.0, Math.round(2.5) = 3
 - Strings are **immutable**: methods return new strings. `+` joins text left to right.
 - Compare strings with **`.equals()`**, never `==`. The string pool makes `==` only sometimes true.
 - Use `formatted()`/`String.format` for layout, text blocks for multi-line text, and `StringBuilder` for building strings piece by piece.
+
+---
+
+<!-- nav -->
+[← 02 — Variables & primitive types](02-variables-and-primitive-types.md) · [📋 Roadmap](ROADMAP.md) · [04 — Control flow (`if`, `switch`, loops) →](04-control-flow.md)
+<!-- /nav -->

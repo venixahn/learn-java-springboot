@@ -1,5 +1,9 @@
 # 04 — Control Flow (`if`, `switch`, loops)
 
+<!-- nav -->
+[← 03 — Operators & strings](03-operators-and-strings.md) · [📋 Roadmap](ROADMAP.md) · [05 — Methods →](05-methods.md)
+<!-- /nav -->
+
 > **Goal:** Make a program choose between paths with `if` and `switch`, repeat work with `while`, `do-while` and `for`, and steer loops with `break` and `continue`, while avoiding the classic traps (dangling `else`, fall-through, off-by-one).
 
 So far every program ran top to bottom, one line after another. **Control flow** statements change that: they pick which lines run, and how many times. Everything in this lesson stays inside `main`; splitting code into methods is lesson 05.
@@ -549,3 +553,9 @@ A variable declared before the loop survives it; the loop's own `i` doesn't. A v
 - `while` checks first (0+ passes), `do-while` checks last (1+ passes), `for` packs init/condition/update into one line, and the enhanced `for` visits each element.
 - `break` leaves a loop, `continue` skips to the next pass, and a **label** lets either one target an outer loop.
 - Watch for **off-by-one** errors (start at `0`, loop while `i < length`). A variable's **scope** ends at the `}` of its block. A `for` loop's variable doesn't exist after the loop.
+
+---
+
+<!-- nav -->
+[← 03 — Operators & strings](03-operators-and-strings.md) · [📋 Roadmap](ROADMAP.md) · [05 — Methods →](05-methods.md)
+<!-- /nav -->

@@ -1,5 +1,9 @@
 # 08 — Encapsulation, constructors & `static`
 
+<!-- nav -->
+[← 07 — Classes & objects](07-classes-and-objects.md) · [📋 Roadmap](ROADMAP.md) · [09 — Inheritance & polymorphism →](09-inheritance-and-polymorphism.md)
+<!-- /nav -->
+
 > **Goal:** Build objects that are valid from the moment they're created, hide their fields behind methods so no one can break them, make some of them immutable, and know when something belongs to the class (`static`) instead of to each object.
 
 ## Constructors
@@ -559,3 +563,9 @@ The static parts run once, only when `Robot` is first used (after `main` has sta
 - A `static` method has no `this`, so it can't use instance fields directly. Call static members with the class name.
 - `static final` makes a constant (`UPPER_SNAKE_CASE`); a utility class like `Math` has only static members and a private constructor.
 - Initialization order: static parts once per class; then for each `new`: defaults, field initializers, constructor body.
+
+---
+
+<!-- nav -->
+[← 07 — Classes & objects](07-classes-and-objects.md) · [📋 Roadmap](ROADMAP.md) · [09 — Inheritance & polymorphism →](09-inheritance-and-polymorphism.md)
+<!-- /nav -->

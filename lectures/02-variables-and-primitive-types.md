@@ -1,5 +1,9 @@
 # 02 — Variables & Primitive Types
 
+<!-- nav -->
+[← 01 — How Hello World runs (javac, bytecode, JVM)](01-how-hello-world-runs.md) · [📋 Roadmap](ROADMAP.md) · [03 — Operators & strings →](03-operators-and-strings.md)
+<!-- /nav -->
+
 > **Goal:** Store values in variables, know Java's 8 primitive types, and avoid the classic traps (overflow, integer division, lossy casts).
 
 ## What is a variable?
@@ -410,3 +414,9 @@ Every `char` is a 16-bit number, so `'A' + 2` is just `65 + 2 = 67`, which is `'
 - `var` infers the type at compile time; `final` makes a variable assign-once.
 - Widening conversions are automatic; narrowing needs a **cast** and may lose data.
 - Watch out for **overflow**, **integer division**, and **floating-point imprecision**.
+
+---
+
+<!-- nav -->
+[← 01 — How Hello World runs (javac, bytecode, JVM)](01-how-hello-world-runs.md) · [📋 Roadmap](ROADMAP.md) · [03 — Operators & strings →](03-operators-and-strings.md)
+<!-- /nav -->

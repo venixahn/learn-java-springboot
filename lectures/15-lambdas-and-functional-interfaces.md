@@ -1,5 +1,9 @@
 # 15 — Lambdas & functional interfaces
 
+<!-- nav -->
+[← 14 — Generics](14-generics.md) · [📋 Roadmap](ROADMAP.md) · [16 — Streams →](16-streams.md)
+<!-- /nav -->
+
 > **Goal:** Pass behaviour around as a value: write **lambdas** and **method references**, know where their type comes from, use the ready-made interfaces in `java.util.function`, and put them to work on collections and in methods that take or return functions.
 
 ## From an anonymous class to a lambda
@@ -546,3 +550,9 @@ adder.apply(2).apply(5) = 7
 - Collections take lambdas: `forEach`, `removeIf`, `replaceAll`, `Map.forEach`, `computeIfAbsent`, `merge`. `Comparator.comparing(...).thenComparing(...).reversed()` builds sort orders from accessors.
 - **Higher-order functions** take or return functions; a passed lambda runs only when, and as often as, the receiving method decides.
 - Lambdas compile to a private method plus an `invokedynamic`; at run time they are ordinary objects. Streams (lesson 16) build on all of this.
+
+---
+
+<!-- nav -->
+[← 14 — Generics](14-generics.md) · [📋 Roadmap](ROADMAP.md) · [16 — Streams →](16-streams.md)
+<!-- /nav -->

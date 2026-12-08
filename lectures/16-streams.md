@@ -1,5 +1,9 @@
 # 16 — Streams
 
+<!-- nav -->
+[← 15 — Lambdas & functional interfaces](15-lambdas-and-functional-interfaces.md) · [📋 Roadmap](ROADMAP.md) · [17 — `Optional` & null handling →](17-optional-and-null-handling.md)
+<!-- /nav -->
+
 > **Goal:** Describe "what to compute" over a collection as a pipeline of lambdas (filter, map, sort, group, sum), understand that the pipeline is lazy and runs element by element, and collect the results into lists, maps and strings without the classic stream traps.
 
 ## What a stream is
@@ -547,3 +551,9 @@ A reused stream throws, `count()` skips the `peek`, and changing the source thro
 - `toList()` is unmodifiable; `Collectors.toList()`/`toSet()` promise nothing about mutability (use `toCollection` when it matters). `toMap` throws `IllegalStateException` on a duplicate key unless given a merge function. `joining` builds strings.
 - `groupingBy` builds a `HashMap` of lists (unspecified key order; pass `TreeMap::new` for sorted keys) and takes downstream collectors such as `counting()`, `mapping(...)` and `summingInt(...)`. `partitioningBy` always has keys `false` and `true`.
 - Pitfalls: a stream can be consumed only once (`IllegalStateException`); keep lambdas free of side effects (use `peek` only to debug); don't modify the source; parallel streams are not a default speed-up.
+
+---
+
+<!-- nav -->
+[← 15 — Lambdas & functional interfaces](15-lambdas-and-functional-interfaces.md) · [📋 Roadmap](ROADMAP.md) · [17 — `Optional` & null handling →](17-optional-and-null-handling.md)
+<!-- /nav -->

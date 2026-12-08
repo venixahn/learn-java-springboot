@@ -1,5 +1,9 @@
 # 12 — Exceptions
 
+<!-- nav -->
+[← 11 — Records & enums](11-records-and-enums.md) · [📋 Roadmap](ROADMAP.md) · [13 — Collections (`List`, `Set`, `Map`) →](13-collections.md)
+<!-- /nav -->
+
 > **Goal:** Understand what happens when an exception is thrown, read a stack trace, handle errors with `try`/`catch`/`finally` and try-with-resources, and throw and design your own exceptions, including checked vs unchecked and wrapping with a cause.
 
 ## What an exception is
@@ -549,3 +553,9 @@ The swallowing parser quietly produces a wrong total. The validating constructor
 - Custom exceptions extend `Exception` (checked) or `RuntimeException` (unchecked). When wrapping, pass the original as the cause: `new X("msg", e)`.
 - try-with-resources closes `AutoCloseable` resources automatically, in reverse order, before `catch`/`finally`; a failing `close()` becomes a suppressed exception.
 - Don't swallow exceptions, catch specific types, validate input early, and use return values only for outcomes that are normal.
+
+---
+
+<!-- nav -->
+[← 11 — Records & enums](11-records-and-enums.md) · [📋 Roadmap](ROADMAP.md) · [13 — Collections (`List`, `Set`, `Map`) →](13-collections.md)
+<!-- /nav -->

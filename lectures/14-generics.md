@@ -1,5 +1,9 @@
 # 14 — Generics
 
+<!-- nav -->
+[← 13 — Collections (`List`, `Set`, `Map`)](13-collections.md) · [📋 Roadmap](ROADMAP.md) · [15 — Lambdas & functional interfaces →](15-lambdas-and-functional-interfaces.md)
+<!-- /nav -->
+
 > **Goal:** Understand the `<...>` you've been writing since lesson 13: write your own **generic classes and methods**, restrict them with **bounds**, accept related types with **wildcards**, and know what **type erasure** means you can't do.
 
 ## The problem generics solve
@@ -554,3 +558,9 @@ Both lists are plain `ArrayList`s at run time. `instanceof List<?>` works where 
 - `List<Integer>` is **not** a `List<Number>` (generics are invariant), while `String[]` **is** an `Object[]` (arrays are covariant, and fail with `ArrayStoreException` instead).
 - Wildcards: `? extends T` to read (producer), `? super T` to write (consumer), plain `T` to do both: **PECS**.
 - **Type erasure:** type arguments exist only at compile time. So no `new T()`, no `instanceof List<String>` on an `Object`, and no primitives as type arguments: use `List<Integer>`.
+
+---
+
+<!-- nav -->
+[← 13 — Collections (`List`, `Set`, `Map`)](13-collections.md) · [📋 Roadmap](ROADMAP.md) · [15 — Lambdas & functional interfaces →](15-lambdas-and-functional-interfaces.md)
+<!-- /nav -->

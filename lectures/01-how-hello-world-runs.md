@@ -1,5 +1,9 @@
 # 01 — How Your Hello World Actually Runs
 
+<!-- nav -->
+← Start · [📋 Roadmap](ROADMAP.md) · [02 — Variables & primitive types →](02-variables-and-primitive-types.md)
+<!-- /nav -->
+
 > **Goal:** Understand what happens between writing `Main.java` and seeing `Hello, Java!` on screen.
 
 ## The code
@@ -347,3 +351,9 @@ No class, no `main`, no `javac`. Results you don't name are saved as `$1`, `$2`,
 - `java` starts the **JVM**, which loads, verifies, and executes bytecode, and JIT-compiles hot code.
 - `-cp` (classpath) tells the JVM **where to find classes**.
 - The classic entry point is `public static void main(String[] args)` (Java 25 also accepts simpler forms like `void main()`).
+
+---
+
+<!-- nav -->
+← Start · [📋 Roadmap](ROADMAP.md) · [02 — Variables & primitive types →](02-variables-and-primitive-types.md)
+<!-- /nav -->

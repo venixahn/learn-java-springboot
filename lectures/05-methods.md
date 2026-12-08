@@ -1,5 +1,9 @@
 # 05 — Methods
 
+<!-- nav -->
+[← 04 — Control flow (`if`, `switch`, loops)](04-control-flow.md) · [📋 Roadmap](ROADMAP.md) · [06 — Arrays →](06-arrays.md)
+<!-- /nav -->
+
 > **Goal:** Split a program into small, named, reusable pieces: declare and call `static` methods, pass arguments and return results, overload them, and understand how the call stack makes recursion work.
 
 ## Why methods?
@@ -558,3 +562,9 @@ Each method does one job and is named after it, so `printDayOfYear` reads almost
 - Recursion needs a base case; without one you get a `StackOverflowError`.
 - All methods here are `static` (lesson 08 explains it fully). Call your own class's methods by name, and other classes' with `ClassName.method()`, like `Math.max`.
 - Keep methods small, single-purpose and clearly named.
+
+---
+
+<!-- nav -->
+[← 04 — Control flow (`if`, `switch`, loops)](04-control-flow.md) · [📋 Roadmap](ROADMAP.md) · [06 — Arrays →](06-arrays.md)
+<!-- /nav -->

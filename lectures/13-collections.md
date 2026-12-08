@@ -1,5 +1,9 @@
 # 13 — Collections (`List`, `Set`, `Map`)
 
+<!-- nav -->
+[← 12 — Exceptions](12-exceptions.md) · [📋 Roadmap](ROADMAP.md) · [14 — Generics →](14-generics.md)
+<!-- /nav -->
+
 > **Goal:** Store groups of objects that grow and shrink, pick the right kind of collection for the job (`List`, `Set` or `Map`), and avoid the classic traps: missing `equals`/`hashCode`, `Integer` with `==`, and removing inside a loop.
 
 ## Why collections?
@@ -537,3 +541,9 @@ The for-each removes `skip-tests`, then the iterator's next `next()` throws, lea
 - Collections hold objects, so `int` is boxed to `Integer`. Compare `Integer`s with `equals`, not `==` (`128 == 128` is `false`), and beware unboxing a `null`.
 - Removing inside a for-each throws `ConcurrentModificationException`; use `Iterator.remove` or `removeIf`.
 - Sort with `Collections.sort` (natural order via `Comparable`) or `list.sort(Comparator.comparing(...))`. Use `EnumMap`/`EnumSet` for enum keys and elements.
+
+---
+
+<!-- nav -->
+[← 12 — Exceptions](12-exceptions.md) · [📋 Roadmap](ROADMAP.md) · [14 — Generics →](14-generics.md)
+<!-- /nav -->

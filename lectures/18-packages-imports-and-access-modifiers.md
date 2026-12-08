@@ -1,5 +1,9 @@
 # 18 — Packages, imports & access modifiers
 
+<!-- nav -->
+[← 17 — `Optional` & null handling](17-optional-and-null-handling.md) · [📋 Roadmap](ROADMAP.md) · 19 — JDK, JVM & classpath in depth (memory, garbage collection) (coming soon) →
+<!-- /nav -->
+
 > **Goal:** Put classes into packages, compile and run them with `-d out` and a fully qualified name, read and write every kind of `import`, and choose between `public`, `protected`, package-private and `private` on purpose.
 
 ## Why packages?
@@ -518,3 +522,9 @@ The class without a `package` line sits directly in `src/` and `out/`, has the p
 - Access levels: `public` (everyone), `protected` (package + subclasses, which in another package only through their own type), package-private (no keyword: package only), `private` (class only).
 - A top-level class is `public` (in a same-named file, at most one per file) or package-private; `private` and `protected` are only for members, including nested classes.
 - Use the smallest access that works. Package-by-feature lets package-private hide internals. Modules (`module-info.java`) add a boundary above packages.
+
+---
+
+<!-- nav -->
+[← 17 — `Optional` & null handling](17-optional-and-null-handling.md) · [📋 Roadmap](ROADMAP.md) · 19 — JDK, JVM & classpath in depth (memory, garbage collection) (coming soon) →
+<!-- /nav -->

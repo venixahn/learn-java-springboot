@@ -1,5 +1,9 @@
 # 10 — Interfaces & abstract classes
 
+<!-- nav -->
+[← 09 — Inheritance & polymorphism](09-inheritance-and-polymorphism.md) · [📋 Roadmap](ROADMAP.md) · [11 — Records & enums →](11-records-and-enums.md)
+<!-- /nav -->
+
 > **Goal:** Write classes that are only meant as a base for others (`abstract`), describe what a type *can do* with interfaces, combine several interfaces in one class, and know which of the two tools to reach for.
 
 ## Why "abstract"?
@@ -552,3 +556,9 @@ Only the three permitted classes implement `Ex7Payment`, so `fee` can treat "not
 - Interface for abilities and contracts; abstract class for related classes that share state and code; often both.
 - A **functional interface** has one abstract method (`@FunctionalInterface` checks it). Anonymous classes implement one inline; lambdas are lesson 15.
 - `sealed ... permits` limits who may implement or extend a type; each permitted type is `final`, `sealed` or `non-sealed`. Records and pattern-matching `switch` use this in lesson 11.
+
+---
+
+<!-- nav -->
+[← 09 — Inheritance & polymorphism](09-inheritance-and-polymorphism.md) · [📋 Roadmap](ROADMAP.md) · [11 — Records & enums →](11-records-and-enums.md)
+<!-- /nav -->
