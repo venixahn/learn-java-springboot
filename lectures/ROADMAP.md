@@ -1,11 +1,11 @@
 # Roadmap
 
-Byte-sized lessons, each in its own folder: a `README.md` with explanations and diagrams, plus the runnable `.java` examples and exercises. A box is checked once we've finished that lesson.
+Byte-sized lessons: notes live here in `lectures/NN-topic.md`, and the matching runnable examples and exercises live in [`code/NN-topic/`](../code/). A box is checked once we've finished that lesson.
 
 ## Part 1 — Core Java
 
-- [x] [01 — How Hello World runs (javac, bytecode, JVM)](01-how-hello-world-runs/)
-- [x] [02 — Variables & primitive types](02-variables-and-primitive-types/)
+- [x] [01 — How Hello World runs (javac, bytecode, JVM)](01-how-hello-world-runs.md)
+- [x] [02 — Variables & primitive types](02-variables-and-primitive-types.md)
 - [ ] 03 — Operators & strings
 - [ ] 04 — Control flow (`if`, `switch`, loops)
 - [ ] 05 — Methods

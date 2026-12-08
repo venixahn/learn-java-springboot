@@ -5,7 +5,7 @@
 ## The code
 
 ```java
-// Main.java  (in this folder)
+// code/01-how-hello-world-runs/Main.java
 public class Main {
     public static void main(String[] args) {
         System.out.println("Hello, Java!");
@@ -35,7 +35,7 @@ Why bother with a middle step? Bytecode is the same on every platform. You compi
 ## Step 1 — Compile with `javac`
 
 ```bash
-cd lectures/01-how-hello-world-runs   # run everything from the lesson folder
+cd code/01-how-hello-world-runs   # run everything from the lesson's code folder
 javac -d out Main.java
 ```
 
