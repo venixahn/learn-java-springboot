@@ -20,7 +20,7 @@ Byte-sized lessons: notes live here in `lectures/NN-topic.md`, and the matching 
 - [x] [14 — Generics](14-generics.md)
 - [x] [15 — Lambdas & functional interfaces](15-lambdas-and-functional-interfaces.md)
 - [ ] 16 — Streams
-- [ ] 17 — `Optional` & null handling
+- [x] [17 — `Optional` & null handling](17-optional-and-null-handling.md)
 - [ ] 18 — Packages, imports & access modifiers
 
 ## Part 2 — Ecosystem
