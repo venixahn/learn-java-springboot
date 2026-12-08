@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.png" alt="Java & Spring Boot: a legacy giant, but still useful" width="100%">
+  <img src="assets/banner.jpg" alt="Java & Spring Boot: a legacy giant, but still useful" width="100%">
 </p>
 
 <p align="center">
@@ -22,10 +22,12 @@ Every lesson has short notes with diagrams, a runnable example, and exercises. A
 
 ## 🚀 Quick start
 
+Run the very first program, Hello World:
+
 ```bash
-cd code/02-variables-and-primitive-types
-javac -d out *.java
-java -cp out Variables
+cd code/01-how-hello-world-runs
+javac -d out Main.java     # compile: Main.java -> out/Main.class
+java -cp out Main          # run: Hello, Java!
 ```
 
 Lessons 18 and later use packages. Each of those lessons shows its exact commands.
