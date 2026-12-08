@@ -292,22 +292,101 @@ Total:    161.97
 
 ---
 
-## Try it yourself
+## Exercises
 
-Create `src/Variables.java` and experiment:
-
-1. Declare one variable of each of the 8 primitive types and print them all.
-2. Print `Long.MAX_VALUE + 1`. What do you expect? What do you get?
-3. Compute the average of `5`, `6` and `8` and get `6.333…`, not `6`. (Hint: integer division trap.)
-4. Try `int x = 10L;`, read the compiler error, then fix it with a cast.
-5. Use `var` for three variables, then try to assign a value of a different type to one of them.
-6. Print `(int) '가'` or any non-English character. Characters are just numbers!
-
-Compile and run:
+All exercise code is in [`exercises/02-variables/`](../exercises/02-variables/). Compile and run them all:
 
 ```bash
-javac -d out src/Variables.java && java -cp out Variables
+javac -d out/02 exercises/02-variables/*.java
+java -cp out/02 Ex1AllPrimitives   # ...and so on for each class
 ```
+
+### 1. One of each primitive: [`Ex1AllPrimitives.java`](../exercises/02-variables/Ex1AllPrimitives.java)
+
+```text
+byte:    100
+short:   30000
+int:     2000000000
+long:    9000000000
+float:   3.14
+double:  3.141592653589793
+boolean: true
+char:    J
+```
+
+### 2. `Long.MAX_VALUE + 1`: [`Ex2LongOverflow.java`](../exercises/02-variables/Ex2LongOverflow.java)
+
+```text
+Long.MAX_VALUE     = 9223372036854775807
+Long.MAX_VALUE + 1 = -9223372036854775808
+Long.MIN_VALUE     = -9223372036854775808
+Math.addExact      -> java.lang.ArithmeticException: long overflow
+```
+
+`long` overflows exactly like `int`, just later. `Math.addExact` turns the silent bug into a loud error.
+
+### 3. Average of 5, 6, 8: [`Ex3Average.java`](../exercises/02-variables/Ex3Average.java)
+
+```text
+(a + b + c) / 3          -> 6
+double = (a + b + c) / 3 -> 6.0
+(a + b + c) / 3.0        -> 6.333333333333333
+(double) (a + b + c) / 3 -> 6.333333333333333
+```
+
+The second line is the sneaky one. Storing the result in a `double` doesn't help, because the division already happened between two `int`s. Make one side a `double` **before** dividing.
+
+### 4. Fixing `int x = 10L;`: [`Ex4NarrowingCast.java`](../exercises/02-variables/Ex4NarrowingCast.java)
+
+The broken line gives this compiler error:
+
+```text
+error: incompatible types: possible lossy conversion from long to int
+```
+
+After fixing it with a cast:
+
+```text
+x = 10
+(int) 5_000_000_000L = 705032704  <- data lost!
+Math.toIntExact      -> java.lang.ArithmeticException: integer overflow
+```
+
+A cast tells the compiler "trust me". If the value doesn't fit, you get garbage. `Math.toIntExact` checks for you.
+
+### 5. `var` keeps its type: [`Ex5VarFixedType.java`](../exercises/02-variables/Ex5VarFixedType.java)
+
+Assigning a `String` to a `var` that holds a `double`:
+
+```text
+error: incompatible types: String cannot be converted to double
+```
+
+The working version:
+
+```text
+count is Integer
+total is Long
+price is Double
+count = 20, price = 5.0
+```
+
+(It prints `Integer` rather than `int` because we wrapped each value in an object to ask its type. That's the wrapper-class sneak peek in action.)
+
+### 6. Characters are numbers: [`Ex6CharsAreNumbers.java`](../exercises/02-variables/Ex6CharsAreNumbers.java)
+
+```text
+'A' = 65  (hex 0x41)
+'a' = 97  (hex 0x61)
+'0' = 48  (hex 0x30)
+' ' = 32  (hex 0x20)
+'中' = 20013  (hex 0x4e2d)
+'€' = 8364  (hex 0x20ac)
+中
+C
+```
+
+Every `char` is a 16-bit number, so `'A' + 2` is just `65 + 2 = 67`, which is `'C'`. Note that the digit `'0'` is **48**, not 0!
 
 ## Recap
 
