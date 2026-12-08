@@ -18,7 +18,8 @@ This repo is a beginner's path through core Java, the Java ecosystem, and Spring
 Follow the existing lessons (e.g. `lectures/03-operators-and-strings.md`):
 
 1. Title line `# NN — Title` and a one-line `> **Goal:**`.
-2. Byte-sized sections with short code snippets, tables, and **several mermaid diagrams**.
+2. Byte-sized sections with short code snippets, tables, and **several mermaid diagrams** (usually 4–7; each must earn its place).
+   **Target length: about 400–550 lines.** Prefer one sharp example over three similar ones, and let the exercises carry the extra depth.
 3. One full example that links to its file, with its real output.
 4. `## Exercises`:
    - Start with a short intro and a ```bash block (`cd code/NN-topic`, `javac -d out *.java`, `java -cp out …`).

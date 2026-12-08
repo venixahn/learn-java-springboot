@@ -9,7 +9,7 @@ Byte-sized lessons: notes live here in `lectures/NN-topic.md`, and the matching 
 - [x] [03 — Operators & strings](03-operators-and-strings.md)
 - [ ] 04 — Control flow (`if`, `switch`, loops)
 - [ ] 05 — Methods
-- [ ] 06 — Arrays
+- [x] [06 — Arrays](06-arrays.md)
 - [ ] 07 — Classes & objects
 - [ ] 08 — Encapsulation, constructors & `static`
 - [ ] 09 — Inheritance & polymorphism
