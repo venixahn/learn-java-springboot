@@ -102,6 +102,7 @@ switch (day) {
 }
 // Saturday
 // Sunday
+```
 
 With colon labels, `switch` jumps to the matching `case` and then keeps going **through the following cases** until it hits a `break` (or the end of the switch). This is **fall-through**. Here `case 6` had no `break`, so `Sunday` printed too. `default` runs when no case matches. Forgotten `break`s are a classic bug; stacking empty cases so they share code is the one common deliberate use ([Exercise 2](#2-fall-through-in-a-classic-switch-ex2fallthroughjava)).
 
@@ -148,6 +149,7 @@ int code = switch (cmd) {
 System.out.println(code);
 // stopping...
 // 0
+```
 
 Without the `yield`, the block ends without a value:
 
