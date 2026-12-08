@@ -13,7 +13,7 @@ Byte-sized lessons: notes live here in `lectures/NN-topic.md`, and the matching 
 - [x] [07 — Classes & objects](07-classes-and-objects.md)
 - [x] [08 — Encapsulation, constructors & `static`](08-encapsulation-constructors-static.md)
 - [x] [09 — Inheritance & polymorphism](09-inheritance-and-polymorphism.md)
-- [ ] 10 — Interfaces & abstract classes
+- [x] [10 — Interfaces & abstract classes](10-interfaces-and-abstract-classes.md)
 - [x] [11 — Records & enums](11-records-and-enums.md)
 - [ ] 12 — Exceptions
 - [ ] 13 — Collections (`List`, `Set`, `Map`)
