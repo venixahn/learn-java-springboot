@@ -102,7 +102,7 @@ flowchart LR
         s["s = ➜ (reference)"]
     end
     subgraph Heap["Heap (objects)"]
-        obj["String object<br/>&quot;hello&quot;"]
+        obj["String object<br/>#quot;hello#quot;"]
     end
     s --> obj
 ```
