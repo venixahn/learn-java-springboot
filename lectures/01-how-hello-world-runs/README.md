@@ -5,7 +5,7 @@
 ## The code
 
 ```java
-// src/Main.java
+// Main.java  (in this folder)
 public class Main {
     public static void main(String[] args) {
         System.out.println("Hello, Java!");
@@ -35,21 +35,22 @@ Why bother with a middle step? Bytecode is the same on every platform. You compi
 ## Step 1 — Compile with `javac`
 
 ```bash
-javac -d out src/Main.java
+cd lectures/01-how-hello-world-runs   # run everything from the lesson folder
+javac -d out Main.java
 ```
 
 | Part | Meaning |
 |---|---|
 | `javac` | The Java **c**ompiler (ships with the JDK) |
 | `-d out` | Put the generated `.class` files in the `out/` directory |
-| `src/Main.java` | The source file to compile |
+| `Main.java` | The source file to compile |
 
 Result: `out/Main.class`.
 
 `javac` also **checks your code**. Typos, wrong types, and missing semicolons are caught here, *before* anything runs:
 
 ```text
-src/Main.java:3: error: ';' expected
+Main.java:3: error: ';' expected
         System.out.println("Hello, Java!")
                                           ^
 ```
@@ -161,7 +162,7 @@ public static void main(String[] args)
 For single-file programs you can skip the separate `javac` step:
 
 ```bash
-java src/Main.java
+java Main.java
 ```
 
 This compiles **in memory** and runs it immediately. No `.class` file is written. It's handy for experiments, but real projects use a build tool (Maven or Gradle), which runs `javac` for you across hundreds of files. That's coming in a later lesson.
