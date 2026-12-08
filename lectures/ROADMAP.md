@@ -11,7 +11,7 @@ Byte-sized lessons: notes live here in `lectures/NN-topic.md`, and the matching 
 - [x] [05 — Methods](05-methods.md)
 - [x] [06 — Arrays](06-arrays.md)
 - [ ] 07 — Classes & objects
-- [ ] 08 — Encapsulation, constructors & `static`
+- [x] [08 — Encapsulation, constructors & `static`](08-encapsulation-constructors-static.md)
 - [ ] 09 — Inheritance & polymorphism
 - [ ] 10 — Interfaces & abstract classes
 - [ ] 11 — Records & enums
