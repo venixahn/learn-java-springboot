@@ -15,7 +15,7 @@ Byte-sized lessons: notes live here in `lectures/NN-topic.md`, and the matching 
 - [x] [09 — Inheritance & polymorphism](09-inheritance-and-polymorphism.md)
 - [x] [10 — Interfaces & abstract classes](10-interfaces-and-abstract-classes.md)
 - [x] [11 — Records & enums](11-records-and-enums.md)
-- [ ] 12 — Exceptions
+- [x] [12 — Exceptions](12-exceptions.md)
 - [ ] 13 — Collections (`List`, `Set`, `Map`)
 - [ ] 14 — Generics
 - [ ] 15 — Lambdas & functional interfaces
