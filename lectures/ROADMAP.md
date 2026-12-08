@@ -8,7 +8,7 @@ Byte-sized lessons: notes live here in `lectures/NN-topic.md`, and the matching 
 - [x] [02 — Variables & primitive types](02-variables-and-primitive-types.md)
 - [x] [03 — Operators & strings](03-operators-and-strings.md)
 - [ ] 04 — Control flow (`if`, `switch`, loops)
-- [ ] 05 — Methods
+- [x] [05 — Methods](05-methods.md)
 - [x] [06 — Arrays](06-arrays.md)
 - [ ] 07 — Classes & objects
 - [ ] 08 — Encapsulation, constructors & `static`
