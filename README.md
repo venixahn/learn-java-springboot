@@ -12,13 +12,15 @@ Notes and code are kept separate, matched by the same lesson name:
 lectures/                                  # 📖 markdown notes only
 ├── ROADMAP.md                             # all lessons, checked off as we go
 ├── 01-how-hello-world-runs.md
-└── 02-variables-and-primitive-types.md
+├── 02-variables-and-primitive-types.md
+└── ...
 code/                                      # ☕ runnable code only
 ├── 01-how-hello-world-runs/
 │   └── Main.java
-└── 02-variables-and-primitive-types/
-    ├── Variables.java                     # the lesson's full example
-    └── Ex1…Ex6*.java                      # exercises
+├── 02-variables-and-primitive-types/
+│   ├── Variables.java                     # the lesson's full example
+│   └── Ex1…Ex6*.java                      # exercises
+└── ...
 ```
 
 ## Running a lesson's code

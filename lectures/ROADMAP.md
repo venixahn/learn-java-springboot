@@ -6,7 +6,7 @@ Byte-sized lessons: notes live here in `lectures/NN-topic.md`, and the matching 
 
 - [x] [01 — How Hello World runs (javac, bytecode, JVM)](01-how-hello-world-runs.md)
 - [x] [02 — Variables & primitive types](02-variables-and-primitive-types.md)
-- [ ] 03 — Operators & strings
+- [x] [03 — Operators & strings](03-operators-and-strings.md)
 - [ ] 04 — Control flow (`if`, `switch`, loops)
 - [ ] 05 — Methods
 - [ ] 06 — Arrays
