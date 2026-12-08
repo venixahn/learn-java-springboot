@@ -1,0 +1,46 @@
+# Roadmap
+
+Byte-sized lessons, each with code examples and diagrams. A box is checked once we've finished that lesson.
+
+## Part 1 — Core Java
+
+- [x] [01 — How Hello World runs (javac, bytecode, JVM)](01-how-hello-world-runs.md)
+- [ ] 02 — Variables & primitive types
+- [ ] 03 — Operators & strings
+- [ ] 04 — Control flow (`if`, `switch`, loops)
+- [ ] 05 — Methods
+- [ ] 06 — Arrays
+- [ ] 07 — Classes & objects
+- [ ] 08 — Encapsulation, constructors & `static`
+- [ ] 09 — Inheritance & polymorphism
+- [ ] 10 — Interfaces & abstract classes
+- [ ] 11 — Records & enums
+- [ ] 12 — Exceptions
+- [ ] 13 — Collections (`List`, `Set`, `Map`)
+- [ ] 14 — Generics
+- [ ] 15 — Lambdas & functional interfaces
+- [ ] 16 — Streams
+- [ ] 17 — `Optional` & null handling
+- [ ] 18 — Packages, imports & access modifiers
+
+## Part 2 — Ecosystem
+
+- [ ] 19 — JDK, JVM & classpath in depth (memory, garbage collection)
+- [ ] 20 — Packaging with `jar`
+- [ ] 21 — Why build tools? Maven basics & project layout
+- [ ] 22 — `pom.xml`, dependencies & the Maven lifecycle
+- [ ] 23 — Unit testing with JUnit 5
+- [ ] 24 — Logging (SLF4J & Logback)
+- [ ] 25 — Gradle at a glance (vs Maven)
+
+## Part 3 — Spring Boot
+
+- [ ] 26 — What Spring & Spring Boot are (Spring Initializr)
+- [ ] 27 — Inversion of Control, dependency injection & beans
+- [ ] 28 — Your first REST controller
+- [ ] 29 — Configuration (`application.properties`, profiles)
+- [ ] 30 — Layered architecture (controller → service → repository)
+- [ ] 31 — Spring Data JPA & databases
+- [ ] 32 — Validation & error handling
+- [ ] 33 — Testing Spring Boot apps
+- [ ] 34 — Next steps (security, Actuator, Docker)
