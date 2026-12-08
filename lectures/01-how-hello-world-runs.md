@@ -4,8 +4,9 @@
 
 ## The code
 
+File: [`code/01-how-hello-world-runs/Main.java`](../code/01-how-hello-world-runs/Main.java)
+
 ```java
-// code/01-how-hello-world-runs/Main.java
 public class Main {
     public static void main(String[] args) {
         System.out.println("Hello, Java!");
@@ -53,6 +54,7 @@ Result: `out/Main.class`.
 Main.java:3: error: ';' expected
         System.out.println("Hello, Java!")
                                           ^
+1 error
 ```
 
 ### Peek inside the `.class` file
@@ -61,7 +63,7 @@ It's binary, but you can look at it. Every class file starts with the "magic num
 
 ```bash
 $ xxd out/Main.class | head -1
-00000000: cafe babe 0000 0045 ...
+00000000: cafe babe 0000 0045 001d 0a00 0200 0307  .......E........
 ```
 
 `0x45` = 69, the class-file version for **Java 25**. A JVM older than 25 will refuse to run this file.
@@ -70,15 +72,24 @@ To see the actual instructions, *disassemble* it with `javap`:
 
 ```bash
 $ javap -c -cp out Main
-public static void main(java.lang.String[]);
-  Code:
-     0: getstatic     #7   // Field java/lang/System.out:Ljava/io/PrintStream;
-     3: ldc           #13  // String Hello, Java!
-     5: invokevirtual #15  // Method java/io/PrintStream.println:(Ljava/lang/String;)V
-     8: return
+Compiled from "Main.java"
+public class Main {
+  public Main();
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: return
+
+  public static void main(java.lang.String[]);
+    Code:
+         0: getstatic     #7                  // Field java/lang/System.out:Ljava/io/PrintStream;
+         3: ldc           #13                 // String Hello, Java!
+         5: invokevirtual #15                 // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+         8: return
+}
 ```
 
-Read it like this:
+Read the `main` part like this:
 
 1. `getstatic`: fetch the static field `System.out` (a `PrintStream` connected to your terminal).
 2. `ldc`: load the constant string `"Hello, Java!"`.
@@ -94,7 +105,8 @@ That's your one line of Java, expressed in JVM instructions.
 ## Step 2 — Run with `java`
 
 ```bash
-java -cp out Main
+$ java -cp out Main
+Hello, Java!
 ```
 
 | Part | Meaning |
@@ -162,7 +174,8 @@ public static void main(String[] args)
 For single-file programs you can skip the separate `javac` step:
 
 ```bash
-java Main.java
+$ java Main.java
+Hello, Java!
 ```
 
 This compiles **in memory** and runs it immediately. No `.class` file is written. It's handy for experiments, but real projects use a build tool (Maven or Gradle), which runs `javac` for you across hundreds of files. That's coming in a later lesson.
@@ -188,17 +201,141 @@ flowchart TB
 
 ---
 
-## Try it yourself
+## Exercises
 
-1. Change the message, recompile, and run it again. What happens if you run `java -cp out Main` **without** recompiling first?
-2. Print the command-line arguments:
-   ```java
-   System.out.println("You passed " + args.length + " args");
-   ```
-   Then run `java -cp out Main hello world`.
-3. Delete a semicolon and compile. Read the error message carefully.
-4. Run `javap -c -cp out Main` again after your changes and find your new string in the bytecode.
-5. Try `jshell`, the Java REPL. Type `1 + 2` or `"hi".toUpperCase()`, then `/exit` to quit.
+All code for this lesson is in [`code/01-how-hello-world-runs/`](../code/01-how-hello-world-runs/). Compile and run it from there:
+
+```bash
+cd code/01-how-hello-world-runs
+javac -d out *.java
+java -cp out Ex1Args hello world      # ...and so on for each class
+```
+
+### 1. Command-line arguments: [`Ex1Args.java`](../code/01-how-hello-world-runs/Ex1Args.java)
+
+```text
+$ java -cp out Ex1Args hello world
+You passed 2 args
+args[0] = hello
+args[1] = world
+$ java -cp out Ex1Args
+You passed 0 args
+$ java -cp out Ex1Args "hello world"
+You passed 1 args
+args[0] = hello world
+```
+
+Everything after the class name ends up in `args`. Spaces split arguments unless you put them in quotes.
+
+### 2. Edit without recompiling: [`Ex2StaleClass.java`](../code/01-how-hello-world-runs/Ex2StaleClass.java)
+
+Run in a scratch copy: compile, change `"Version 1"` to `"Version 2"` in the source, then run again **without** `javac`:
+
+```text
+$ javac -d out Ex2StaleClass.java
+$ java -cp out Ex2StaleClass
+Version 1
+$ sed -i 's/Version 1/Version 2/' Ex2StaleClass.java
+$ java -cp out Ex2StaleClass
+Version 1
+$ javac -d out Ex2StaleClass.java
+$ java -cp out Ex2StaleClass
+Version 2
+```
+
+`java -cp out` runs the old `.class` file. It never looks at your `.java` source. Forgetting to recompile is a classic "why didn't my change do anything?" moment. (`java Ex2StaleClass.java` would always compile fresh.)
+
+### 3. A missing semicolon: [`Ex3MissingSemicolon.java`](../code/01-how-hello-world-runs/Ex3MissingSemicolon.java)
+
+The broken line `System.out.println("Hello, Java!")` gives:
+
+```text
+Ex3MissingSemicolon.java:12: error: ';' expected
+        System.out.println("Hello, Java!")
+                                          ^
+1 error
+```
+
+After putting the semicolon back:
+
+```text
+Hello, Java!
+```
+
+Read errors as **file:line: message**, and the `^` points to where the compiler got stuck. Because of the error, no `.class` file was written, so there was nothing to run.
+
+### 4. Find your code in the bytecode: [`Ex4Javap.java`](../code/01-how-hello-world-runs/Ex4Javap.java)
+
+```text
+$ java -cp out Ex4Javap
+Bytecode is fun!
+5
+$ javap -c -cp out Ex4Javap
+Compiled from "Ex4Javap.java"
+public class Ex4Javap {
+  public Ex4Javap();
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: return
+
+  public static void main(java.lang.String[]);
+    Code:
+         0: getstatic     #7                  // Field java/lang/System.out:Ljava/io/PrintStream;
+         3: ldc           #13                 // String Bytecode is fun!
+         5: invokevirtual #15                 // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+         8: iconst_5
+         9: istore_1
+        10: getstatic     #7                  // Field java/lang/System.out:Ljava/io/PrintStream;
+        13: iload_1
+        14: invokevirtual #21                 // Method java/io/PrintStream.println:(I)V
+        17: return
+}
+```
+
+Your string shows up after `ldc`. There's no addition in the bytecode: `javac` already worked out `2 + 3` and stored `5` directly (`iconst_5`). Note also that this `println` takes an `(I)` (an `int`), not a `String`.
+
+### 5. A compact program: [`Ex5Compact.java`](../code/01-how-hello-world-runs/Ex5Compact.java)
+
+```text
+$ java -cp out Ex5Compact
+Hello from a compact program!
+$ javap -cp out Ex5Compact
+Compiled from "Ex5Compact.java"
+final class Ex5Compact {
+  Ex5Compact();
+  void main();
+}
+```
+
+The short form is still a normal class underneath. `javac` names it after the file and adds the constructor for you.
+
+### 6. The `jshell` REPL (no file needed)
+
+`jshell` lets you type Java and see the result right away. Here the input was piped in, so the typed lines don't show after the `jshell>` prompts:
+
+```bash
+printf '1 + 2\n"hi".toUpperCase()\nint x = 10\nx * 2\nMath.sqrt(2)\n/exit\n' | jshell
+```
+
+```text
+|  Welcome to JShell -- Version 25.0.5.1
+|  For an introduction type: /help intro
+
+jshell> $1 ==> 3
+
+jshell> $2 ==> "HI"
+
+jshell> x ==> 10
+
+jshell> $4 ==> 20
+
+jshell> $5 ==> 1.4142135623730951
+
+jshell> |  Goodbye
+```
+
+No class, no `main`, no `javac`. Results you don't name are saved as `$1`, `$2`, and so on. Run plain `jshell` to type interactively, and `/exit` to quit. It's great for quick experiments.
 
 ## Recap
 
