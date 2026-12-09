@@ -1,7 +1,7 @@
 # 20 — Reflection
 
 <!-- nav -->
-[← 19 — Annotations (built-in, custom, retention)](19-annotations.md) · [📋 Roadmap](ROADMAP.md) · 21 — Nested, inner & anonymous classes (coming soon) →
+[← 19 — Annotations (built-in, custom, retention)](19-annotations.md) · [📋 Roadmap](ROADMAP.md) · [21 — Nested, inner & anonymous classes →](21-nested-inner-and-anonymous-classes.md)
 <!-- /nav -->
 
 > **Goal:** Use the reflection API (`Class`, `Field`, `Method`, `Constructor`) to inspect classes at run time, create objects and call methods by name, read annotations, and know the limits: strong encapsulation of the JDK, missing parameter names, and the costs that make reflection a framework tool rather than an everyday one.
@@ -569,5 +569,5 @@ The typo that javac rejects in a direct call (the real error is kept in a commen
 ---
 
 <!-- nav -->
-[← 19 — Annotations (built-in, custom, retention)](19-annotations.md) · [📋 Roadmap](ROADMAP.md) · 21 — Nested, inner & anonymous classes (coming soon) →
+[← 19 — Annotations (built-in, custom, retention)](19-annotations.md) · [📋 Roadmap](ROADMAP.md) · [21 — Nested, inner & anonymous classes →](21-nested-inner-and-anonymous-classes.md)
 <!-- /nav -->
