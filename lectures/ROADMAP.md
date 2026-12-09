@@ -27,7 +27,7 @@ Byte-sized lessons: notes live here in `lectures/NN-topic.md`, and the matching 
 - [x] [21 — Nested, inner & anonymous classes](21-nested-inner-and-anonymous-classes.md)
 - [x] [22 — Dates & times (`java.time`)](22-dates-and-times.md)
 - [x] [23 — File I/O (`java.nio.file`) & console input](23-file-io-and-console-input.md)
-- [ ] 24 — Concurrency basics (threads, executors, virtual threads)
+- [x] [24 — Concurrency basics (threads, executors, virtual threads)](24-concurrency-basics.md)
 
 ## Part 2 — Ecosystem
 

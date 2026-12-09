@@ -1,7 +1,7 @@
 # 23 — File I/O & console input
 
 <!-- nav -->
-[← 22 — Dates & times (`java.time`)](22-dates-and-times.md) · [📋 Roadmap](ROADMAP.md) · 24 — Concurrency basics (threads, executors, virtual threads) (coming soon) →
+[← 22 — Dates & times (`java.time`)](22-dates-and-times.md) · [📋 Roadmap](ROADMAP.md) · [24 — Concurrency basics (threads, executors, virtual threads) →](24-concurrency-basics.md)
 <!-- /nav -->
 
 > **Goal:** Name files with `Path`, read and write them with the `Files` class (small files in one call, big files line by line), handle the `IOException`s that come back, and read what a user types on `System.in` with `Scanner` or `BufferedReader`.
@@ -558,5 +558,5 @@ readLine() returned null: 3 numbers, total 42
 ---
 
 <!-- nav -->
-[← 22 — Dates & times (`java.time`)](22-dates-and-times.md) · [📋 Roadmap](ROADMAP.md) · 24 — Concurrency basics (threads, executors, virtual threads) (coming soon) →
+[← 22 — Dates & times (`java.time`)](22-dates-and-times.md) · [📋 Roadmap](ROADMAP.md) · [24 — Concurrency basics (threads, executors, virtual threads) →](24-concurrency-basics.md)
 <!-- /nav -->
