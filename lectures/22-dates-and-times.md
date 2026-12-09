@@ -1,7 +1,7 @@
 # 22 — Dates & times (`java.time`)
 
 <!-- nav -->
-[← 21 — Nested, inner & anonymous classes](21-nested-inner-and-anonymous-classes.md) · [📋 Roadmap](ROADMAP.md) · 23 — File I/O (`java.nio.file`) & console input (coming soon) →
+[← 21 — Nested, inner & anonymous classes](21-nested-inner-and-anonymous-classes.md) · [📋 Roadmap](ROADMAP.md) · [23 — File I/O (`java.nio.file`) & console input →](23-file-io-and-console-input.md)
 <!-- /nav -->
 
 > **Goal:** Pick the right `java.time` type for a date, a time, a moment or a length of time, do date arithmetic without the classic bugs, convert between time zones correctly across daylight saving changes, and parse and format text with an explicit `Locale`.
@@ -580,5 +580,5 @@ With a fixed clock, `now(clock)` is predictable, and the clock's zone decides th
 ---
 
 <!-- nav -->
-[← 21 — Nested, inner & anonymous classes](21-nested-inner-and-anonymous-classes.md) · [📋 Roadmap](ROADMAP.md) · 23 — File I/O (`java.nio.file`) & console input (coming soon) →
+[← 21 — Nested, inner & anonymous classes](21-nested-inner-and-anonymous-classes.md) · [📋 Roadmap](ROADMAP.md) · [23 — File I/O (`java.nio.file`) & console input →](23-file-io-and-console-input.md)
 <!-- /nav -->

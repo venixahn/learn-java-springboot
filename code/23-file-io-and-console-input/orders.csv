@@ -1,0 +1,10 @@
+order_id,customer,city,item,quantity,unit_price_cents
+1001,Ada,London,Notebook,3,450
+1002,Linus,Helsinki,Pen,10,120
+1003,Wei,上海,Tea 茶,2,899
+1004,Grace,New York,Notebook,1,450
+
+1005,Ada,London,Pen,5,120
+1006,Wei,上海,Notebook,4,450
+1007,Linus,Helsinki,Tea 茶,1,899
+1008,Grace,New York,Pen,two,120
