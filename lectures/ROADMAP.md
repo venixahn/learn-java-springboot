@@ -22,25 +22,31 @@ Byte-sized lessons: notes live here in `lectures/NN-topic.md`, and the matching 
 - [x] [16 — Streams](16-streams.md)
 - [x] [17 — `Optional` & null handling](17-optional-and-null-handling.md)
 - [x] [18 — Packages, imports & access modifiers](18-packages-imports-and-access-modifiers.md)
+- [ ] 19 — Annotations (built-in, custom, retention)
+- [ ] 20 — Reflection (how frameworks read your code)
+- [ ] 21 — Nested, inner & anonymous classes
+- [ ] 22 — Dates & times (`java.time`)
+- [ ] 23 — File I/O (`java.nio.file`) & console input
+- [ ] 24 — Concurrency basics (threads, executors, virtual threads)
 
 ## Part 2 — Ecosystem
 
-- [ ] 19 — JDK, JVM & classpath in depth (memory, garbage collection)
-- [ ] 20 — Packaging with `jar`
-- [ ] 21 — Why build tools? Maven basics & project layout
-- [ ] 22 — `pom.xml`, dependencies & the Maven lifecycle
-- [ ] 23 — Unit testing with JUnit 5
-- [ ] 24 — Logging (SLF4J & Logback)
-- [ ] 25 — Gradle at a glance (vs Maven)
+- [ ] 25 — JDK, JVM & classpath in depth (memory, garbage collection)
+- [ ] 26 — Packaging with `jar`
+- [ ] 27 — Why build tools? Maven basics & project layout
+- [ ] 28 — `pom.xml`, dependencies & the Maven lifecycle
+- [ ] 29 — Unit testing with JUnit 5
+- [ ] 30 — Logging (SLF4J & Logback)
+- [ ] 31 — Gradle at a glance (vs Maven)
 
 ## Part 3 — Spring Boot
 
-- [ ] 26 — What Spring & Spring Boot are (Spring Initializr)
-- [ ] 27 — Inversion of Control, dependency injection & beans
-- [ ] 28 — Your first REST controller
-- [ ] 29 — Configuration (`application.properties`, profiles)
-- [ ] 30 — Layered architecture (controller → service → repository)
-- [ ] 31 — Spring Data JPA & databases
-- [ ] 32 — Validation & error handling
-- [ ] 33 — Testing Spring Boot apps
-- [ ] 34 — Next steps (security, Actuator, Docker)
+- [ ] 32 — What Spring & Spring Boot are (Spring Initializr)
+- [ ] 33 — Inversion of Control, dependency injection & beans
+- [ ] 34 — Your first REST controller
+- [ ] 35 — Configuration (`application.properties`, profiles)
+- [ ] 36 — Layered architecture (controller → service → repository)
+- [ ] 37 — Spring Data JPA & databases
+- [ ] 38 — Validation & error handling
+- [ ] 39 — Testing Spring Boot apps
+- [ ] 40 — Next steps (security, Actuator, Docker)

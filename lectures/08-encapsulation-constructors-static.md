@@ -298,7 +298,7 @@ flowchart TB
     C -. "shares" .-> issued
 ```
 
-The diagram shows the end of Exercise 5, where each ticket also counts its own `visits`. Each object carries its own instance fields; `issued` lives once, with the class. (Where exactly the JVM stores class data is lesson 19.)
+The diagram shows the end of Exercise 5, where each ticket also counts its own `visits`. Each object carries its own instance fields; `issued` lives once, with the class. (Where exactly the JVM stores class data is lesson 25.)
 
 | | Instance field | `static` field |
 |---|---|---|

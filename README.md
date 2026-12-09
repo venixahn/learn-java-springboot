@@ -12,7 +12,7 @@
 
 | Part | Topics | Progress |
 |---|---|---|
-| **1. Core Java** | types, control flow, OOP, collections, generics, lambdas, streams | ✅ 18 / 18 |
+| **1. Core Java** | types, OOP, collections, generics, lambdas, streams, annotations, reflection, I/O, concurrency | ⏳ 18 / 24 |
 | **2. Ecosystem** | JVM, jar, Maven, JUnit, logging, Gradle | ⏳ 0 / 7 |
 | **3. Spring Boot** | DI, REST, config, JPA, validation, testing | ⏳ 0 / 9 |
 

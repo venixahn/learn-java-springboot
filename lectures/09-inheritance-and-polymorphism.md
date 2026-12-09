@@ -237,7 +237,7 @@ Ex5Dog wrong = (Ex5Dog) fishAsPet;
 // throws java.lang.ClassCastException: class Ex5Fish cannot be cast to class Ex5Dog (Ex5Fish and Ex5Dog are in unnamed module of loader 'app')
 ```
 
-(The part in parentheses names the module and class loader; lesson 19 explains class loaders.) A cast between unrelated classes, which can **never** succeed, doesn't even compile: `String s = (String) p;` gives `error: incompatible types: Ex5Pet cannot be converted to String`.
+(The part in parentheses names the module and class loader; lesson 25 explains class loaders.) A cast between unrelated classes, which can **never** succeed, doesn't even compile: `String s = (String) p;` gives `error: incompatible types: Ex5Pet cannot be converted to String`.
 
 ### `instanceof` with pattern matching
 

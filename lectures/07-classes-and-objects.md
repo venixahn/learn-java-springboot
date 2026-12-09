@@ -355,7 +355,7 @@ flowchart LR
 - Objects that only point to *each other* (with nothing live pointing in) are still garbage; reachability is what counts, not "is anything pointing at it".
 - A reachable object is never collected. Keeping references you no longer need (for example, in a big array) is a common way a Java program runs out of memory.
 
-[Exercise 7](../code/07-classes-and-objects/Ex7Garbage.java) creates about 762 MB of data in a loop with a 32 MB heap and finishes fine, because each previous object becomes garbage. How the GC works inside is part of lesson 19.
+[Exercise 7](../code/07-classes-and-objects/Ex7Garbage.java) creates about 762 MB of data in a loop with a 32 MB heap and finishes fine, because each previous object becomes garbage. How the GC works inside is part of lesson 25.
 
 ---
 

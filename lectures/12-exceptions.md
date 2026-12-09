@@ -339,7 +339,7 @@ If you catch something, handle it properly: report it, retry, use a real default
 
 **Don't use exceptions for normal control flow.** Check `if (i < arr.length)` instead of catching `ArrayIndexOutOfBoundsException`: it is clearer and much cheaper.
 
-In a Spring Boot web application, exceptions that escape your code are turned into HTTP error responses (500 Internal Server Error by default; specific ones can map to 400 or 404, see lesson 32).
+In a Spring Boot web application, exceptions that escape your code are turned into HTTP error responses (500 Internal Server Error by default; specific ones can map to 400 or 404, see lesson 38).
 
 ---
 

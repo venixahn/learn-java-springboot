@@ -271,7 +271,7 @@ double total = Measurable.totalArea(things);    // works for anything Measurable
 List<String> names = new ArrayList<>();         // type: the List interface; object: an ArrayList
 ```
 
-The rest of the code only uses `List` methods, so switching to another kind of list later means changing one word. Spring Boot is built on the same idea: your classes depend on interfaces, and Spring supplies the implementing object at startup, which makes parts easy to swap and to test (lessons 27 and 33).
+The rest of the code only uses `List` methods, so switching to another kind of list later means changing one word. Spring Boot is built on the same idea: your classes depend on interfaces, and Spring supplies the implementing object at startup, which makes parts easy to swap and to test (lessons 33 and 39).
 
 ---
 

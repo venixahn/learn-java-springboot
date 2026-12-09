@@ -1,7 +1,7 @@
 # 18 — Packages, imports & access modifiers
 
 <!-- nav -->
-[← 17 — `Optional` & null handling](17-optional-and-null-handling.md) · [📋 Roadmap](ROADMAP.md) · 19 — JDK, JVM & classpath in depth (memory, garbage collection) (coming soon) →
+[← 17 — `Optional` & null handling](17-optional-and-null-handling.md) · [📋 Roadmap](ROADMAP.md) · 19 — Annotations (built-in, custom, retention) (coming soon) →
 <!-- /nav -->
 
 > **Goal:** Put classes into packages, compile and run them with `-d out` and a fully qualified name, read and write every kind of `import`, and choose between `public`, `protected`, package-private and `private` on purpose.
@@ -170,7 +170,7 @@ Real projects avoid it, for three reasons:
 - **No namespace.** Every project's `Main` and `Utils` would collide.
 - **No structure** for access control: everything is in one package, so package-private hides nothing.
 
-The JLS itself describes unnamed packages as a convenience for small or temporary programs. Everything from here on, including Maven projects (lesson 21) and Spring Boot (lesson 26+), uses named packages.
+The JLS itself describes unnamed packages as a convenience for small or temporary programs. Everything from here on, including Maven projects (lesson 27) and Spring Boot (lesson 32+), uses named packages.
 
 ---
 
@@ -203,7 +203,7 @@ An import is a hint for the compiler and nothing more. The compiler writes the *
 90: new           #85     // class java/util/Date
 ```
 
-`sqrt(16)` from the static import became a call to `java/lang/Math.sqrt`, and the `Date` that `java.util.*` resolved became `java/util/Date`. Importing a package loads nothing; classes are still loaded only when the program first uses them (lesson 19).
+`sqrt(16)` from the static import became a call to `java/lang/Math.sqrt`, and the `Date` that `java.util.*` resolved became `java/util/Date`. Importing a package loads nothing; classes are still loaded only when the program first uses them (lesson 25).
 
 ### Name clashes
 
@@ -359,7 +359,7 @@ Making an override *more* visible (a `protected` method overridden as `public`) 
 | helpers used by a few classes of the same package | package-private |
 | hooks meant for subclasses | `protected`, sparingly |
 
-How to cut packages: **package-by-layer** groups classes by technical role (`controller`, `service`, `repository`), and **package-by-feature** groups them by business area (`cart`, `catalog`, `payment`). Package-by-feature lets package-private hide a whole feature's internals, while package-by-layer forces almost everything to be `public`. Spring Boot projects (lesson 26+) are always split into packages, and lesson 30 shows the layered style. Maven (lesson 21) puts the source tree under `src/main/java/` instead of `src/`, with the same `com/example/...` folders below it.
+How to cut packages: **package-by-layer** groups classes by technical role (`controller`, `service`, `repository`), and **package-by-feature** groups them by business area (`cart`, `catalog`, `payment`). Package-by-feature lets package-private hide a whole feature's internals, while package-by-layer forces almost everything to be `public`. Spring Boot projects (lesson 32+) are always split into packages, and lesson 36 shows the layered style. Maven (lesson 27) puts the source tree under `src/main/java/` instead of `src/`, with the same `com/example/...` folders below it.
 
 ### Beyond packages: modules
 
@@ -526,5 +526,5 @@ The class without a `package` line sits directly in `src/` and `out/`, has the p
 ---
 
 <!-- nav -->
-[← 17 — `Optional` & null handling](17-optional-and-null-handling.md) · [📋 Roadmap](ROADMAP.md) · 19 — JDK, JVM & classpath in depth (memory, garbage collection) (coming soon) →
+[← 17 — `Optional` & null handling](17-optional-and-null-handling.md) · [📋 Roadmap](ROADMAP.md) · 19 — Annotations (built-in, custom, retention) (coming soon) →
 <!-- /nav -->

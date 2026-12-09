@@ -320,7 +320,7 @@ A small library with `Member` and `Book` records, held in maps inside a `Library
 
 - The records fail fast: their compact constructors reject a `null` name or title.
 - Fields that may be absent stay plain: `Member.email` is a `String` and `Book.borrowerId` an `Integer`, both `null` when missing. Each is wrapped on the way out by a method like `Optional<String> contactEmail()`.
-- The lookups are **repository-style**: `findBook(int id)` returns `Optional<Book>` via `Optional.ofNullable(books.get(id))`. Spring Data's `findById` does exactly this (lesson 31).
+- The lookups are **repository-style**: `findBook(int id)` returns `Optional<Book>` via `Optional.ofNullable(books.get(id))`. Spring Data's `findById` does exactly this (lesson 37).
 - `booksBorrowedBy(memberId)` returns a list, empty when there are none, and compares with `Objects.equals` because `borrowerId` may be `null`.
 
 The core is one `flatMap` chain through three lookups that can each come back empty: no such book, no borrower, or a borrower id with no member:
@@ -501,7 +501,7 @@ An `Optional` that is itself `null` brings the NPE straight back, and an `Option
 - Unwrap with `orElse` (argument always evaluated), `orElseGet` (supplier runs only if empty), or `orElseThrow` (`NoSuchElementException: No value present`, or your own exception). Avoid bare `get()`.
 - `map`, `filter`, `flatMap` and `or` build chains that skip everything after the first empty result; `ifPresent`/`ifPresentOrElse` act on the value; `flatMap(Optional::stream)` drops empties in a stream.
 - Use `Optional` as a return type only: not for fields, parameters or collections, and never return `null` where an `Optional` is expected. `OptionalInt`, `OptionalLong` and `OptionalDouble` avoid boxing.
-- Repository `findById` methods return `Optional`, as Spring Data's do (lesson 31). Libraries also use `@Nullable`-style annotations for tools to check.
+- Repository `findById` methods return `Optional`, as Spring Data's do (lesson 37). Libraries also use `@Nullable`-style annotations for tools to check.
 
 ---
 
