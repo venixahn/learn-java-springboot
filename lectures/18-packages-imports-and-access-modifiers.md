@@ -1,7 +1,7 @@
 # 18 — Packages, imports & access modifiers
 
 <!-- nav -->
-[← 17 — `Optional` & null handling](17-optional-and-null-handling.md) · [📋 Roadmap](ROADMAP.md) · 19 — Annotations (built-in, custom, retention) (coming soon) →
+[← 17 — `Optional` & null handling](17-optional-and-null-handling.md) · [📋 Roadmap](ROADMAP.md) · [19 — Annotations (built-in, custom, retention) →](19-annotations.md)
 <!-- /nav -->
 
 > **Goal:** Put classes into packages, compile and run them with `-d out` and a fully qualified name, read and write every kind of `import`, and choose between `public`, `protected`, package-private and `private` on purpose.
@@ -526,5 +526,5 @@ The class without a `package` line sits directly in `src/` and `out/`, has the p
 ---
 
 <!-- nav -->
-[← 17 — `Optional` & null handling](17-optional-and-null-handling.md) · [📋 Roadmap](ROADMAP.md) · 19 — Annotations (built-in, custom, retention) (coming soon) →
+[← 17 — `Optional` & null handling](17-optional-and-null-handling.md) · [📋 Roadmap](ROADMAP.md) · [19 — Annotations (built-in, custom, retention) →](19-annotations.md)
 <!-- /nav -->
