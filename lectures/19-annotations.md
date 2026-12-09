@@ -1,7 +1,7 @@
 # 19 — Annotations
 
 <!-- nav -->
-[← 18 — Packages, imports & access modifiers](18-packages-imports-and-access-modifiers.md) · [📋 Roadmap](ROADMAP.md) · 20 — Reflection (how frameworks read your code) (coming soon) →
+[← 18 — Packages, imports & access modifiers](18-packages-imports-and-access-modifiers.md) · [📋 Roadmap](ROADMAP.md) · [20 — Reflection (how frameworks read your code) →](20-reflection.md)
 <!-- /nav -->
 
 > **Goal:** Read and write annotations: use the built-in ones the compiler checks, declare your own with `@interface`, choose a retention and target, and understand that an annotation does nothing until the compiler, a tool or a framework reads it.
@@ -561,5 +561,5 @@ The subclass appears to carry the `@Inherited` annotation but not the other one,
 ---
 
 <!-- nav -->
-[← 18 — Packages, imports & access modifiers](18-packages-imports-and-access-modifiers.md) · [📋 Roadmap](ROADMAP.md) · 20 — Reflection (how frameworks read your code) (coming soon) →
+[← 18 — Packages, imports & access modifiers](18-packages-imports-and-access-modifiers.md) · [📋 Roadmap](ROADMAP.md) · [20 — Reflection (how frameworks read your code) →](20-reflection.md)
 <!-- /nav -->

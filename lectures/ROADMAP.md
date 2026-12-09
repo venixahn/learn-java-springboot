@@ -23,7 +23,7 @@ Byte-sized lessons: notes live here in `lectures/NN-topic.md`, and the matching 
 - [x] [17 — `Optional` & null handling](17-optional-and-null-handling.md)
 - [x] [18 — Packages, imports & access modifiers](18-packages-imports-and-access-modifiers.md)
 - [x] [19 — Annotations (built-in, custom, retention)](19-annotations.md)
-- [ ] 20 — Reflection (how frameworks read your code)
+- [x] [20 — Reflection (how frameworks read your code)](20-reflection.md)
 - [ ] 21 — Nested, inner & anonymous classes
 - [ ] 22 — Dates & times (`java.time`)
 - [ ] 23 — File I/O (`java.nio.file`) & console input
