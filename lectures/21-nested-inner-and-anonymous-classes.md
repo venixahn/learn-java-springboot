@@ -1,7 +1,7 @@
 # 21 — Nested, inner & anonymous classes
 
 <!-- nav -->
-[← 20 — Reflection (how frameworks read your code)](20-reflection.md) · [📋 Roadmap](ROADMAP.md) · 22 — Dates & times (`java.time`) (coming soon) →
+[← 20 — Reflection (how frameworks read your code)](20-reflection.md) · [📋 Roadmap](ROADMAP.md) · [22 — Dates & times (`java.time`) →](22-dates-and-times.md)
 <!-- /nav -->
 
 > **Goal:** Know the four kinds of classes declared inside other code (static nested, inner, local and anonymous), what each one can see, how it is created and compiled, and pick the right one, preferring `static` unless the outer object is really needed.
@@ -566,5 +566,5 @@ Private fields and methods are used in both directions, and the anonymous class 
 ---
 
 <!-- nav -->
-[← 20 — Reflection (how frameworks read your code)](20-reflection.md) · [📋 Roadmap](ROADMAP.md) · 22 — Dates & times (`java.time`) (coming soon) →
+[← 20 — Reflection (how frameworks read your code)](20-reflection.md) · [📋 Roadmap](ROADMAP.md) · [22 — Dates & times (`java.time`) →](22-dates-and-times.md)
 <!-- /nav -->
