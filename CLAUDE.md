@@ -4,7 +4,7 @@ This repo is a beginner's path through core Java, the Java ecosystem, and Spring
 
 ## Layout: notes and code are kept separate
 
-- `lectures/NN-topic.md` holds markdown notes only. Link to code with relative links like ``[`Ex1Foo.java`](../code/NN-topic/Ex1Foo.java)``.
+- `lectures/<part>/NN-topic.md` holds markdown notes only, in one folder per part: `part-1-core-java/` (01–24), `part-2-ecosystem/` (25–31), `part-3-spring-boot/` (32–40). Link to code with relative links like ``[`Ex1Foo.java`](../../code/NN-topic/Ex1Foo.java)``. Links to lessons in the same part are just `NN-topic.md`; to another part, `../part-…/NN-topic.md`; the roadmap is `../ROADMAP.md`. In `ROADMAP.md`, lesson links include the part folder.
 - `code/NN-topic/` holds runnable code only:
   - one or more full example programs,
   - plus exercises named `Ex1<Name>.java` … `ExN<Name>.java` (usually 5–7).
@@ -25,7 +25,7 @@ From lesson 27 on, code is built with Maven (or Gradle in lesson 31) instead of 
 
 ## Lesson notes format
 
-Follow the existing lessons (e.g. `lectures/03-operators-and-strings.md`):
+Follow the existing lessons (e.g. `lectures/part-1-core-java/03-operators-and-strings.md`):
 
 1. Title line `# NN — Title` and a one-line `> **Goal:**`.
 2. Byte-sized sections with short code snippets, tables, and **several mermaid diagrams** (usually 4–7; each must earn its place).

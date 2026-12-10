@@ -2,9 +2,11 @@
 """Add or refresh the prev/next navigation bars in every lesson.
 
 Reads the lesson order from lectures/ROADMAP.md. Ticked lessons that have a
-link get nav bars. Safe to re-run: the bars sit between <!-- nav --> markers.
+link (e.g. part-1-core-java/01-....md) get nav bars; links are made relative to
+each lesson's own folder, so they work across part folders. Safe to re-run: the bars sit between <!-- nav --> markers.
 Usage: python3 tools/update-nav.py
 """
+import os
 import re
 from pathlib import Path
 
@@ -19,16 +21,18 @@ for line in (LECTURES / "ROADMAP.md").read_text().splitlines():
         entries.append((m["title"], m["file"]) if m["file"] else (m["plain"], None))
 
 def bar(i):
+    here = os.path.dirname(entries[i][1])
+    rel = lambda target: os.path.relpath(target, here or ".")
     prev = entries[i - 1] if i > 0 else None
     nxt = entries[i + 1] if i + 1 < len(entries) else None
-    left = f"[← {prev[0]}]({prev[1]})" if prev else "← Start"
+    left = f"[← {prev[0]}]({rel(prev[1])})" if prev else "← Start"
     if nxt and nxt[1]:
-        right = f"[{nxt[0]} →]({nxt[1]})"
+        right = f"[{nxt[0]} →]({rel(nxt[1])})"
     elif nxt:
         right = f"{nxt[0]} (coming soon) →"
     else:
         right = "The end 🎉"
-    return f"<!-- nav -->\n{left} · [📋 Roadmap](ROADMAP.md) · {right}\n<!-- /nav -->\n"
+    return f"<!-- nav -->\n{left} · [📋 Roadmap]({rel('ROADMAP.md')}) · {right}\n<!-- /nav -->\n"
 
 for i, (title, file) in enumerate(entries):
     if not file:

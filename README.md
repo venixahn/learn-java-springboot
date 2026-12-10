@@ -12,9 +12,9 @@
 
 | Part | Topics | Progress |
 |---|---|---|
-| **1. Core Java** | types, OOP, collections, generics, lambdas, streams, annotations, reflection, I/O, concurrency | ✅ 24 / 24 |
-| **2. Ecosystem** | JVM, jar, Maven, JUnit, logging, Gradle | ✅ 7 / 7 |
-| **3. Spring Boot** | DI, REST, config, JPA, validation, testing | ⏳ 0 / 9 |
+| **1. [Core Java](lectures/part-1-core-java/)** | types, OOP, collections, generics, lambdas, streams, annotations, reflection, I/O, concurrency | ✅ 24 / 24 |
+| **2. [Ecosystem](lectures/part-2-ecosystem/)** | JVM, jar, Maven, JUnit, logging, Gradle | ✅ 7 / 7 |
+| **3. [Spring Boot](lectures/part-3-spring-boot/)** | DI, REST, config, JPA, validation, testing | ⏳ 0 / 9 |
 
 👉 **Full lesson list: [ROADMAP](lectures/ROADMAP.md)**
 
@@ -35,11 +35,13 @@ Lessons 18 and later use packages. Each of those lessons shows its exact command
 ## 🗂️ Layout
 
 ```
-lectures/   📖 notes   →  NN-topic.md
+lectures/   📖 notes   →  part-1-core-java/     01–24
+                          part-2-ecosystem/     25–31
+                          part-3-spring-boot/   32–40   (each: NN-topic.md)
 code/       ☕ code    →  NN-topic/
 ```
 
-Notes and code share the same lesson name.
+Notes and code share the same lesson name: `lectures/part-…/NN-topic.md` goes with `code/NN-topic/`.
 
 ---
 
