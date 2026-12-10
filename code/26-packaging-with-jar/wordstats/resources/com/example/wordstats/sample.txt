@@ -1,0 +1,4 @@
+A jar is a zip file with a manifest. The manifest says which class to run,
+which other jars to put on the class path, and which version the jar is.
+The JVM reads the jar, finds the class files inside it, and runs the main class.
+Resources ride along in the same jar, next to the class files that read them.

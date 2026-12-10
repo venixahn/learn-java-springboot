@@ -1,7 +1,7 @@
 # 25 — JDK, JVM & classpath in depth (memory, garbage collection)
 
 <!-- nav -->
-[← 24 — Concurrency basics (threads, executors, virtual threads)](24-concurrency-basics.md) · [📋 Roadmap](ROADMAP.md) · 26 — Packaging with `jar` (coming soon) →
+[← 24 — Concurrency basics (threads, executors, virtual threads)](24-concurrency-basics.md) · [📋 Roadmap](ROADMAP.md) · [26 — Packaging with `jar` →](26-packaging-with-jar.md)
 <!-- /nav -->
 
 > **Goal:** Follow a class from the classpath into the running JVM, see where its data lives (stack, heap, metaspace), watch the garbage collector free memory, and read what the JDK's own tools report about a running program.
@@ -555,5 +555,5 @@ pid 9813: done
 ---
 
 <!-- nav -->
-[← 24 — Concurrency basics (threads, executors, virtual threads)](24-concurrency-basics.md) · [📋 Roadmap](ROADMAP.md) · 26 — Packaging with `jar` (coming soon) →
+[← 24 — Concurrency basics (threads, executors, virtual threads)](24-concurrency-basics.md) · [📋 Roadmap](ROADMAP.md) · [26 — Packaging with `jar` →](26-packaging-with-jar.md)
 <!-- /nav -->
