@@ -34,7 +34,7 @@ Byte-sized lessons: notes live here in `lectures/NN-topic.md`, and the matching 
 - [x] [25 — JDK, JVM & classpath in depth (memory, garbage collection)](25-jvm-and-classpath-in-depth.md)
 - [x] [26 — Packaging with `jar`](26-packaging-with-jar.md)
 - [x] [27 — Why build tools? Maven basics & project layout](27-maven-basics-and-project-layout.md)
-- [ ] 28 — `pom.xml`, dependencies & the Maven lifecycle
+- [x] [28 — `pom.xml`, dependencies & the Maven lifecycle](28-pom-dependencies-and-lifecycle.md)
 - [ ] 29 — Unit testing with JUnit
 - [ ] 30 — Logging (SLF4J & Logback)
 - [ ] 31 — Gradle at a glance (vs Maven)

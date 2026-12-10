@@ -1,7 +1,7 @@
 # 27 — Why build tools? Maven basics & project layout
 
 <!-- nav -->
-[← 26 — Packaging with `jar`](26-packaging-with-jar.md) · [📋 Roadmap](ROADMAP.md) · 28 — `pom.xml`, dependencies & the Maven lifecycle (coming soon) →
+[← 26 — Packaging with `jar`](26-packaging-with-jar.md) · [📋 Roadmap](ROADMAP.md) · [28 — `pom.xml`, dependencies & the Maven lifecycle →](28-pom-dependencies-and-lifecycle.md)
 <!-- /nav -->
 
 > **Goal:** See what a build tool does for you, lay out a project the way Maven expects, read a minimal `pom.xml` line by line, and build, run, package and clean a project with `mvn`.
@@ -565,5 +565,5 @@ The compiler plugin noticed the removed source and deleted `Legacy.class`, but t
 ---
 
 <!-- nav -->
-[← 26 — Packaging with `jar`](26-packaging-with-jar.md) · [📋 Roadmap](ROADMAP.md) · 28 — `pom.xml`, dependencies & the Maven lifecycle (coming soon) →
+[← 26 — Packaging with `jar`](26-packaging-with-jar.md) · [📋 Roadmap](ROADMAP.md) · [28 — `pom.xml`, dependencies & the Maven lifecycle →](28-pom-dependencies-and-lifecycle.md)
 <!-- /nav -->

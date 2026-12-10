@@ -1,0 +1,6 @@
+[
+  {"author": "Alan Kay", "text": "The best way to predict the future is to invent it.", "year": 1971},
+  {"author": "Edsger Dijkstra", "text": "Simplicity is prerequisite for reliability.", "year": 1975},
+  {"author": "Grace Hopper", "text": "The most dangerous phrase is: we've always done it this way.", "year": 1976},
+  {"author": "Donald Knuth", "text": "Premature optimization is the root of all evil.", "year": 1974}
+]
