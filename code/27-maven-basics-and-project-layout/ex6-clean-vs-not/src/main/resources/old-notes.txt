@@ -1,0 +1,1 @@
+Notes that the scratch copy deletes from src/main/resources.

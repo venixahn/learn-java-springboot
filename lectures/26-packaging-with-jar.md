@@ -1,7 +1,7 @@
 # 26 — Packaging with `jar`
 
 <!-- nav -->
-[← 25 — JDK, JVM & classpath in depth (memory, garbage collection)](25-jvm-and-classpath-in-depth.md) · [📋 Roadmap](ROADMAP.md) · 27 — Why build tools? Maven basics & project layout (coming soon) →
+[← 25 — JDK, JVM & classpath in depth (memory, garbage collection)](25-jvm-and-classpath-in-depth.md) · [📋 Roadmap](ROADMAP.md) · [27 — Why build tools? Maven basics & project layout →](27-maven-basics-and-project-layout.md)
 <!-- /nav -->
 
 > **Goal:** Pack compiled classes and resources into a jar, make it runnable with `java -jar`, connect it to a library jar through its manifest, read resources and version information from inside it, and see why "fat jars" exist.
@@ -561,5 +561,5 @@ running from ex7.zip
 ---
 
 <!-- nav -->
-[← 25 — JDK, JVM & classpath in depth (memory, garbage collection)](25-jvm-and-classpath-in-depth.md) · [📋 Roadmap](ROADMAP.md) · 27 — Why build tools? Maven basics & project layout (coming soon) →
+[← 25 — JDK, JVM & classpath in depth (memory, garbage collection)](25-jvm-and-classpath-in-depth.md) · [📋 Roadmap](ROADMAP.md) · [27 — Why build tools? Maven basics & project layout →](27-maven-basics-and-project-layout.md)
 <!-- /nav -->
