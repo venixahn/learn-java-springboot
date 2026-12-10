@@ -13,6 +13,16 @@ This repo is a beginner's path through core Java, the Java ecosystem, and Spring
 - Everything in a code folder must compile together. Class names must be unique, and no file may contain a real compile error.
   - For compile-error demos, keep the broken line and the **real** javac error in a comment, and make the file itself the fixed version.
 
+### Build-tool lessons (27+)
+
+From lesson 27 on, code is built with Maven (or Gradle in lesson 31) instead of bare `javac`:
+
+- Each runnable project is its own folder with its own `pom.xml` and the standard layout (`src/main/java/...`, `src/test/java/...`). A lesson folder holds the main example project plus one small project per exercise: `code/NN-topic/<example>/`, `code/NN-topic/ex1-<name>/` … `exN-<name>/`.
+- Use a package such as `com.example.<topic>`, `groupId` `com.example`, and `<maven.compiler.release>25</maven.compiler.release>`. Pin every plugin and dependency version explicitly.
+- Run from inside the project folder (`mvn -q package`, `mvn test`, `java -jar target/....jar`). The notes show the exact commands.
+- Captured Maven output is real but may be trimmed to the relevant lines; mark trims with `...` and say so once.
+- `target/`, `build/` and `.gradle/` are git-ignored; delete them after running. Commit the Gradle wrapper (`gradlew`, `gradle/wrapper/`) so no Gradle install is needed.
+
 ## Lesson notes format
 
 Follow the existing lessons (e.g. `lectures/03-operators-and-strings.md`):
