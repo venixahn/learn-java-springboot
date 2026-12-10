@@ -399,7 +399,7 @@ Running 5 checks in PriceCalculatorChecks
 ignored (no @Check): [assertEquals, helperNotACheck]
 ```
 
-The checks run in name order (`badPercent`, `discountRoundsDown`, ...), and the label comes from `@Check("...")` when one is given. Sorting is what makes the output repeatable: `getDeclaredMethods` promises no order, and JUnit 5 likewise uses a deterministic but intentionally non-obvious order unless told otherwise. JUnit makes the same failure/error split: an assertion failure is a *failure*, any other exception an *error* in the test. It also creates a fresh test-class instance for each test method by default, so state can't leak from one check to the next. `helperNotACheck` would throw if run, but no `@Check` means the runner never touches it. Lesson 29 uses the real JUnit 5.
+The checks run in name order (`badPercent`, `discountRoundsDown`, ...), and the label comes from `@Check("...")` when one is given. Sorting is what makes the output repeatable: `getDeclaredMethods` promises no order, and JUnit likewise uses a deterministic but intentionally non-obvious order unless told otherwise. JUnit makes the same failure/error split: an assertion failure is a *failure*, any other exception an *error* in the test. It also creates a fresh test-class instance for each test method by default, so state can't leak from one check to the next. `helperNotACheck` would throw if run, but no `@Check` means the runner never touches it. Lesson 29 uses the real JUnit.
 
 ---
 

@@ -396,7 +396,7 @@ flowchart TB
 
 - **The compiler** handles the `java.lang` annotations, as above.
 - **Annotation processors** are plug-ins that `javac` runs while compiling. They read annotations (often `SOURCE` or `CLASS` ones) and typically generate new source files: **MapStruct** generates object-to-object mapping code from a `@Mapper` interface, and **Lombok** generates getters, constructors and more from `@Getter` and friends. (Lombok goes beyond the standard processor API: it hooks into `javac`'s internals to change the class being compiled.) Build tools set processors up (lessons 27–28).
-- **Frameworks** scan your classes while the program runs and act on `RUNTIME` annotations. JUnit 5 runs every method marked `@Test` (lesson 29). Spring creates and connects objects marked `@Component` and `@Autowired` (lesson 33), and sends web requests to methods marked `@GetMapping` (lesson 34). Spring also uses meta-annotations heavily: `@RestController` is itself annotated with `@Controller` and `@ResponseBody`.
+- **Frameworks** scan your classes while the program runs and act on `RUNTIME` annotations. JUnit runs every method marked `@Test` (lesson 29). Spring creates and connects objects marked `@Component` and `@Autowired` (lesson 33), and sends web requests to methods marked `@GetMapping` (lesson 34). Spring also uses meta-annotations heavily: `@RestController` is itself annotated with `@Controller` and `@ResponseBody`.
 
 Your code doesn't call these frameworks; they find your code by its annotations.
 

@@ -35,7 +35,7 @@ Byte-sized lessons: notes live here in `lectures/NN-topic.md`, and the matching 
 - [ ] 26 — Packaging with `jar`
 - [ ] 27 — Why build tools? Maven basics & project layout
 - [ ] 28 — `pom.xml`, dependencies & the Maven lifecycle
-- [ ] 29 — Unit testing with JUnit 5
+- [ ] 29 — Unit testing with JUnit
 - [ ] 30 — Logging (SLF4J & Logback)
 - [ ] 31 — Gradle at a glance (vs Maven)
 
