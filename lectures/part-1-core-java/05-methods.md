@@ -365,7 +365,7 @@ That's the structure of [Exercise 7](#7-small-methods-ex7smallmethodsjava): each
 
 ## Full example
 
-### [`Methods.java`](../../code/05-methods/Methods.java)
+### [`Methods.java`](../../code/part-1-core-java/05-methods/Methods.java)
 
 ```java
 // A small grade report built from small static methods.
@@ -429,15 +429,15 @@ Best of all: 95
 
 ## Exercises
 
-All code for this lesson is in [`code/05-methods/`](../../code/05-methods/). Compile and run it from there:
+All code for this lesson is in [`code/part-1-core-java/05-methods/`](../../code/part-1-core-java/05-methods/). Compile and run it from there:
 
 ```bash
-cd code/05-methods
+cd code/part-1-core-java/05-methods
 javac -d out *.java
 java -cp out Ex1PassByValue      # ...and so on for each class
 ```
 
-### 1. Pass-by-value: [`Ex1PassByValue.java`](../../code/05-methods/Ex1PassByValue.java)
+### 1. Pass-by-value: [`Ex1PassByValue.java`](../../code/part-1-core-java/05-methods/Ex1PassByValue.java)
 
 ```text
 inside addTen:    n     = 15
@@ -449,7 +449,7 @@ with return:      score = 15, word = HELLO!
 
 Both methods change only their own copy: `n` gets a copy of `5`, and `s` gets a copy of the arrow to `"hello"`. Returning the new value and assigning it (`score = plusTen(score)`) is how a method's result reaches the caller.
 
-### 2. Which overload?: [`Ex2OverloadPicker.java`](../../code/05-methods/Ex2OverloadPicker.java)
+### 2. Which overload?: [`Ex2OverloadPicker.java`](../../code/part-1-core-java/05-methods/Ex2OverloadPicker.java)
 
 The broken call `pair(1, 2);` gives this compiler error:
 
@@ -477,7 +477,7 @@ pair(int, long)
 
 A `byte` or `char` argument goes to `show(int)`, the closest widening, and a `float` goes to `show(double)`. The varargs version only runs when no fixed-size overload fits.
 
-### 3. Varargs: [`Ex3Varargs.java`](../../code/05-methods/Ex3Varargs.java)
+### 3. Varargs: [`Ex3Varargs.java`](../../code/part-1-core-java/05-methods/Ex3Varargs.java)
 
 Putting a parameter after the varargs (`sum(int... nums, int bonus)`) gives `error: varargs parameter must be the last parameter` (full text in the file's comment). The fixed file prints:
 
@@ -493,7 +493,7 @@ join has 3 parts
 
 Zero arguments are allowed and give an empty array. `join` has a fixed parameter first and the varargs last, the same shape as `String.format(String format, Object... args)`.
 
-### 4. Scope: [`Ex4Scope.java`](../../code/05-methods/Ex4Scope.java)
+### 4. Scope: [`Ex4Scope.java`](../../code/part-1-core-java/05-methods/Ex4Scope.java)
 
 Printing `doubled` after the loop fails with `cannot find symbol`, as in [`OutOfScope.java`](#local-variables-and-scope) above (the file's comment has the exact error). The fixed file keeps the value in a variable declared before the loop, and prints:
 
@@ -505,7 +505,7 @@ main's count is still 3
 
 A variable lives until the `}` of its block. The `count` inside `triple` is a separate local that happens to share the name, so `main`'s `count` stays `3`.
 
-### 5. Early return: [`Ex5EarlyReturn.java`](../../code/05-methods/Ex5EarlyReturn.java)
+### 5. Early return: [`Ex5EarlyReturn.java`](../../code/part-1-core-java/05-methods/Ex5EarlyReturn.java)
 
 Without the final `return 0;` in `sign`, javac reports `missing return statement`, as shown above. With it, the file prints:
 
@@ -520,7 +520,7 @@ age 70: $6
 
 Guard clauses in `ticketPrice` handle the special ages first. In the `void` method `countTo`, `return;` leaves both the loop and the method, so the line after the loop never prints.
 
-### 6. Recursion: [`Ex6Recursion.java`](../../code/05-methods/Ex6Recursion.java)
+### 6. Recursion: [`Ex6Recursion.java`](../../code/part-1-core-java/05-methods/Ex6Recursion.java)
 
 ```text
 factorial(5)  = 120
@@ -535,7 +535,7 @@ more than 1,000 calls deep? true
 
 `21!` overflows a `long` (lesson 02), recursion or not. Naive `fib` repeats the same work over and over, while the loop needs 30 steps. `countDown` runs until the stack is full; the exact depth varies by machine, so only "more than 1,000" is printed. The file catches the error just to keep going (catching is lesson 12).
 
-### 7. Small methods: [`Ex7SmallMethods.java`](../../code/05-methods/Ex7SmallMethods.java)
+### 7. Small methods: [`Ex7SmallMethods.java`](../../code/part-1-core-java/05-methods/Ex7SmallMethods.java)
 
 ```text
 isLeapYear(2024) = true

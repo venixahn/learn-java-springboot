@@ -10,7 +10,7 @@
 
 Lessons 07 and 08 built single classes. Often several classes share most of their code: a manager and an intern are both employees with a name and a salary, and differ only in how pay is computed. Copy-pasting the shared part into every class means every fix has to be made several times.
 
-**Inheritance** lets one class reuse another and add to it: `class Manager extends Employee` gets everything `Employee` has and adds a team size. `Employee` is the **parent** (also called **superclass** or base class); `Manager` is the **child** (**subclass**). These classes come from the full example, [`Payroll.java`](../../code/09-inheritance-and-polymorphism/Payroll.java).
+**Inheritance** lets one class reuse another and add to it: `class Manager extends Employee` gets everything `Employee` has and adds a team size. `Employee` is the **parent** (also called **superclass** or base class); `Manager` is the **child** (**subclass**). These classes come from the full example, [`Payroll.java`](../../code/part-1-core-java/09-inheritance-and-polymorphism/Payroll.java).
 
 ## `extends` and "is-a"
 
@@ -25,7 +25,7 @@ flowchart BT
     I["Intern"] -->|"extends"| E
 ```
 
-The arrows point from child to parent: a `Manager` is an `Employee`, which is an `Object`. The `instanceof` operator asks this question at runtime: for a dog, `rex instanceof Ex1Animal` and `rex instanceof Object` are both `true` ([Exercise 1](../../code/09-inheritance-and-polymorphism/Ex1ExtendsBasics.java)).
+The arrows point from child to parent: a `Manager` is an `Employee`, which is an `Object`. The `instanceof` operator asks this question at runtime: for a dog, `rex instanceof Ex1Animal` and `rex instanceof Object` are both `true` ([Exercise 1](../../code/part-1-core-java/09-inheritance-and-polymorphism/Ex1ExtendsBasics.java)).
 
 ### What a subclass gets
 
@@ -53,7 +53,7 @@ flowchart LR
     end
 ```
 
-Writing `System.out.println(name);` inside `Ex1Dog` is a compile error, `error: name has private access in Ex1Animal` (full text in [Exercise 1](../../code/09-inheritance-and-polymorphism/Ex1ExtendsBasics.java)). The child calls the parent's getter, `getName()`, instead, so the parent still controls its own fields (lesson 08).
+Writing `System.out.println(name);` inside `Ex1Dog` is a compile error, `error: name has private access in Ex1Animal` (full text in [Exercise 1](../../code/part-1-core-java/09-inheritance-and-polymorphism/Ex1ExtendsBasics.java)). The child calls the parent's getter, `getName()`, instead, so the parent still controls its own fields (lesson 08).
 
 ### `protected`, briefly
 
@@ -69,7 +69,7 @@ If a constructor doesn't call `super(...)` (or `this(...)` from lesson 08), java
 
 ### The implicit `super()` needs a no-arg parent constructor
 
-If the parent only has constructors with parameters, the inserted `super()` has nothing to call ([Exercise 2](../../code/09-inheritance-and-polymorphism/Ex2ConstructorChain.java)):
+If the parent only has constructors with parameters, the inserted `super()` has nothing to call ([Exercise 2](../../code/part-1-core-java/09-inheritance-and-polymorphism/Ex2ConstructorChain.java)):
 
 ```java
 // Ex2Vehicle's only constructor is Ex2Vehicle(int wheels)
@@ -126,7 +126,7 @@ int monthlyPay() {
 
 ### `@Override` catches typos
 
-`@Override` is an **annotation**: a note to the compiler saying "this method must override something". Without it, a typo silently creates a brand-new method, and the parent's version keeps running. With it ([Exercise 3](../../code/09-inheritance-and-polymorphism/Ex3OverrideVsOverload.java)):
+`@Override` is an **annotation**: a note to the compiler saying "this method must override something". Without it, a typo silently creates a brand-new method, and the parent's version keeps running. With it ([Exercise 3](../../code/part-1-core-java/09-inheritance-and-polymorphism/Ex3OverrideVsOverload.java)):
 
 ```java
 @Override
@@ -185,7 +185,7 @@ flowchart TD
     Q2 -->|"no"| Q3["keep going up<br/>to Object"]
 ```
 
-That's why in [Exercise 4](../../code/09-inheritance-and-polymorphism/Ex4DynamicDispatch.java), `Ex4Square` (which only overrides `name()`) uses `Ex4Rect`'s `area()`. It's also why a parent method that calls another method can end up running the child's code: `Ex3Animal.speak()` calls `sound()`, and for a cat that's `"meow"`.
+That's why in [Exercise 4](../../code/part-1-core-java/09-inheritance-and-polymorphism/Ex4DynamicDispatch.java), `Ex4Square` (which only overrides `name()`) uses `Ex4Rect`'s `area()`. It's also why a parent method that calls another method can end up running the child's code: `Ex3Animal.speak()` calls `sound()`, and for a cat that's `"meow"`.
 
 Only instance methods are dispatched this way. A field with the same name in the child **hides** the parent's field (the object then has two fields), and which one you get depends on the variable's declared type. `static` methods belong to a class and are hidden too, not overridden; `@Override` on one is the error `static methods cannot be annotated with @Override`. Exercise 4 shows the field case.
 
@@ -206,7 +206,7 @@ flowchart LR
     CT --> RT
 ```
 
-So you can only call methods the **declared type** knows about, even if the object has more ([Exercise 5](../../code/09-inheritance-and-polymorphism/Ex5CastsAndInstanceof.java)):
+So you can only call methods the **declared type** knows about, even if the object has more ([Exercise 5](../../code/part-1-core-java/09-inheritance-and-polymorphism/Ex5CastsAndInstanceof.java)):
 
 ```java
 Ex5Pet p = new Ex5Dog();   // declared Ex5Pet, really an Ex5Dog
@@ -272,7 +272,7 @@ Every class inherits these methods from `java.lang.Object` (among a few others):
 
 ### Overriding `equals`
 
-The default `equals` asks "same object?". For a value-like class such as a point, two objects with the same coordinates should be equal. A basic correct version ([Exercise 6](../../code/09-inheritance-and-polymorphism/Ex6EqualsHashCode.java)):
+The default `equals` asks "same object?". For a value-like class such as a point, two objects with the same coordinates should be equal. A basic correct version ([Exercise 6](../../code/part-1-core-java/09-inheritance-and-polymorphism/Ex6EqualsHashCode.java)):
 
 ```java
 // inside: final class Ex6Point { private final int x; private final int y; ... }
@@ -314,7 +314,7 @@ If `a.equals(b)` is true, then `a.hashCode() == b.hashCode()` **must** be true. 
 | `final int monthlyPay()` | subclasses can't override this method |
 | `final class Ex6Point` | no class can extend this one |
 
-`String` is a `final` class, so nobody can create a subclass that changes how strings behave. Both rules are checked by javac ([Exercise 7](../../code/09-inheritance-and-polymorphism/Ex7FinalAndComposition.java) has the full messages): overriding a final method gives `error: bankName() in Ex7Savings cannot override bankName() in Ex7Account` with the note `overridden method is final`, and `class Ex7MyString extends String { }` gives `error: cannot inherit from final String`.
+`String` is a `final` class, so nobody can create a subclass that changes how strings behave. Both rules are checked by javac ([Exercise 7](../../code/part-1-core-java/09-inheritance-and-polymorphism/Ex7FinalAndComposition.java) has the full messages): overriding a final method gives `error: bankName() in Ex7Savings cannot override bankName() in Ex7Account` with the note `overridden method is final`, and `class Ex7MyString extends String { }` gives `error: cannot inherit from final String`.
 
 ### One parent only
 
@@ -338,7 +338,7 @@ flowchart LR
 
 ## Full example
 
-### [`Payroll.java`](../../code/09-inheritance-and-polymorphism/Payroll.java)
+### [`Payroll.java`](../../code/part-1-core-java/09-inheritance-and-polymorphism/Payroll.java)
 
 ```java
 public class Payroll {
@@ -439,15 +439,15 @@ Alan leads 2 people
 
 ## Exercises
 
-All code for this lesson is in [`code/09-inheritance-and-polymorphism/`](../../code/09-inheritance-and-polymorphism/). Compile and run it from there:
+All code for this lesson is in [`code/part-1-core-java/09-inheritance-and-polymorphism/`](../../code/part-1-core-java/09-inheritance-and-polymorphism/). Compile and run it from there:
 
 ```bash
-cd code/09-inheritance-and-polymorphism
+cd code/part-1-core-java/09-inheritance-and-polymorphism
 javac -d out *.java
 java -cp out Ex1ExtendsBasics      # ...and so on for each class
 ```
 
-### 1. `extends` and what's inherited: [`Ex1ExtendsBasics.java`](../../code/09-inheritance-and-polymorphism/Ex1ExtendsBasics.java)
+### 1. `extends` and what's inherited: [`Ex1ExtendsBasics.java`](../../code/part-1-core-java/09-inheritance-and-polymorphism/Ex1ExtendsBasics.java)
 
 ```text
 Rex eats
@@ -465,7 +465,7 @@ generic instanceof Ex1Dog -> false
 
 `Ex1Dog` uses the inherited `eat()` and reaches the private `name` only through `getName()`. Every dog is an animal and an `Object`, but a plain `Ex1Animal` is not a dog.
 
-### 2. Constructor chaining: [`Ex2ConstructorChain.java`](../../code/09-inheritance-and-polymorphism/Ex2ConstructorChain.java)
+### 2. Constructor chaining: [`Ex2ConstructorChain.java`](../../code/part-1-core-java/09-inheritance-and-polymorphism/Ex2ConstructorChain.java)
 
 ```text
 -- new Ex2SportsCar("Zed") --
@@ -481,7 +481,7 @@ Ex2Child() runs second
 
 Constructor bodies finish from the top of the hierarchy down. Line `0.` comes from a Java 25 statement placed before `super(4)`. `Ex2Child` never writes `super()`, yet `Ex2Base()` still runs first. The file's header comment holds the "cannot be applied to given types" error from the broken version.
 
-### 3. Overriding vs. overloading: [`Ex3OverrideVsOverload.java`](../../code/09-inheritance-and-polymorphism/Ex3OverrideVsOverload.java)
+### 3. Overriding vs. overloading: [`Ex3OverrideVsOverload.java`](../../code/part-1-core-java/09-inheritance-and-polymorphism/Ex3OverrideVsOverload.java)
 
 ```text
 plain.speak() -> The animal says ...
@@ -494,7 +494,7 @@ meow meow meow
 
 `cat.speak()` runs `Ex3Cat`'s override, which calls `super.speak()`, which in turn calls the overridden `sound()`. The `greet` overloads are picked from the declared type, so `greet(cat)` says "animal". `speak(int)` is an overload living next to the `speak()` override.
 
-### 4. Dynamic dispatch over a mixed array: [`Ex4DynamicDispatch.java`](../../code/09-inheritance-and-polymorphism/Ex4DynamicDispatch.java)
+### 4. Dynamic dispatch over a mixed array: [`Ex4DynamicDispatch.java`](../../code/part-1-core-java/09-inheritance-and-polymorphism/Ex4DynamicDispatch.java)
 
 ```text
 circle  area   3.14
@@ -511,7 +511,7 @@ field via Ex4Circle ref: circle-field
 
 One loop handles four classes. `Ex4Square` inherits `area()` from `Ex4Rect`. The same `Ex4Circle` object shows two different `label` values depending on the variable's type, because fields are hidden, not overridden.
 
-### 5. Casts and `instanceof`: [`Ex5CastsAndInstanceof.java`](../../code/09-inheritance-and-polymorphism/Ex5CastsAndInstanceof.java)
+### 5. Casts and `instanceof`: [`Ex5CastsAndInstanceof.java`](../../code/part-1-core-java/09-inheritance-and-polymorphism/Ex5CastsAndInstanceof.java)
 
 ```text
 p.name() -> dog
@@ -526,7 +526,7 @@ class Ex5Fish cannot be cast to class Ex5Dog (Ex5Fish and Ex5Dog are in unnamed 
 
 The downcast `(Ex5Dog) p` works because `p` really points to a dog. The pattern-matching loop picks the right subtype method safely. The last cast compiles but fails at runtime with `ClassCastException` (caught here only to print its message; `try`/`catch` is lesson 12).
 
-### 6. `equals`, `hashCode` and `toString`: [`Ex6EqualsHashCode.java`](../../code/09-inheritance-and-polymorphism/Ex6EqualsHashCode.java)
+### 6. `equals`, `hashCode` and `toString`: [`Ex6EqualsHashCode.java`](../../code/part-1-core-java/09-inheritance-and-polymorphism/Ex6EqualsHashCode.java)
 
 ```text
 default toString: Ex6Plain@1dbd16a6
@@ -546,7 +546,7 @@ via Object ref: (1, 2), equals q: true
 
 Without overrides, `Ex6Plain` prints as `Ex6Plain@…` and equals only itself. `Ex6Point` compares coordinates and returns equal hash codes for equal points. `Ex6HalfPoint` breaks the `hashCode` rule: equal objects, different hashes.
 
-### 7. `final` and composition: [`Ex7FinalAndComposition.java`](../../code/09-inheritance-and-polymorphism/Ex7FinalAndComposition.java)
+### 7. `final` and composition: [`Ex7FinalAndComposition.java`](../../code/part-1-core-java/09-inheritance-and-polymorphism/Ex7FinalAndComposition.java)
 
 ```text
 Java Bank / savings

@@ -42,7 +42,7 @@ flowchart TB
     S2 -- "drop: the parameter type,<br/>the parentheses, the braces and return" --> S3
 ```
 
-All three objects behave the same: `step1.test(42)`, `step2.test(42)` and `step3.test(42)` are all `true` ([Exercise 1](../../code/15-lambdas-and-functional-interfaces/Ex1AnonymousToLambda.java)). A lambda is still an **object** that implements `Ex1Check`; calling it means calling `test`.
+All three objects behave the same: `step1.test(42)`, `step2.test(42)` and `step3.test(42)` are all `true` ([Exercise 1](../../code/part-1-core-java/15-lambdas-and-functional-interfaces/Ex1AnonymousToLambda.java)). A lambda is still an **object** that implements `Ex1Check`; calling it means calling `test`.
 
 ### Syntax forms
 
@@ -83,7 +83,7 @@ flowchart LR
     T -- "var: no target" --> E3["error: cannot infer type<br/>for local variable"]
 ```
 
-`Object` is a class, not a functional interface, so it is not a valid target ([Exercise 2](../../code/15-lambdas-and-functional-interfaces/Ex2TargetType.java)):
+`Object` is a class, not a functional interface, so it is not a valid target ([Exercise 2](../../code/part-1-core-java/15-lambdas-and-functional-interfaces/Ex2TargetType.java)):
 
 ```text
 Ex2TargetType.java:41: error: incompatible types: Object is not a functional interface
@@ -158,7 +158,7 @@ Predicates combine like boolean operators:
 | `p.negate()` | the opposite of `p` |
 | `Predicate.not(p)` | static version of `negate`, handy with method references |
 
-With `isLong` (more than 5 characters) and `startsWithJ`, `isLong.and(startsWithJ)` accepts only `"JavaScript"` out of `Java`, `JavaScript`, `Python`, `Go`, and `isLong.negate().or(startsWithJ)` rejects only `"Python"`. `Consumer` has `andThen` too, which runs both consumers in order ([Exercise 3](../../code/15-lambdas-and-functional-interfaces/Ex3CoreInterfaces.java)).
+With `isLong` (more than 5 characters) and `startsWithJ`, `isLong.and(startsWithJ)` accepts only `"JavaScript"` out of `Java`, `JavaScript`, `Python`, `Go`, and `isLong.negate().or(startsWithJ)` rejects only `"Python"`. `Consumer` has `andThen` too, which runs both consumers in order ([Exercise 3](../../code/part-1-core-java/15-lambdas-and-functional-interfaces/Ex3CoreInterfaces.java)).
 
 ---
 
@@ -203,7 +203,7 @@ Supplier<String> hello = () -> greeting + ", world";
 hello.get()                           // Hello, world
 ```
 
-The rule: a captured local must be **final** or **effectively final**, meaning it is never assigned again after its initialization. Adding `greeting = "Hi";` after the lambda breaks it ([Exercise 5](../../code/15-lambdas-and-functional-interfaces/Ex5Capturing.java)):
+The rule: a captured local must be **final** or **effectively final**, meaning it is never assigned again after its initialization. Adding `greeting = "Hi";` after the lambda breaks it ([Exercise 5](../../code/part-1-core-java/15-lambdas-and-functional-interfaces/Ex5Capturing.java)):
 
 ```text
 Ex5Capturing.java:32: error: local variables referenced from a lambda expression must be final or effectively final
@@ -233,7 +233,7 @@ If the local could still change afterwards, the copy and the variable would sile
 Two practical consequences:
 
 - A **for-each** variable is a fresh variable each round, so `for (String w : list) { tasks.add(() -> "task " + w); }` is fine. A classic `for` counter is changed by `i++`, so capturing `i` is the same error; copy it into a new local first (`int copy = i;`).
-- The rule is about the **variable**, not the object. A captured reference to a list, a `StringBuilder` or an array may be used to change that object. [Exercise 7](../../code/15-lambdas-and-functional-interfaces/Ex7HigherOrder.java) counts calls in an `int[] calls = {0}` this way. It works, but a lambda that quietly changes outside state is harder to follow; use it sparingly.
+- The rule is about the **variable**, not the object. A captured reference to a list, a `StringBuilder` or an array may be used to change that object. [Exercise 7](../../code/part-1-core-java/15-lambdas-and-functional-interfaces/Ex7HigherOrder.java) counts calls in an `int[] calls = {0}` this way. It works, but a lambda that quietly changes outside state is harder to follow; use it sparingly.
 
 **Fields** are not copied. A lambda in an instance method reaches a field through `this`, like any code in that method, so `clicks++` inside a lambda is allowed.
 
@@ -258,7 +258,7 @@ The lambda prints `the Ex5Capturing object` (the enclosing object's `toString`),
 
 ## Lambdas with collections
 
-The collections from lesson 13 have methods that take one of these interfaces. They do the loop for you; the lambda says what to do for each element ([Exercise 6](../../code/15-lambdas-and-functional-interfaces/Ex6CollectionLambdas.java)):
+The collections from lesson 13 have methods that take one of these interfaces. They do the loop for you; the lambda says what to do for each element ([Exercise 6](../../code/part-1-core-java/15-lambdas-and-functional-interfaces/Ex6CollectionLambdas.java)):
 
 | Method | Takes | Does |
 |---|---|---|
@@ -336,7 +336,7 @@ Ex6CollectionLambdas.java:58: error: cannot find symbol
 
 ## Higher-order functions
 
-A **higher-order function** is a method that takes a function as a parameter, returns one, or both. You have been calling them all along (`removeIf`, `andThen`, `Comparator.comparing`); writing your own is just as easy ([Exercise 7](../../code/15-lambdas-and-functional-interfaces/Ex7HigherOrder.java)).
+A **higher-order function** is a method that takes a function as a parameter, returns one, or both. You have been calling them all along (`removeIf`, `andThen`, `Comparator.comparing`); writing your own is just as easy ([Exercise 7](../../code/part-1-core-java/15-lambdas-and-functional-interfaces/Ex7HigherOrder.java)).
 
 **Returning a function.** Each call makes a new lambda that captured its own `factor`:
 
@@ -390,7 +390,7 @@ For an anonymous class, javac writes a real class file, `Ex1AnonymousToLambda$1.
 
 ## Full example
 
-### [`ExpenseReport.java`](../../code/15-lambdas-and-functional-interfaces/ExpenseReport.java)
+### [`ExpenseReport.java`](../../code/part-1-core-java/15-lambdas-and-functional-interfaces/ExpenseReport.java)
 
 A list of `record Expense(String person, String category, int cents)`. The program drops zero entries with `removeIf`, counts with a higher-order `select(list, predicate)` and composed predicates, totals per person with `merge` and collects categories with `computeIfAbsent`, sorts with a comparator chain, and formats money with a `Function<Integer, String>` constant. The two lines worth a second look are `isBig.and(isFood.negate())` and the sort, `Comparator.comparing(Expense::category).thenComparing(Expense::cents, Comparator.reverseOrder())`:
 
@@ -419,16 +419,16 @@ The loops in this lesson, filtering a list, counting, grouping into a map, are e
 
 ## Exercises
 
-All code for this lesson is in [`code/15-lambdas-and-functional-interfaces/`](../../code/15-lambdas-and-functional-interfaces/). Compile and run it from there:
+All code for this lesson is in [`code/part-1-core-java/15-lambdas-and-functional-interfaces/`](../../code/part-1-core-java/15-lambdas-and-functional-interfaces/). Compile and run it from there:
 
 ```bash
-cd code/15-lambdas-and-functional-interfaces
+cd code/part-1-core-java/15-lambdas-and-functional-interfaces
 javac -d out *.java
 java -cp out ExpenseReport
 java -cp out Ex1AnonymousToLambda      # ...and so on for each class
 ```
 
-### 1. From anonymous class to lambda: [`Ex1AnonymousToLambda.java`](../../code/15-lambdas-and-functional-interfaces/Ex1AnonymousToLambda.java)
+### 1. From anonymous class to lambda: [`Ex1AnonymousToLambda.java`](../../code/part-1-core-java/15-lambdas-and-functional-interfaces/Ex1AnonymousToLambda.java)
 
 ```text
 5: false false false
@@ -441,7 +441,7 @@ lambda class:    Ex1AnonymousToLambda$$Lambda...
 
 The three steps give the same answers, and the syntax forms (no parameters, typed, `var`, block body) all work. The anonymous class has a compiled name; the lambda's class is made at run time (its suffix varies, so the program prints only the start).
 
-### 2. Target types: [`Ex2TargetType.java`](../../code/15-lambdas-and-functional-interfaces/Ex2TargetType.java)
+### 2. Target types: [`Ex2TargetType.java`](../../code/part-1-core-java/15-lambdas-and-functional-interfaces/Ex2TargetType.java)
 
 ```text
 42 hi!
@@ -452,7 +452,7 @@ really?
 
 The same lambda text becomes an `int` function or a `String` function depending on its target, a method parameter is a target too, and a cast gives a lambda a target when the variable is `Object`. The header shows the `Object`, two-method interface and `var` errors.
 
-### 3. The core interfaces: [`Ex3CoreInterfaces.java`](../../code/15-lambdas-and-functional-interfaces/Ex3CoreInterfaces.java)
+### 3. The core interfaces: [`Ex3CoreInterfaces.java`](../../code/part-1-core-java/15-lambdas-and-functional-interfaces/Ex3CoreInterfaces.java)
 
 ```text
 apply:  6
@@ -477,7 +477,7 @@ not blank: false true
 
 One lambda for each of the seven interfaces plus `IntPredicate`, then `andThen` versus `compose`, predicate `and`/`or`/`negate`/`not`, and a `Consumer` chain.
 
-### 4. Method references: [`Ex4MethodReferences.java`](../../code/15-lambdas-and-functional-interfaces/Ex4MethodReferences.java)
+### 4. Method references: [`Ex4MethodReferences.java`](../../code/part-1-core-java/15-lambdas-and-functional-interfaces/Ex4MethodReferences.java)
 
 ```text
 static:      42 42
@@ -494,7 +494,7 @@ y
 
 Each kind of method reference next to its lambda, with identical results. The bound `log::append` keeps appending to the one `StringBuilder` it was created with.
 
-### 5. Capturing and `this`: [`Ex5Capturing.java`](../../code/15-lambdas-and-functional-interfaces/Ex5Capturing.java)
+### 5. Capturing and `this`: [`Ex5Capturing.java`](../../code/part-1-core-java/15-lambdas-and-functional-interfaces/Ex5Capturing.java)
 
 ```text
 Hello, world
@@ -508,7 +508,7 @@ clicks = 2
 
 A captured value outlives its method, for-each variables and copied counters can be captured, a lambda may change a field, and `this` differs between a lambda and an anonymous class. The header shows both "effectively final" errors.
 
-### 6. Lambdas with collections: [`Ex6CollectionLambdas.java`](../../code/15-lambdas-and-functional-interfaces/Ex6CollectionLambdas.java)
+### 6. Lambdas with collections: [`Ex6CollectionLambdas.java`](../../code/part-1-core-java/15-lambdas-and-functional-interfaces/Ex6CollectionLambdas.java)
 
 ```text
 [APPLE][KIWI][PLUM][FIG][PEAR]
@@ -521,7 +521,7 @@ author Z to A, then title: Herbert Dune, Gibson Neuromancer, Austen Emma, Austen
 
 `removeIf`, `replaceAll`, `forEach`, `merge` and `computeIfAbsent` replace hand-written loops, and three comparator chains sort the same records; a `Function` parameter chooses how `print` labels each book. In the last sort, `reversed()` flips only the author order; the titles stay A to Z.
 
-### 7. Higher-order functions: [`Ex7HigherOrder.java`](../../code/15-lambdas-and-functional-interfaces/Ex7HigherOrder.java)
+### 7. Higher-order functions: [`Ex7HigherOrder.java`](../../code/part-1-core-java/15-lambdas-and-functional-interfaces/Ex7HigherOrder.java)
 
 ```text
 triple(7) = 21, tenTimes(7) = 70

@@ -1,6 +1,6 @@
 # Roadmap
 
-Byte-sized lessons: notes live here in `lectures/NN-topic.md`, and the matching runnable examples and exercises live in [`code/NN-topic/`](../code/). A box is checked once we've finished that lesson.
+Byte-sized lessons: notes live here in `lectures/part-…/NN-topic.md`, and the matching runnable examples and exercises live in [`code/part-…/NN-topic/`](../code/), grouped by part the same way. A box is checked once we've finished that lesson.
 
 ## Part 1 — Core Java
 

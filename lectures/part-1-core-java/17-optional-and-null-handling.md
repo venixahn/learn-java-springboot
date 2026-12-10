@@ -10,7 +10,7 @@
 
 Lesson 07 introduced `null`, "this reference points to no object", and the `NullPointerException` you get when you use it. Tony Hoare, who added null references to ALGOL W in 1965, later called them his "billion-dollar mistake": every reference type quietly allows one extra value that has none of the type's methods.
 
-The trouble isn't `null` itself; it is that nothing in a type like `String` says whether `null` is possible. A `null` usually sneaks in through one of three doors ([Exercise 1](../../code/17-optional-and-null-handling/Ex1NullSources.java)):
+The trouble isn't `null` itself; it is that nothing in a type like `String` says whether `null` is possible. A `null` usually sneaks in through one of three doors ([Exercise 1](../../code/part-1-core-java/17-optional-and-null-handling/Ex1NullSources.java)):
 
 ```java
 settings.theme              // a field that was never set: null
@@ -51,7 +51,7 @@ So `address()` returned `null`, not `city()`. The same message format covers the
 
 ## Defending without `Optional`: the `Objects` helpers
 
-`java.util.Objects` (with an **s**) is a class of static helpers, many of them about `null` ([Exercise 2](../../code/17-optional-and-null-handling/Ex2ObjectsHelpers.java)). Here `nickname` is `null`:
+`java.util.Objects` (with an **s**) is a class of static helpers, many of them about `null` ([Exercise 2](../../code/part-1-core-java/17-optional-and-null-handling/Ex2ObjectsHelpers.java)). Here `nickname` is `null`:
 
 | Call | Result |
 |---|---|
@@ -77,7 +77,7 @@ Putting the known non-null value on the left of `equals` ("Yoda style") makes th
 
 ## Fail fast
 
-`requireNonNull` returns its argument, so it fits straight into a constructor. Compare two classes with the same `label()` method ([Exercise 3](../../code/17-optional-and-null-handling/Ex3FailFast.java)):
+`requireNonNull` returns its argument, so it fits straight into a constructor. Compare two classes with the same `label()` method ([Exercise 3](../../code/part-1-core-java/17-optional-and-null-handling/Ex3FailFast.java)):
 
 ```java
 Ex3LazyTicket(String owner) {
@@ -157,7 +157,7 @@ The `Optional` object itself is never supposed to be `null`; *its content* may b
 
 ### Creating one
 
-[Exercise 4](../../code/17-optional-and-null-handling/Ex4CreatingOptional.java):
+[Exercise 4](../../code/part-1-core-java/17-optional-and-null-handling/Ex4CreatingOptional.java):
 
 ```java
 Optional.of("Ada")           // Optional[Ada]
@@ -197,7 +197,7 @@ Exception in thread "main" java.util.NoSuchElementException: No value present
 
 ### `orElse` vs `orElseGet`
 
-They look interchangeable, but `orElse(x)` is an ordinary method call: Java evaluates the argument `x` **before** calling it, whether or not the Optional has a value. `orElseGet` takes a `Supplier` (lesson 15), which only runs if needed ([Exercise 5](../../code/17-optional-and-null-handling/Ex5OrElseVsOrElseGet.java)). `loadDefault()` prints a line each time it runs:
+They look interchangeable, but `orElse(x)` is an ordinary method call: Java evaluates the argument `x` **before** calling it, whether or not the Optional has a value. `orElseGet` takes a `Supplier` (lesson 15), which only runs if needed ([Exercise 5](../../code/part-1-core-java/17-optional-and-null-handling/Ex5OrElseVsOrElseGet.java)). `loadDefault()` prints a line each time it runs:
 
 ```text
 present.orElse(loadDefault()):
@@ -213,7 +213,7 @@ The `orElse` call ran `loadDefault()` and threw its result away. For a constant 
 
 ## Working inside the box
 
-Instead of unwrapping and checking, you can pass functions to the `Optional` and let it decide whether to call them. All of these except `stream()` return an `Optional` (or nothing), so they chain ([Exercise 6](../../code/17-optional-and-null-handling/Ex6OptionalChains.java)). `emailOf(user)` returns `Optional.ofNullable(EMAILS.get(user))`, with an email for `ada` and `linus` only:
+Instead of unwrapping and checking, you can pass functions to the `Optional` and let it decide whether to call them. All of these except `stream()` return an `Optional` (or nothing), so they chain ([Exercise 6](../../code/part-1-core-java/17-optional-and-null-handling/Ex6OptionalChains.java)). `emailOf(user)` returns `Optional.ofNullable(EMAILS.get(user))`, with an email for `ada` and `linus` only:
 
 | Method | What it does | Example | Result |
 |---|---|---|---|
@@ -274,7 +274,7 @@ Transform first with `map`/`flatMap`/`filter`, and unwrap once, at the end.
 
 ## Using `Optional` well
 
-`Optional` was added in Java 8 for one job: as the **return type** of a method that might have no result, such as `Stream.findFirst()` and `Stream.max(...)`. Outside that job it usually makes code worse ([Exercise 7](../../code/17-optional-and-null-handling/Ex7OptionalPitfalls.java)):
+`Optional` was added in Java 8 for one job: as the **return type** of a method that might have no result, such as `Stream.findFirst()` and `Stream.max(...)`. Outside that job it usually makes code worse ([Exercise 7](../../code/part-1-core-java/17-optional-and-null-handling/Ex7OptionalPitfalls.java)):
 
 | Do | Don't |
 |---|---|
@@ -314,7 +314,7 @@ Some libraries go another way: they mark parameters and return types with annota
 
 ## Full example
 
-### [`LibraryDemo.java`](../../code/17-optional-and-null-handling/LibraryDemo.java)
+### [`LibraryDemo.java`](../../code/part-1-core-java/17-optional-and-null-handling/LibraryDemo.java)
 
 A small library with `Member` and `Book` records, held in maps inside a `Library` class. It puts the lesson's rules together:
 
@@ -353,16 +353,16 @@ Books 12, 13 and 14 each break the chain at a different link (no borrower, unkno
 
 ## Exercises
 
-All code for this lesson is in [`code/17-optional-and-null-handling/`](../../code/17-optional-and-null-handling/). Compile and run it from there:
+All code for this lesson is in [`code/part-1-core-java/17-optional-and-null-handling/`](../../code/part-1-core-java/17-optional-and-null-handling/). Compile and run it from there:
 
 ```bash
-cd code/17-optional-and-null-handling
+cd code/part-1-core-java/17-optional-and-null-handling
 javac -d out *.java
 java -cp out LibraryDemo
 java -cp out Ex1NullSources      # ...and so on for each class
 ```
 
-### 1. Where nulls come from: [`Ex1NullSources.java`](../../code/17-optional-and-null-handling/Ex1NullSources.java)
+### 1. Where nulls come from: [`Ex1NullSources.java`](../../code/part-1-core-java/17-optional-and-null-handling/Ex1NullSources.java)
 
 ```text
 unset field:   theme = null, fontSize = 0
@@ -377,7 +377,7 @@ Exception in thread "main" java.lang.NullPointerException: Cannot invoke "Ex1Add
 
 All three doors produce a `null` that prints without trouble. Each NPE message names the call that returned `null`; on the chain `address().city().length()`, it is `address()`.
 
-### 2. The `Objects` helpers: [`Ex2ObjectsHelpers.java`](../../code/17-optional-and-null-handling/Ex2ObjectsHelpers.java)
+### 2. The `Objects` helpers: [`Ex2ObjectsHelpers.java`](../../code/part-1-core-java/17-optional-and-null-handling/Ex2ObjectsHelpers.java)
 
 ```text
 requireNonNull(null)          -> java.lang.NullPointerException
@@ -399,7 +399,7 @@ stock.getOrDefault("kiwi", 0) = 0
 
 The message overload of `requireNonNull` is the one to use: the bare version throws with no message at all. Every helper after it turns a possible NPE into a plain value.
 
-### 3. Fail fast: [`Ex3FailFast.java`](../../code/17-optional-and-null-handling/Ex3FailFast.java)
+### 3. Fail fast: [`Ex3FailFast.java`](../../code/part-1-core-java/17-optional-and-null-handling/Ex3FailFast.java)
 
 ```text
 lazy ticket created
@@ -414,7 +414,7 @@ loop over tagsOrNull("rust") -> Cannot invoke "java.util.List.iterator()" becaus
 
 The unchecked class fails late, in another method; the checked class and the record fail in the constructor, with a message. An empty list needs no check; a `null` list breaks the for-each.
 
-### 4. Creating and unwrapping `Optional`: [`Ex4CreatingOptional.java`](../../code/17-optional-and-null-handling/Ex4CreatingOptional.java)
+### 4. Creating and unwrapping `Optional`: [`Ex4CreatingOptional.java`](../../code/part-1-core-java/17-optional-and-null-handling/Ex4CreatingOptional.java)
 
 ```text
 of("Ada")          = Optional[Ada]
@@ -438,7 +438,7 @@ Exception in thread "main" java.util.NoSuchElementException: No value present
 
 `Optional.of(null)` fails inside `Objects.requireNonNull`, so the mistake is caught where the box is made. `get()` and `orElseThrow()` fail identically on an empty box; the supplier version picks the exception.
 
-### 5. `orElse` vs `orElseGet`: [`Ex5OrElseVsOrElseGet.java`](../../code/17-optional-and-null-handling/Ex5OrElseVsOrElseGet.java)
+### 5. `orElse` vs `orElseGet`: [`Ex5OrElseVsOrElseGet.java`](../../code/part-1-core-java/17-optional-and-null-handling/Ex5OrElseVsOrElseGet.java)
 
 ```text
 present.orElse(loadDefault()):
@@ -458,7 +458,7 @@ empty.orElse("guest") -> guest   (a constant: orElse is fine)
 
 `orElse` runs its argument every time, even when the result is thrown away; `orElseGet` runs the supplier only for the empty Optional.
 
-### 6. `map`, `flatMap`, `filter` and friends: [`Ex6OptionalChains.java`](../../code/17-optional-and-null-handling/Ex6OptionalChains.java)
+### 6. `map`, `flatMap`, `filter` and friends: [`Ex6OptionalChains.java`](../../code/part-1-core-java/17-optional-and-null-handling/Ex6OptionalChains.java)
 
 ```text
 map:      Optional[ada@example.org]
@@ -477,7 +477,7 @@ emails of 4 users: [Ada@Example.org, linus@kernel.example]
 
 Each method passes an empty Optional through untouched. `flatMap` avoids the nested `Optional[Optional[...]]`, and `flatMap(Optional::stream)` keeps only the users that have an email.
 
-### 7. Misusing `Optional`, and `OptionalInt`: [`Ex7OptionalPitfalls.java`](../../code/17-optional-and-null-handling/Ex7OptionalPitfalls.java)
+### 7. Misusing `Optional`, and `OptionalInt`: [`Ex7OptionalPitfalls.java`](../../code/part-1-core-java/17-optional-and-null-handling/Ex7OptionalPitfalls.java)
 
 ```text
 badLookup("x").isPresent() -> Cannot invoke "java.util.Optional.isPresent()" because the return value of "Ex7OptionalPitfalls.badLookup(String)" is null

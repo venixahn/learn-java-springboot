@@ -14,7 +14,7 @@ Java has two generations of file APIs: the original `java.io.File` (Java 1.0) an
 
 ## `Path`: a name, not a file
 
-A `Path` is a sequence of names like `data/2026/report.txt`. Creating one doesn't touch the disk, so the file doesn't need to exist ([Exercise 1](../../code/23-file-io-and-console-input/Ex1Paths.java)):
+A `Path` is a sequence of names like `data/2026/report.txt`. Creating one doesn't touch the disk, so the file doesn't need to exist ([Exercise 1](../../code/part-1-core-java/23-file-io-and-console-input/Ex1Paths.java)):
 
 ```java
 Path rel = Path.of("orders.csv");                 // relative, isAbsolute() false
@@ -48,7 +48,7 @@ Path.of("/home/ada").relativize(abs)                    // notes/todo.txt
 
 ### Relative to *what*? The working directory
 
-A relative path is resolved against the **working directory**: the folder the `java` command was started *from*. It is not where the `.java` or `.class` file lives. Exercise 1 ends by printing the last part of the working directory and whether `orders.csv` exists. Run from the lesson folder it prints `23-file-io-and-console-input` and `true`. The same class started from the repo root (the repo's folder, `learn-java-springboot` here; `java -cp code/23-file-io-and-console-input/out Ex1Paths`) prints:
+A relative path is resolved against the **working directory**: the folder the `java` command was started *from*. It is not where the `.java` or `.class` file lives. Exercise 1 ends by printing the last part of the working directory and whether `orders.csv` exists. Run from the lesson folder it prints `23-file-io-and-console-input` and `true`. The same class started from the repo root (the repo's folder, `learn-java-springboot` here; `java -cp code/part-1-core-java/23-file-io-and-console-input/out Ex1Paths`) prints:
 
 ```text
 working dir ends in: learn-java-springboot
@@ -58,7 +58,7 @@ orders.csv exists here? false
 ```mermaid
 flowchart TB
     C["Path.of(#quot;orders.csv#quot;)"] --> Q{"where was java started?"}
-    Q -- "in code/23-file-io-and-console-input" --> A["code/23-file-io-and-console-input/orders.csv<br/>exists"]
+    Q -- "in code/part-1-core-java/23-file-io-and-console-input" --> A["code/part-1-core-java/23-file-io-and-console-input/orders.csv<br/>exists"]
     Q -- "in the repo root" --> B["learn-java-springboot/orders.csv<br/>no such file"]
 ```
 
@@ -68,7 +68,7 @@ This is the usual reason a beginner's program "can't find a file that is right t
 
 ## Small files: one call each
 
-For files that comfortably fit in memory (configuration, a few thousand lines), `Files` reads or writes the whole thing in one call ([Exercise 2](../../code/23-file-io-and-console-input/Ex2SmallFiles.java)):
+For files that comfortably fit in memory (configuration, a few thousand lines), `Files` reads or writes the whole thing in one call ([Exercise 2](../../code/part-1-core-java/23-file-io-and-console-input/Ex2SmallFiles.java)):
 
 | Method | Does |
 |---|---|
@@ -100,7 +100,7 @@ The default is the dangerous one: `writeString` on an existing file replaces it 
 
 ## Charsets: characters vs bytes
 
-A file holds **bytes**. A `String` holds **characters**. A **charset** (character encoding) is the rule that turns one into the other ([Exercise 3](../../code/23-file-io-and-console-input/Ex3Charsets.java)). `"A中".getBytes(StandardCharsets.UTF_8)` is `[65, -28, -72, -83]`: in UTF-8, `A` is one byte and `中` is three. (Java's `byte` is signed, lesson 02, so bytes above 127 print as negative numbers: `-28` is `0xE4`.) In UTF-16BE both are two bytes, `[0, 65, 78, 45]`. ISO-8859-1 has no `中` at all, so `getBytes` gives `[65, 63]`: a `?` (63) replaces the lost character.
+A file holds **bytes**. A `String` holds **characters**. A **charset** (character encoding) is the rule that turns one into the other ([Exercise 3](../../code/part-1-core-java/23-file-io-and-console-input/Ex3Charsets.java)). `"A中".getBytes(StandardCharsets.UTF_8)` is `[65, -28, -72, -83]`: in UTF-8, `A` is one byte and `中` is three. (Java's `byte` is signed, lesson 02, so bytes above 127 print as negative numbers: `-28` is `0xE4`.) In UTF-16BE both are two bytes, `[0, 65, 78, 45]`. ISO-8859-1 has no `中` at all, so `getBytes` gives `[65, 63]`: a `?` (63) replaces the lost character.
 
 ```mermaid
 flowchart LR
@@ -123,7 +123,7 @@ So on JDK 25, UTF-8 is what you get almost everywhere for files. Console output 
 
 ## Big files: a line at a time
 
-`readAllLines` and `readString` load the whole file into memory. For a log of several gigabytes that fails with `OutOfMemoryError`. Two tools read a line at a time instead ([Exercise 4](../../code/23-file-io-and-console-input/Ex4BigFiles.java)). The examples read the lesson's sample file [`orders.csv`](../../code/23-file-io-and-console-input/orders.csv): a header row, eight orders (one of them malformed), a blank line and a Chinese city name.
+`readAllLines` and `readString` load the whole file into memory. For a log of several gigabytes that fails with `OutOfMemoryError`. Two tools read a line at a time instead ([Exercise 4](../../code/part-1-core-java/23-file-io-and-console-input/Ex4BigFiles.java)). The examples read the lesson's sample file [`orders.csv`](../../code/part-1-core-java/23-file-io-and-console-input/orders.csv): a header row, eight orders (one of them malformed), a blank line and a Chinese city name.
 
 ### `Files.lines`: a lazy stream
 
@@ -166,7 +166,7 @@ try (BufferedReader in = Files.newBufferedReader(csv)) {
 
 ## Files and folders
 
-`Files` also manages the file system itself ([Exercise 5](../../code/23-file-io-and-console-input/Ex5FilesAndDirs.java)). Exercise 5 works in a fixed folder `ex5-sandbox` under the working directory, so its messages show short paths, and deletes it in a `finally` block.
+`Files` also manages the file system itself ([Exercise 5](../../code/part-1-core-java/23-file-io-and-console-input/Ex5FilesAndDirs.java)). Exercise 5 works in a fixed folder `ex5-sandbox` under the working directory, so its messages show short paths, and deletes it in a `finally` block.
 
 | Method | Does | Fails with |
 |---|---|---|
@@ -277,7 +277,7 @@ Use one of them per program: both read ahead into their own buffer, so mixing tw
 
 ### `Scanner`
 
-`java.util.Scanner` splits the input into **tokens** (separated by whitespace) and **lines** ([Exercise 6](../../code/23-file-io-and-console-input/Ex6ScannerInput.java)):
+`java.util.Scanner` splits the input into **tokens** (separated by whitespace) and **lines** ([Exercise 6](../../code/part-1-core-java/23-file-io-and-console-input/Ex6ScannerInput.java)):
 
 | Method | Reads | Leaves behind |
 |---|---|---|
@@ -342,9 +342,9 @@ while ((line = in.readLine()) != null) {
 
 ## Full example
 
-### [`SalesReport.java`](../../code/23-file-io-and-console-input/SalesReport.java)
+### [`SalesReport.java`](../../code/part-1-core-java/23-file-io-and-console-input/SalesReport.java)
 
-It reads [`orders.csv`](../../code/23-file-io-and-console-input/orders.csv) (rows like `1003,Wei,上海,Tea 茶,2,899`), totals the sales per city and the units per item, writes a report file and reads it back:
+It reads [`orders.csv`](../../code/part-1-core-java/23-file-io-and-console-input/orders.csv) (rows like `1003,Wei,上海,Tea 茶,2,899`), totals the sales per city and the units per item, writes a report file and reads it back:
 
 - An `Order` record (lesson 11) with a `static Order parse(String line)` that splits on commas and throws `IllegalArgumentException` (or its subclass `NumberFormatException`) for a bad row.
 - `load` reads with `Files.newBufferedReader` in try-with-resources: it skips the header and blank lines, and reports bad rows instead of stopping.
@@ -376,17 +376,17 @@ Total: 80.97 from 7 orders
 The Chinese text survives the whole round trip (CSV to `String` to report file and back) because every step uses UTF-8. (`上海` counts as 2 characters for `%`-padding but takes up 4 columns in most terminals, which is why padding is kept to the left of the names.) `TreeMap` plus an explicit sort by value keeps the order fixed. Started from the repo root instead, the relative path points somewhere else:
 
 ```text
-cannot find orders.csv in the working directory; run from code/23-file-io-and-console-input
+cannot find orders.csv in the working directory; run from code/part-1-core-java/23-file-io-and-console-input
 ```
 
 ---
 
 ## Exercises
 
-All code for this lesson is in [`code/23-file-io-and-console-input/`](../../code/23-file-io-and-console-input/), along with the sample file `orders.csv`. Several programs open `orders.csv` by a relative path, so run them from that folder. The console exercises get their input from `printf` through a pipe:
+All code for this lesson is in [`code/part-1-core-java/23-file-io-and-console-input/`](../../code/part-1-core-java/23-file-io-and-console-input/), along with the sample file `orders.csv`. Several programs open `orders.csv` by a relative path, so run them from that folder. The console exercises get their input from `printf` through a pipe:
 
 ```bash
-cd code/23-file-io-and-console-input
+cd code/part-1-core-java/23-file-io-and-console-input
 javac -d out *.java
 java -cp out SalesReport
 java -cp out Ex1Paths      # ...and so on for Ex2 to Ex5
@@ -396,7 +396,7 @@ printf 'A中\n10\n 20\n\nabc\n12\n' | java -cp out Ex7LineInput
 
 No program leaves files behind: Exercises 2–4 and `SalesReport` use temporary folders, and Exercise 5 deletes its `ex5-sandbox` folder.
 
-### 1. Paths and the working directory: [`Ex1Paths.java`](../../code/23-file-io-and-console-input/Ex1Paths.java)
+### 1. Paths and the working directory: [`Ex1Paths.java`](../../code/part-1-core-java/23-file-io-and-console-input/Ex1Paths.java)
 
 ```text
 rel = orders.csv, isAbsolute false
@@ -419,7 +419,7 @@ orders.csv exists here? true
 
 All the `Path` methods work on names only; just the last line touches the disk. Run from the repo root, the last two lines become `learn-java-springboot` and `false`.
 
-### 2. Small files and open options: [`Ex2SmallFiles.java`](../../code/23-file-io-and-console-input/Ex2SmallFiles.java)
+### 2. Small files and open options: [`Ex2SmallFiles.java`](../../code/part-1-core-java/23-file-io-and-console-input/Ex2SmallFiles.java)
 
 ```text
 after writeString: "first line\n"
@@ -437,7 +437,7 @@ temp dir deleted: true
 
 A plain write overwrites, `APPEND` adds, `CREATE_NEW` refuses an existing file. The three short lines take 18 bytes because `茶` is 3 bytes in UTF-8 and each line ends with a 1-byte (on Linux) `\n`.
 
-### 3. Charsets: [`Ex3Charsets.java`](../../code/23-file-io-and-console-input/Ex3Charsets.java)
+### 3. Charsets: [`Ex3Charsets.java`](../../code/part-1-core-java/23-file-io-and-console-input/Ex3Charsets.java)
 
 ```text
 "A中" length() = 2
@@ -456,7 +456,7 @@ FileReader read back: 茶 (3 bytes on disk)
 
 The same two characters are 4, 4 or (lossily) 2 bytes depending on the charset. Reading with the wrong one gives four wrong characters or an exception. `FileReader` read UTF-8 correctly because the default charset is UTF-8 on JDK 18 and later.
 
-### 4. Big files, line by line: [`Ex4BigFiles.java`](../../code/23-file-io-and-console-input/Ex4BigFiles.java)
+### 4. Big files, line by line: [`Ex4BigFiles.java`](../../code/part-1-core-java/23-file-io-and-console-input/Ex4BigFiles.java)
 
 ```text
 London orders: 2
@@ -471,7 +471,7 @@ customers.txt: [Ada, Grace, Linus, Wei]
 
 `Files.lines` stopped reading after the first match. `readLine` counted all 10 lines, including the blank one, and `BufferedWriter` wrote the distinct customers one per line.
 
-### 5. Files, folders and their exceptions: [`Ex5FilesAndDirs.java`](../../code/23-file-io-and-console-input/Ex5FilesAndDirs.java)
+### 5. Files, folders and their exceptions: [`Ex5FilesAndDirs.java`](../../code/part-1-core-java/23-file-io-and-console-input/Ex5FilesAndDirs.java)
 
 ```text
 created ex5-sandbox/docs/2026, isDirectory true
@@ -499,7 +499,7 @@ sandbox exists after cleanup? false
 
 `list` sees one level and `walk` sees everything; both are sorted for a fixed order. Each failure is a specific `IOException` subclass naming the path, where the legacy `File.delete()` only says `false`.
 
-### 6. `Scanner` and the leftover newline: [`Ex6ScannerInput.java`](../../code/23-file-io-and-console-input/Ex6ScannerInput.java)
+### 6. `Scanner` and the leftover newline: [`Ex6ScannerInput.java`](../../code/part-1-core-java/23-file-io-and-console-input/Ex6ScannerInput.java)
 
 ```bash
 printf 'Ada Lovelace\n36\nLondon\nseven 7x\n42\nthat is all\n上海\n' | java -cp out Ex6ScannerInput
@@ -528,7 +528,7 @@ age? Exception in thread "main" java.util.InputMismatchException
 	at Ex6ScannerInput.main(Ex6ScannerInput.java:15)
 ```
 
-### 7. Bytes, `readLine` and `null`: [`Ex7LineInput.java`](../../code/23-file-io-and-console-input/Ex7LineInput.java)
+### 7. Bytes, `readLine` and `null`: [`Ex7LineInput.java`](../../code/part-1-core-java/23-file-io-and-console-input/Ex7LineInput.java)
 
 ```bash
 printf 'A中\n10\n 20\n\nabc\n12\n' | java -cp out Ex7LineInput

@@ -27,7 +27,7 @@ A build script is a program, but a good one reads almost like a configuration fi
 The lesson folder holds the same small app twice, once built by Maven and once by Gradle, with identical Java sources: an app that turns two `Tool` records into JSON with **Gson** (the one dependency) and back, plus one **JUnit 6** test class.
 
 ```text
-code/31-gradle-at-a-glance/
+code/part-2-ecosystem/31-gradle-at-a-glance/
 ├── maven-version/
 │   ├── pom.xml
 │   └── src/main/java/...  src/test/java/...
@@ -40,7 +40,7 @@ code/31-gradle-at-a-glance/
     └── src/main/java/...  src/test/java/...
 ```
 
-[`gradle-version/build.gradle.kts`](../../code/31-gradle-at-a-glance/gradle-version/build.gradle.kts), with the Maven equivalent in each comment:
+[`gradle-version/build.gradle.kts`](../../code/part-2-ecosystem/31-gradle-at-a-glance/gradle-version/build.gradle.kts), with the Maven equivalent in each comment:
 
 ```kotlin
 plugins {
@@ -76,7 +76,7 @@ tasks.test {
 }
 ```
 
-The artifact name comes from [`settings.gradle.kts`](../../code/31-gradle-at-a-glance/gradle-version/settings.gradle.kts): `rootProject.name = "build-tools"`. The [`pom.xml`](../../code/31-gradle-at-a-glance/maven-version/pom.xml) says the same in 87 lines, many of them pinning plugin versions; Gradle's `java` plugin ships with Gradle, so pinning the Gradle version pins it too.
+The artifact name comes from [`settings.gradle.kts`](../../code/part-2-ecosystem/31-gradle-at-a-glance/gradle-version/settings.gradle.kts): `rootProject.name = "build-tools"`. The [`pom.xml`](../../code/part-2-ecosystem/31-gradle-at-a-glance/maven-version/pom.xml) says the same in 87 lines, many of them pinning plugin versions; Gradle's `java` plugin ships with Gradle, so pinning the Gradle version pins it too.
 
 | `pom.xml` | `build.gradle.kts` / `settings.gradle.kts` |
 |---|---|
@@ -300,7 +300,7 @@ flowchart LR
     CC["configuration cache"] -. "same command, same<br/>build files: no scripts run,<br/>skip step 2" .-> EXE
 ```
 
-The **configuration cache** stores the finished task graph (the result of step 2). On a hit, Gradle runs no settings or build scripts at all and goes straight to execution. That is what `Calculating task graph ...` / `Configuration cache entry stored.` and `Reusing configuration cache.` / `Configuration cache entry reused.` report. It is switched on by one line in [`gradle.properties`](../../code/31-gradle-at-a-glance/gradle-version/gradle.properties), the same line `gradle init` writes in Gradle 9:
+The **configuration cache** stores the finished task graph (the result of step 2). On a hit, Gradle runs no settings or build scripts at all and goes straight to execution. That is what `Calculating task graph ...` / `Configuration cache entry stored.` and `Reusing configuration cache.` / `Configuration cache entry reused.` report. It is switched on by one line in [`gradle.properties`](../../code/part-2-ecosystem/31-gradle-at-a-glance/gradle-version/gradle.properties), the same line `gradle init` writes in Gradle 9:
 
 ```properties
 org.gradle.configuration-cache=true
@@ -383,12 +383,12 @@ Jars always go to `build/libs/`, named `<project name>-<version>.jar`. Gradle al
 
 ## Full example
 
-### [`maven-version/`](../../code/31-gradle-at-a-glance/maven-version/) and [`gradle-version/`](../../code/31-gradle-at-a-glance/gradle-version/)
+### [`maven-version/`](../../code/part-2-ecosystem/31-gradle-at-a-glance/maven-version/) and [`gradle-version/`](../../code/part-2-ecosystem/31-gradle-at-a-glance/gradle-version/)
 
-[`BuildToolsApp.java`](../../code/31-gradle-at-a-glance/gradle-version/src/main/java/com/example/buildtools/BuildToolsApp.java) serializes two `Tool` records with [`ToolJson`](../../code/31-gradle-at-a-glance/gradle-version/src/main/java/com/example/buildtools/ToolJson.java) (Gson), parses the JSON back, compares, and reports which jar Gson was loaded from (lesson 25's code source). [`ToolJsonTest`](../../code/31-gradle-at-a-glance/gradle-version/src/test/java/com/example/buildtools/ToolJsonTest.java) checks the JSON text and the round trip. Both builds compile for Java 25, pass the two tests, and run the program the same way:
+[`BuildToolsApp.java`](../../code/part-2-ecosystem/31-gradle-at-a-glance/gradle-version/src/main/java/com/example/buildtools/BuildToolsApp.java) serializes two `Tool` records with [`ToolJson`](../../code/part-2-ecosystem/31-gradle-at-a-glance/gradle-version/src/main/java/com/example/buildtools/ToolJson.java) (Gson), parses the JSON back, compares, and reports which jar Gson was loaded from (lesson 25's code source). [`ToolJsonTest`](../../code/part-2-ecosystem/31-gradle-at-a-glance/gradle-version/src/test/java/com/example/buildtools/ToolJsonTest.java) checks the JSON text and the round trip. Both builds compile for Java 25, pass the two tests, and run the program the same way:
 
 ```text
-$ cd code/31-gradle-at-a-glance/maven-version
+$ cd code/part-2-ecosystem/31-gradle-at-a-glance/maven-version
 $ mvn -q compile exec:java
 JSON:  [{"name":"Maven","buildFile":"pom.xml","outputDir":"target"},{"name":"Gradle","buildFile":"build.gradle.kts","outputDir":"build"}]
 back:  Tool[name=Gradle, buildFile=build.gradle.kts, outputDir=build]
@@ -409,10 +409,10 @@ Same sources, same dependency, same output. Only the jar's location differs: `~/
 
 ## Exercises
 
-The exercises are six small Gradle projects that share **one wrapper**: the lesson folder itself is a **multi-project build**. Its [`settings.gradle.kts`](../../code/31-gradle-at-a-glance/settings.gradle.kts) includes `ex1-tasks` … `ex6-groovy-dsl` and declares `mavenCentral()` once for all of them, so each exercise has only its own build file and sources. `maven-version/` and `gradle-version/` are not included: each has its own settings file, which makes it a separate build. A task in a sub-project is addressed by its **path**, `:<project>:<task>`:
+The exercises are six small Gradle projects that share **one wrapper**: the lesson folder itself is a **multi-project build**. Its [`settings.gradle.kts`](../../code/part-2-ecosystem/31-gradle-at-a-glance/settings.gradle.kts) includes `ex1-tasks` … `ex6-groovy-dsl` and declares `mavenCentral()` once for all of them, so each exercise has only its own build file and sources. `maven-version/` and `gradle-version/` are not included: each has its own settings file, which makes it a separate build. A task in a sub-project is addressed by its **path**, `:<project>:<task>`:
 
 ```bash
-cd code/31-gradle-at-a-glance
+cd code/part-2-ecosystem/31-gradle-at-a-glance
 ./gradlew projects                     # lists the six exercise projects
 ./gradlew :ex1-tasks:greet             # ...and so on for each exercise
 ./gradlew build                        # builds every exercise
@@ -420,7 +420,7 @@ cd code/31-gradle-at-a-glance
 
 Times, absolute paths (shortened to `.../`) and the order of independent tasks vary between runs.
 
-### 1. Tasks and `dependsOn`: [`ex1-tasks`](../../code/31-gradle-at-a-glance/ex1-tasks/build.gradle.kts)
+### 1. Tasks and `dependsOn`: [`ex1-tasks`](../../code/part-2-ecosystem/31-gradle-at-a-glance/ex1-tasks/build.gradle.kts)
 
 ```text
 $ ./gradlew :ex1-tasks:greet
@@ -441,7 +441,7 @@ BUILD SUCCESSFUL in 2s
 
 `greet` depends on `prepare` and `compileNotes`, and `compileNotes` depends on `prepare` too; in the graph `prepare` is one node, so it runs once. Code in `doLast { }` runs when the task executes, and `group`/`description` put `greet` into the `tasks` listing under "Lesson tasks".
 
-### 2. Inputs, outputs and `UP-TO-DATE`: [`ex2-incremental`](../../code/31-gradle-at-a-glance/ex2-incremental/build.gradle.kts)
+### 2. Inputs, outputs and `UP-TO-DATE`: [`ex2-incremental`](../../code/part-2-ecosystem/31-gradle-at-a-glance/ex2-incremental/build.gradle.kts)
 
 ```text
 $ ./gradlew :ex2-incremental:writeMessage
@@ -469,7 +469,7 @@ Reusing configuration cache.
 
 The task declares the `message` property as input and `build/message.txt` as output, so it reruns only when `-Pmessage` changes the input. `touch` changes the timestamp but not the content, so `compileJava` stays `UP-TO-DATE`; with a comment line added to `Counter.java` (removed again afterwards), `--info` gives the reason it reran: `Input property 'stableSources' file .../Counter.java has changed.` A first version of the script read a script-level `val` inside `doLast`, and the configuration cache refused it: `cannot serialize Gradle script object references as these are not supported with the configuration cache.` Declaring the `val` inside the task's configuration block fixed it.
 
-### 3. Configurations: [`ex3-configurations`](../../code/31-gradle-at-a-glance/ex3-configurations/build.gradle.kts)
+### 3. Configurations: [`ex3-configurations`](../../code/part-2-ecosystem/31-gradle-at-a-glance/ex3-configurations/build.gradle.kts)
 
 ```text
 $ ./gradlew -q :ex3-configurations:run
@@ -491,7 +491,7 @@ compileClasspath - Compile classpath for source set 'main'.
 
 `commons-lang3` and `slf4j-api` are `implementation`, so they are on both classpaths. `jspecify` (`compileOnly`, for the `@Nullable` annotation) is needed to compile but absent at run time; `slf4j-simple` (`runtimeOnly`) is the opposite: the code never names it, yet it prints the log line (lesson 30 covers SLF4J with Logback). A `simplelogger.properties` resource sends that line to standard output so it doesn't interleave with `System.out`.
 
-### 4. `run --args` and `installDist`: [`ex4-application`](../../code/31-gradle-at-a-glance/ex4-application/build.gradle.kts)
+### 4. `run --args` and `installDist`: [`ex4-application`](../../code/part-2-ecosystem/31-gradle-at-a-glance/ex4-application/build.gradle.kts)
 
 ```text
 $ ./gradlew -q :ex4-application:run --args="ada grace"
@@ -514,7 +514,7 @@ args: []
 
 `installDist` lays out a runnable app: `lib/` with the project jar and its dependencies, and `bin/` scripts that build the classpath from them. `applicationDefaultJvmArgs` bakes `-Dgreeting=Hi` into the script, and `JAVA_OPTS` overrides it. The jar has no version in its name because this project sets none, and `StringUtils.capitalize` changes only the first letter.
 
-### 5. Test output and a failing test: [`ex5-testing`](../../code/31-gradle-at-a-glance/ex5-testing/build.gradle.kts)
+### 5. Test output and a failing test: [`ex5-testing`](../../code/part-2-ecosystem/31-gradle-at-a-glance/ex5-testing/build.gradle.kts)
 
 ```text
 $ ./gradlew :ex5-testing:test -PbreakTest
@@ -541,7 +541,7 @@ BUILD FAILED in 3s
 
 `testLogging { events(...) }` lists passed and skipped tests too, and `exceptionFormat = FULL` adds the assertion message. `-PbreakTest` sets a Gradle property, which the build passes to the test JVM as the system property `breakTest`; it makes one expectation wrong on purpose; without it, all three lines read `SKIPPED`, `PASSED`, `PASSED` and the build succeeds. A failed test fails the `test` task and therefore `build`.
 
-### 6. The Groovy DSL: [`ex6-groovy-dsl/build.gradle`](../../code/31-gradle-at-a-glance/ex6-groovy-dsl/build.gradle)
+### 6. The Groovy DSL: [`ex6-groovy-dsl/build.gradle`](../../code/part-2-ecosystem/31-gradle-at-a-glance/ex6-groovy-dsl/build.gradle)
 
 ```text
 $ ./gradlew -q :ex6-groovy-dsl:hello :ex6-groovy-dsl:run

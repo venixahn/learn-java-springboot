@@ -38,7 +38,7 @@ public class SalesReport {
             orders = load(input);
         } catch (NoSuchFileException e) {
             System.out.println("cannot find " + e.getFile()
-                    + " in the working directory; run from code/23-file-io-and-console-input");
+                    + " in the working directory; run from code/part-1-core-java/23-file-io-and-console-input");
             return;
         }
         System.out.println("loaded " + orders.size() + " orders from " + input);

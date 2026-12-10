@@ -8,7 +8,7 @@
 
 ## Why `java.time`?
 
-Java has had three date APIs. The first two, `java.util.Date` (Java 1.0) and `java.util.Calendar` (Java 1.1), are famous for being hard to use correctly. Java 8 added the `java.time` package, designed (as JSR-310) by the author of the popular Joda-Time library, and it is the one to use in new code ([Exercise 1](../../code/22-dates-and-times/Ex1OldApiProblems.java)).
+Java has had three date APIs. The first two, `java.util.Date` (Java 1.0) and `java.util.Calendar` (Java 1.1), are famous for being hard to use correctly. Java 8 added the `java.time` package, designed (as JSR-310) by the author of the popular Joda-Time library, and it is the one to use in new code ([Exercise 1](../../code/part-1-core-java/22-dates-and-times/Ex1OldApiProblems.java)).
 
 What went wrong with the old classes:
 
@@ -25,7 +25,7 @@ In `java.time` months run from 1 to 12 (or use the `Month` enum: `Month.MARCH`),
 
 ## The main types
 
-Each type answers a different question. The first three have **no time zone** at all; they are "what is written on a calendar or a clock on the wall" ([Exercise 2](../../code/22-dates-and-times/Ex2MainTypes.java)):
+Each type answers a different question. The first three have **no time zone** at all; they are "what is written on a calendar or a clock on the wall" ([Exercise 2](../../code/part-1-core-java/22-dates-and-times/Ex2MainTypes.java)):
 
 | Type | Holds | Example `toString()` | Typical use |
 |---|---|---|---|
@@ -86,7 +86,7 @@ Every date and time type has a `now()` method: `LocalDate.now()`, `Instant.now()
 
 ## Immutable: always use the return value
 
-Every "change" method in `java.time` (`plusDays`, `withYear`, `atZone`, ...) returns a **new** object and leaves the original alone, exactly like `String` methods (lesson 03). That makes these objects safe to share, but it creates one classic bug ([Exercise 3](../../code/22-dates-and-times/Ex3ImmutableBug.java)):
+Every "change" method in `java.time` (`plusDays`, `withYear`, `atZone`, ...) returns a **new** object and leaves the original alone, exactly like `String` methods (lesson 03). That makes these objects safe to share, but it creates one classic bug ([Exercise 3](../../code/part-1-core-java/22-dates-and-times/Ex3ImmutableBug.java)):
 
 ```java
 static LocalDate dueDateBuggy(LocalDate borrowed) {
@@ -108,7 +108,7 @@ Compare values with `equals`, never `==`: two `LocalDate`s for the same day are 
 
 ## Arithmetic and comparison
 
-[Exercise 4](../../code/22-dates-and-times/Ex4Arithmetic.java) starts from `2026-01-31`:
+[Exercise 4](../../code/part-1-core-java/22-dates-and-times/Ex4Arithmetic.java) starts from `2026-01-31`:
 
 ```java
 start.plusDays(1)                                        // 2026-02-01
@@ -154,7 +154,7 @@ ChronoUnit.DAYS.between(to, from)     // -344
 
 ## `Duration` vs `Period`
 
-Two types describe an amount of time, and they measure differently ([Exercise 5](../../code/22-dates-and-times/Ex5ZonesAndDst.java)):
+Two types describe an amount of time, and they measure differently ([Exercise 5](../../code/part-1-core-java/22-dates-and-times/Ex5ZonesAndDst.java)):
 
 | | `Duration` | `Period` |
 |---|---|---|
@@ -231,7 +231,7 @@ In a **gap**, the local time is shifted later by the length of the gap (one hour
 
 ### ISO by default
 
-Every type's `toString()` prints ISO-8601, and its `parse` method reads the same format back. No formatter, no locale ([Exercise 6](../../code/22-dates-and-times/Ex6ParseFormat.java)):
+Every type's `toString()` prints ISO-8601, and its `parse` method reads the same format back. No formatter, no locale ([Exercise 6](../../code/part-1-core-java/22-dates-and-times/Ex6ParseFormat.java)):
 
 ```java
 LocalDate.parse("2026-03-08")                                          // 2026-03-08
@@ -297,7 +297,7 @@ date        day        yyyy        YYYY (US)   YYYY (UK)
 
 ## `Clock`: making "now" testable
 
-A method that calls `LocalDate.now()` gives a different answer every day, so you can't test "is this coupon still valid on New Year's Eve?". The fix is to pass in a `java.time.Clock` and call `now(clock)` ([Exercise 7](../../code/22-dates-and-times/Ex7ClockAndInterop.java)):
+A method that calls `LocalDate.now()` gives a different answer every day, so you can't test "is this coupon still valid on New Year's Eve?". The fix is to pass in a `java.time.Clock` and call `now(clock)` ([Exercise 7](../../code/part-1-core-java/22-dates-and-times/Ex7ClockAndInterop.java)):
 
 ```java
 static class Ex7Coupon {
@@ -347,7 +347,7 @@ Instant back = legacy.toInstant();    // old -> new; 2026-03-08T07:00:00Z, equal
 
 ## Full example
 
-### [`SubscriptionDemo.java`](../../code/22-dates-and-times/SubscriptionDemo.java)
+### [`SubscriptionDemo.java`](../../code/part-1-core-java/22-dates-and-times/SubscriptionDemo.java)
 
 A `Subscription` record holds a customer, a start date, a trial `Period` and the customer's `ZoneId`. The program:
 
@@ -395,10 +395,10 @@ February's bill falls on the 28th, and March's is back on the 31st because each 
 
 ## Exercises
 
-All code for this lesson is in [`code/22-dates-and-times/`](../../code/22-dates-and-times/). Compile and run it from there:
+All code for this lesson is in [`code/part-1-core-java/22-dates-and-times/`](../../code/part-1-core-java/22-dates-and-times/). Compile and run it from there:
 
 ```bash
-cd code/22-dates-and-times
+cd code/part-1-core-java/22-dates-and-times
 javac -d out *.java
 java -cp out SubscriptionDemo
 java -cp out Ex1OldApiProblems      # ...and so on for each class
@@ -406,7 +406,7 @@ java -cp out Ex1OldApiProblems      # ...and so on for each class
 
 Every exercise uses fixed dates, explicit `ZoneId`s and explicit `Locale`s, so the outputs below are the same on any machine.
 
-### 1. The old API's problems: [`Ex1OldApiProblems.java`](../../code/22-dates-and-times/Ex1OldApiProblems.java)
+### 1. The old API's problems: [`Ex1OldApiProblems.java`](../../code/part-1-core-java/22-dates-and-times/Ex1OldApiProblems.java)
 
 ```text
 Calendar set(2026, 3, 15): MONTH field = 3, as an Instant = 2026-04-15T00:00:00Z
@@ -420,7 +420,7 @@ plusDays(1) = 2026-03-16, original still 2026-03-15
 
 `Calendar`'s month `3` is April, and a `Date` held in a `final` field still changes when the caller mutates it. `LocalDate` uses 1-based months and returns new objects instead of changing.
 
-### 2. The main types: [`Ex2MainTypes.java`](../../code/22-dates-and-times/Ex2MainTypes.java)
+### 2. The main types: [`Ex2MainTypes.java`](../../code/part-1-core-java/22-dates-and-times/Ex2MainTypes.java)
 
 ```text
 LocalDate      2026-07-14
@@ -439,7 +439,7 @@ its LocalTime     16:30
 
 One local value gains a zone, then becomes an offset date-time and an `Instant`. The `Instant` only gets a date and a time again once it is placed in a zone. `toString` omits zero seconds for the local and zoned types but always prints them for `Instant`.
 
-### 3. The ignored return value: [`Ex3ImmutableBug.java`](../../code/22-dates-and-times/Ex3ImmutableBug.java)
+### 3. The ignored return value: [`Ex3ImmutableBug.java`](../../code/part-1-core-java/22-dates-and-times/Ex3ImmutableBug.java)
 
 ```text
 borrowed       2026-12-08
@@ -452,7 +452,7 @@ a.equals(b) = true, a == b: false
 
 Calling `plusDays` without using the result changes nothing. Reassigning the variable or chaining calls is the right pattern, and `equals` (not `==`) compares values.
 
-### 4. Arithmetic, comparison and distance: [`Ex4Arithmetic.java`](../../code/22-dates-and-times/Ex4Arithmetic.java)
+### 4. Arithmetic, comparison and distance: [`Ex4Arithmetic.java`](../../code/part-1-core-java/22-dates-and-times/Ex4Arithmetic.java)
 
 ```text
 start               2026-01-31
@@ -480,7 +480,7 @@ DAYS.between 22:00 and next day 21:59 = 0 (whole days only)
 
 Month and year arithmetic clamps to the last valid day instead of failing, and a clamped date stays clamped. `between` counts whole units only and is negative when the dates are reversed.
 
-### 5. Duration, Period, zones and DST: [`Ex5ZonesAndDst.java`](../../code/22-dates-and-times/Ex5ZonesAndDst.java)
+### 5. Duration, Period, zones and DST: [`Ex5ZonesAndDst.java`](../../code/part-1-core-java/22-dates-and-times/Ex5ZonesAndDst.java)
 
 ```text
 start                      2026-03-07T09:00-05:00[America/New_York]
@@ -510,7 +510,7 @@ minutes between the two 01:30s: 60
 
 Across the spring-forward night a calendar day is 23 hours, so `Period` and `Duration` land an hour apart. A missing local time moves forward by the gap; a doubled one takes the earlier offset unless asked for the later.
 
-### 6. Parsing and formatting: [`Ex6ParseFormat.java`](../../code/22-dates-and-times/Ex6ParseFormat.java)
+### 6. Parsing and formatting: [`Ex6ParseFormat.java`](../../code/part-1-core-java/22-dates-and-times/Ex6ParseFormat.java)
 
 ```text
 parsed 2026-03-08 | 2026-03-08T14:05:30 | 2026-03-08T14:05:30-04:00[America/New_York]
@@ -544,7 +544,7 @@ SMART (default), 2026-02-29 -> 2026-02-28
 
 Names follow the formatter's `Locale`, and bad text throws `DateTimeParseException` with the position or the reason. `YYYY` gives the wrong year near New Year, differently for US and UK week rules; `uuuu` with `STRICT` is the safest pattern for parsing.
 
-### 7. `Clock` and `Date` interop: [`Ex7ClockAndInterop.java`](../../code/22-dates-and-times/Ex7ClockAndInterop.java)
+### 7. `Clock` and `Date` interop: [`Ex7ClockAndInterop.java`](../../code/part-1-core-java/22-dates-and-times/Ex7ClockAndInterop.java)
 
 ```text
 clock            FixedClock[2026-12-31T23:30:00Z,Europe/Berlin]

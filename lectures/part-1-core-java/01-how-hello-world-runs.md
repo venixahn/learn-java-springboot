@@ -8,7 +8,7 @@
 
 ## The code
 
-File: [`code/01-how-hello-world-runs/Main.java`](../../code/01-how-hello-world-runs/Main.java)
+File: [`code/part-1-core-java/01-how-hello-world-runs/Main.java`](../../code/part-1-core-java/01-how-hello-world-runs/Main.java)
 
 ```java
 public class Main {
@@ -40,7 +40,7 @@ Why bother with a middle step? Bytecode is the same on every platform. You compi
 ## Step 1 — Compile with `javac`
 
 ```bash
-cd code/01-how-hello-world-runs   # run everything from the lesson's code folder
+cd code/part-1-core-java/01-how-hello-world-runs   # run everything from the lesson's code folder
 javac -d out Main.java
 ```
 
@@ -211,15 +211,15 @@ flowchart TB
 
 ## Exercises
 
-All code for this lesson is in [`code/01-how-hello-world-runs/`](../../code/01-how-hello-world-runs/). Compile and run it from there:
+All code for this lesson is in [`code/part-1-core-java/01-how-hello-world-runs/`](../../code/part-1-core-java/01-how-hello-world-runs/). Compile and run it from there:
 
 ```bash
-cd code/01-how-hello-world-runs
+cd code/part-1-core-java/01-how-hello-world-runs
 javac -d out *.java
 java -cp out Ex1Args hello world      # ...and so on for each class
 ```
 
-### 1. Command-line arguments: [`Ex1Args.java`](../../code/01-how-hello-world-runs/Ex1Args.java)
+### 1. Command-line arguments: [`Ex1Args.java`](../../code/part-1-core-java/01-how-hello-world-runs/Ex1Args.java)
 
 ```text
 $ java -cp out Ex1Args hello world
@@ -235,7 +235,7 @@ args[0] = hello world
 
 Everything after the class name ends up in `args`. Spaces split arguments unless you put them in quotes.
 
-### 2. Edit without recompiling: [`Ex2StaleClass.java`](../../code/01-how-hello-world-runs/Ex2StaleClass.java)
+### 2. Edit without recompiling: [`Ex2StaleClass.java`](../../code/part-1-core-java/01-how-hello-world-runs/Ex2StaleClass.java)
 
 This transcript (from a scratch copy) compiles, changes `"Version 1"` to `"Version 2"` in the source, and runs again **without** `javac`:
 
@@ -253,7 +253,7 @@ Version 2
 
 `java -cp out` runs the old `.class` file. It never looks at your `.java` source. Forgetting to recompile is a classic "why didn't my change do anything?" moment. (`java Ex2StaleClass.java` would always compile fresh.)
 
-### 3. A missing semicolon: [`Ex3MissingSemicolon.java`](../../code/01-how-hello-world-runs/Ex3MissingSemicolon.java)
+### 3. A missing semicolon: [`Ex3MissingSemicolon.java`](../../code/part-1-core-java/01-how-hello-world-runs/Ex3MissingSemicolon.java)
 
 The broken line `System.out.println("Hello, Java!")` gives:
 
@@ -272,7 +272,7 @@ Hello, Java!
 
 Read errors as **file:line: message**, and the `^` points to where the compiler got stuck. Because of the error, no `.class` file was written, so there was nothing to run.
 
-### 4. Find your code in the bytecode: [`Ex4Javap.java`](../../code/01-how-hello-world-runs/Ex4Javap.java)
+### 4. Find your code in the bytecode: [`Ex4Javap.java`](../../code/part-1-core-java/01-how-hello-world-runs/Ex4Javap.java)
 
 ```text
 $ java -cp out Ex4Javap
@@ -303,7 +303,7 @@ public class Ex4Javap {
 
 Your string shows up after `ldc`. There's no addition in the bytecode: `javac` already worked out `2 + 3` and stored `5` directly (`iconst_5`). Note also that this `println` takes an `(I)` (an `int`), not a `String`.
 
-### 5. A compact program: [`Ex5Compact.java`](../../code/01-how-hello-world-runs/Ex5Compact.java)
+### 5. A compact program: [`Ex5Compact.java`](../../code/part-1-core-java/01-how-hello-world-runs/Ex5Compact.java)
 
 ```text
 $ java -cp out Ex5Compact

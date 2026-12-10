@@ -73,7 +73,7 @@ flowchart TD
 
 (SLF4J 1.x used a different mechanism, "static binding"; old provider jars built for 1.x are ignored by 2.x, which warns about them only when it finds no 2.x provider.)
 
-With only `slf4j-api` and no provider ([Exercise 1](../../code/30-logging-with-slf4j-and-logback/ex1-no-provider/)), the program still runs, but SLF4J warns once on standard error and every log call does nothing:
+With only `slf4j-api` and no provider ([Exercise 1](../../code/part-2-ecosystem/30-logging-with-slf4j-and-logback/ex1-no-provider/)), the program still runs, but SLF4J warns once on standard error and every log call does nothing:
 
 ```text
 SLF4J(W): No SLF4J providers were found.
@@ -150,7 +150,7 @@ flowchart LR
     S -. "drops" .-> T
 ```
 
-The **default** depends on the provider. Logback with no configuration at all sets the root logger to `DEBUG`, so TRACE is off and everything else is on ([Exercise 2](../../code/30-logging-with-slf4j-and-logback/ex2-default-config/)). `OFF` is a sixth value for configuration only: it disables a logger entirely. `log.isDebugEnabled()` and friends ask whether a level is currently on.
+The **default** depends on the provider. Logback with no configuration at all sets the root logger to `DEBUG`, so TRACE is off and everything else is on ([Exercise 2](../../code/part-2-ecosystem/30-logging-with-slf4j-and-logback/ex2-default-config/)). `OFF` is a sixth value for configuration only: it disables a logger entirely. `log.isDebugEnabled()` and friends ask whether a level is currently on.
 
 ### `{}` placeholders, not string concatenation
 
@@ -159,7 +159,7 @@ log.debug("order {} total = {}", order.id(), order.total());   // good
 log.debug("order " + order.id() + " total = " + order.total()); // works, but wasteful
 ```
 
-Each `{}` is replaced by the next argument, using its `toString()`. The difference shows when the level is **off**: with placeholders, the logger checks the level first and never builds the message. With `+`, Java builds the whole string *before* calling `debug`, which then throws it away. [Exercise 3](../../code/30-logging-with-slf4j-and-logback/ex3-placeholders/) counts the `toString()` calls of an argument, with DEBUG disabled, over 1000 calls each:
+Each `{}` is replaced by the next argument, using its `toString()`. The difference shows when the level is **off**: with placeholders, the logger checks the level first and never builds the message. With `+`, Java builds the whole string *before* calling `debug`, which then throws it away. [Exercise 3](../../code/part-2-ecosystem/30-logging-with-slf4j-and-logback/ex3-placeholders/) counts the `toString()` calls of an argument, with DEBUG disabled, over 1000 calls each:
 
 ```text
 concatenation, debug off: 1000 toString calls
@@ -170,7 +170,7 @@ The arguments themselves are still evaluated: `log.debug("{}", expensiveDetails(
 
 ### Logging exceptions
 
-Pass the exception as the **last argument**, after the values for the placeholders. SLF4J recognises it as a `Throwable` and the provider prints the stack trace, including every `Caused by:` ([Exercise 4](../../code/30-logging-with-slf4j-and-logback/ex4-exceptions/)):
+Pass the exception as the **last argument**, after the values for the placeholders. SLF4J recognises it as a `Throwable` and the provider prints the stack trace, including every `Caused by:` ([Exercise 4](../../code/part-2-ecosystem/30-logging-with-slf4j-and-logback/ex4-exceptions/)):
 
 ```java
 log.error("order {} rejected", order.id(), e);      // message + full stack trace
@@ -192,7 +192,7 @@ log.atInfo()
 log.atDebug().log(() -> "details: " + expensiveDetails()); // lambda runs only if DEBUG is on
 ```
 
-Key-value pairs are structured data attached to the event; Logback prints them with `%kvp` as `orderId="42" total="30.0"` ([Exercise 5](../../code/30-logging-with-slf4j-and-logback/ex5-mdc-and-fluent/)). Tools that collect logs as JSON can search on them. For everyday messages, the classic `log.info("...", args)` style is still the most common.
+Key-value pairs are structured data attached to the event; Logback prints them with `%kvp` as `orderId="42" total="30.0"` ([Exercise 5](../../code/part-2-ecosystem/30-logging-with-slf4j-and-logback/ex5-mdc-and-fluent/)). Tools that collect logs as JSON can search on them. For everyday messages, the classic `log.info("...", args)` style is still the most common.
 
 ---
 
@@ -303,7 +303,7 @@ flowchart LR
     REN --> CLEAN["delete files older than<br/>maxHistory days or over totalSizeCap"]
 ```
 
-[Exercise 6](../../code/30-logging-with-slf4j-and-logback/ex6-rolling-file/) writes 60 lines and lists the folder.
+[Exercise 6](../../code/part-2-ecosystem/30-logging-with-slf4j-and-logback/ex6-rolling-file/) writes 60 lines and lists the folder.
 
 ---
 
@@ -335,7 +335,7 @@ Because the MDC belongs to the thread (lesson 24), two requests on two threads n
 
 ## Full example: an order processor
 
-[`order-processor/`](../../code/30-logging-with-slf4j-and-logback/order-processor/) has three classes in three packages: [`OrderApp`](../../code/30-logging-with-slf4j-and-logback/order-processor/src/main/java/com/example/logging/OrderApp.java) feeds four orders to [`OrderService`](../../code/30-logging-with-slf4j-and-logback/order-processor/src/main/java/com/example/logging/service/OrderService.java), which validates them and passes them to [`OrderRepository`](../../code/30-logging-with-slf4j-and-logback/order-processor/src/main/java/com/example/logging/repo/OrderRepository.java). Its [`logback.xml`](../../code/30-logging-with-slf4j-and-logback/order-processor/src/main/resources/logback.xml) combines the pieces above:
+[`order-processor/`](../../code/part-2-ecosystem/30-logging-with-slf4j-and-logback/order-processor/) has three classes in three packages: [`OrderApp`](../../code/part-2-ecosystem/30-logging-with-slf4j-and-logback/order-processor/src/main/java/com/example/logging/OrderApp.java) feeds four orders to [`OrderService`](../../code/part-2-ecosystem/30-logging-with-slf4j-and-logback/order-processor/src/main/java/com/example/logging/service/OrderService.java), which validates them and passes them to [`OrderRepository`](../../code/part-2-ecosystem/30-logging-with-slf4j-and-logback/order-processor/src/main/java/com/example/logging/repo/OrderRepository.java). Its [`logback.xml`](../../code/part-2-ecosystem/30-logging-with-slf4j-and-logback/order-processor/src/main/resources/logback.xml) combines the pieces above:
 
 - root level `INFO`, with `service` at `DEBUG` and `repo` at `WARN`;
 - a **console** appender with a `ThresholdFilter`, so the console shows only INFO and above even though `service` logs DEBUG;
@@ -343,7 +343,7 @@ Because the MDC belongs to the thread (lesson 24), two requests on two threads n
 - the console threshold written as `${CONSOLE_LEVEL:-INFO}`: a variable read from a system property, `INFO` if unset.
 
 ```bash
-cd code/30-logging-with-slf4j-and-logback/order-processor
+cd code/part-2-ecosystem/30-logging-with-slf4j-and-logback/order-processor
 mvn -q compile exec:java
 ```
 
@@ -422,17 +422,17 @@ Spring Boot (Part 3, from lesson 32) uses exactly this stack by default: SLF4J a
 
 ## Exercises
 
-Each exercise is its own small Maven project in [`code/30-logging-with-slf4j-and-logback/`](../../code/30-logging-with-slf4j-and-logback/). Run each from inside its folder:
+Each exercise is its own small Maven project in [`code/part-2-ecosystem/30-logging-with-slf4j-and-logback/`](../../code/part-2-ecosystem/30-logging-with-slf4j-and-logback/). Run each from inside its folder:
 
 ```bash
-cd code/30-logging-with-slf4j-and-logback/ex1-no-provider
+cd code/part-2-ecosystem/30-logging-with-slf4j-and-logback/ex1-no-provider
 mvn -q compile exec:java
 # ...and the same in ex2-default-config, ex3-placeholders, ex4-exceptions, ex5-mdc-and-fluent, ex6-rolling-file
 ```
 
 `-q` hides Maven's own output, so what's shown is the program's output. Timestamps, dates and the `exec:java` thread names vary between runs and machines.
 
-### 1. No provider: [`ex1-no-provider/`](../../code/30-logging-with-slf4j-and-logback/ex1-no-provider/)
+### 1. No provider: [`ex1-no-provider/`](../../code/part-2-ecosystem/30-logging-with-slf4j-and-logback/ex1-no-provider/)
 
 ```text
 SLF4J(W): No SLF4J providers were found.
@@ -445,7 +445,7 @@ error enabled: false
 
 Only `slf4j-api` is in the pom. The three warnings go to standard error (`2>/dev/null` hides them), and the logger is a `NOPLogger` that reports every level as disabled, so the two log calls print nothing.
 
-### 2. Logback's default configuration: [`ex2-default-config/`](../../code/30-logging-with-slf4j-and-logback/ex2-default-config/)
+### 2. Logback's default configuration: [`ex2-default-config/`](../../code/part-2-ecosystem/30-logging-with-slf4j-and-logback/ex2-default-config/)
 
 ```text
 17:11:59.531 [com.example.logging.DefaultConfig.main()] DEBUG com.example.logging.DefaultConfig -- level 2: DEBUG
@@ -461,7 +461,7 @@ debug enabled: true
 
 With `logback-classic` added and no `logback.xml`, the logger is Logback's own class, the root level is DEBUG (the TRACE line is missing), and the format is Logback's fixed default.
 
-### 3. Placeholders and cost: [`ex3-placeholders/`](../../code/30-logging-with-slf4j-and-logback/ex3-placeholders/)
+### 3. Placeholders and cost: [`ex3-placeholders/`](../../code/part-2-ecosystem/30-logging-with-slf4j-and-logback/ex3-placeholders/)
 
 ```text
 INFO  one: Report[42 rows]
@@ -477,7 +477,7 @@ expensiveDetails calls:   0
 
 A `{}` with no argument is printed as is, and `\\{}` in Java source gives a literal `{}`. With DEBUG off, placeholders skip `toString()` entirely, and the `isDebugEnabled()` guard and the fluent lambda both skip the expensive call.
 
-### 4. Logging exceptions: [`ex4-exceptions/`](../../code/30-logging-with-slf4j-and-logback/ex4-exceptions/)
+### 4. Logging exceptions: [`ex4-exceptions/`](../../code/part-2-ecosystem/30-logging-with-slf4j-and-logback/ex4-exceptions/)
 
 ```text
 ERROR could not start shop-app
@@ -508,7 +508,7 @@ java.io.IOException: file not found: app.properties
 
 The pattern's `%ex{3}` keeps 3 frames per trace. The exception as last argument brings its trace and cause; `e.getMessage()` gives one bare line. In SLF4J 2, a trailing `Throwable` is treated as the exception even when a `{}` is left unfilled.
 
-### 5. MDC and the fluent API: [`ex5-mdc-and-fluent/`](../../code/30-logging-with-slf4j-and-logback/ex5-mdc-and-fluent/)
+### 5. MDC and the fluent API: [`ex5-mdc-and-fluent/`](../../code/part-2-ecosystem/30-logging-with-slf4j-and-logback/ex5-mdc-and-fluent/)
 
 ```text
 [com.example.logging.MdcAndFluent.main()] [req=] INFO  before any request
@@ -525,7 +525,7 @@ The pattern's `%ex{3}` keeps 3 frames per trace. The exception as last argument 
 
 Each worker thread sets its own `requestId`, and `checkStock()` logs it without receiving it as a parameter; the main thread's MDC stays empty. The last two lines come from the fluent API, with key-value pairs printed by `%kvp`.
 
-### 6. Rolling files: [`ex6-rolling-file/`](../../code/30-logging-with-slf4j-and-logback/ex6-rolling-file/)
+### 6. Rolling files: [`ex6-rolling-file/`](../../code/part-2-ecosystem/30-logging-with-slf4j-and-logback/ex6-rolling-file/)
 
 On a fresh run (no `logs/` folder yet):
 

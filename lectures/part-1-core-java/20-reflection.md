@@ -29,7 +29,7 @@ Lesson 19 showed annotations as labels on code. Reflection is how something *rea
 
 ## The `Class` object
 
-For every class, interface, record, enum, array type and primitive in use, the JVM holds exactly one `java.lang.Class` object (per class loader; lesson 25). It is the entry point to everything else in this lesson. There are three ways to get one ([Exercise 1](../../code/20-reflection/Ex1ClassObjects.java)):
+For every class, interface, record, enum, array type and primitive in use, the JVM holds exactly one `java.lang.Class` object (per class loader; lesson 25). It is the entry point to everything else in this lesson. There are three ways to get one ([Exercise 1](../../code/part-1-core-java/20-reflection/Ex1ClassObjects.java)):
 
 ```java
 Class<Ex1Dog> byLiteral = Ex1Dog.class;              // 1. class literal: type known in the source
@@ -78,7 +78,7 @@ flowchart TB
 
 ### `getFields` vs `getDeclaredFields`
 
-There are two families of lookup methods, and the difference matters ([Exercise 2](../../code/20-reflection/Ex2InspectMembers.java)). `Ex2Circle extends Ex2Shape`, and each declares a mix of public, protected, package-private and private fields:
+There are two families of lookup methods, and the difference matters ([Exercise 2](../../code/part-1-core-java/20-reflection/Ex2InspectMembers.java)). `Ex2Circle extends Ex2Shape`, and each declares a mix of public, protected, package-private and private fields:
 
 ```mermaid
 flowchart LR
@@ -109,7 +109,7 @@ A `Method` gives `getName()`, `getReturnType()`, `getParameterTypes()` and `getP
 
 ## Creating objects and calling methods by name
 
-Once you have a `Class`, `getDeclaredConstructor(...)` finds a constructor by its parameter types, and `newInstance(...)` calls it. `getMethod` plus `invoke` calls a method ([Exercise 3](../../code/20-reflection/Ex3CreateAndInvoke.java)):
+Once you have a `Class`, `getDeclaredConstructor(...)` finds a constructor by its parameter types, and `newInstance(...)` calls it. `getMethod` plus `invoke` calls a method ([Exercise 3](../../code/part-1-core-java/20-reflection/Ex3CreateAndInvoke.java)):
 
 ```java
 String className = "Ex3Calculator";                         // could come from a config file
@@ -169,7 +169,7 @@ The wrapper has no message of its own; the useful part is always `getCause()`. T
 
 ## Fields, private members and `setAccessible`
 
-A `Field` reads and writes a value on a given object: `get(obj)` / `set(obj, value)`, plus typed versions such as `getLong` and `setInt` that skip boxing ([Exercise 4](../../code/20-reflection/Ex4FieldAccess.java)):
+A `Field` reads and writes a value on a given object: `get(obj)` / `set(obj, value)`, plus typed versions such as `getLong` and `setInt` that skip boxing ([Exercise 4](../../code/part-1-core-java/20-reflection/Ex4FieldAccess.java)):
 
 ```java
 Field owner = Ex4Account.class.getField("owner");   // a public field
@@ -238,7 +238,7 @@ Lesson 19 used `isAnnotationPresent` briefly. The full set, on any `Class`, `Fie
 | `getAnnotation(A.class)` | the annotation object, or `null` if absent |
 | `getAnnotations()` | all of them, as an array |
 
-The annotation object implements the annotation's interface, so its elements are read by calling them like methods: `col.name()`. Only annotations with `@Retention(RetentionPolicy.RUNTIME)` are visible here. `CLASS` and `SOURCE` ones are simply not there ([Exercise 5](../../code/20-reflection/Ex5ReadingAnnotations.java)).
+The annotation object implements the annotation's interface, so its elements are read by calling them like methods: `col.name()`. Only annotations with `@Retention(RetentionPolicy.RUNTIME)` are visible here. `CLASS` and `SOURCE` ones are simply not there ([Exercise 5](../../code/part-1-core-java/20-reflection/Ex5ReadingAnnotations.java)).
 
 Exercise 5 builds a tiny Hibernate-style mapper. `@Ex5Table` names the table, `@Ex5Column` marks fields (with an optional column name), and `@Ex5Skip` excludes one:
 
@@ -283,7 +283,7 @@ This loop is, in miniature, what JPA's `@Entity` and `@Column` processing and Ja
 
 ### `getRecordComponents`
 
-A record's `Class` knows it is a record, and lists its components **in declaration order**, which `getDeclaredFields` doesn't promise ([Exercise 6](../../code/20-reflection/Ex6RecordsAndParameters.java)):
+A record's `Class` knows it is a record, and lists its components **in declaration order**, which `getDeclaredFields` doesn't promise ([Exercise 6](../../code/part-1-core-java/20-reflection/Ex6RecordsAndParameters.java)):
 
 ```java
 for (RecordComponent rc : type.getRecordComponents()) {
@@ -317,7 +317,7 @@ This matters for Spring. In a controller method such as `getUser(@PathVariable L
 
 ## Why app code rarely uses reflection
 
-Reflection trades away the compiler's help ([Exercise 7](../../code/20-reflection/Ex7CostsAndAlternatives.java)). A typo in a direct call doesn't compile:
+Reflection trades away the compiler's help ([Exercise 7](../../code/part-1-core-java/20-reflection/Ex7CostsAndAlternatives.java)). A typo in a direct call doesn't compile:
 
 ```java
 s.toUppercase()
@@ -351,7 +351,7 @@ So ordinary application code almost never needs it. Frameworks are different: th
 
 ## Full example
 
-### [`MiniTestRunner.java`](../../code/20-reflection/MiniTestRunner.java)
+### [`MiniTestRunner.java`](../../code/part-1-core-java/20-reflection/MiniTestRunner.java)
 
 A tiny JUnit. The file declares a `@Check` annotation (`RUNTIME` retention, `METHOD` target, with an optional display name), a `PriceCalculator` to test, and `PriceCalculatorChecks`, a class of checks for it. One check has a wrong expectation, one triggers an exception, one is `static` (not allowed), and `helperNotACheck` has no annotation.
 
@@ -405,10 +405,10 @@ The checks run in name order (`badPercent`, `discountRoundsDown`, ...), and the 
 
 ## Exercises
 
-All code for this lesson is in [`code/20-reflection/`](../../code/20-reflection/). Compile and run it from there:
+All code for this lesson is in [`code/part-1-core-java/20-reflection/`](../../code/part-1-core-java/20-reflection/). Compile and run it from there:
 
 ```bash
-cd code/20-reflection
+cd code/part-1-core-java/20-reflection
 javac -d out *.java
 java -cp out MiniTestRunner
 java -cp out Ex1ClassObjects      # ...and so on for each class
@@ -416,7 +416,7 @@ java -cp out Ex1ClassObjects      # ...and so on for each class
 
 Exercise 6 is also shown compiled with `javac -parameters -d out *.java`, and Exercise 4 run with `java --add-opens java.base/java.lang=ALL-UNNAMED -cp out Ex4FieldAccess`.
 
-### 1. `Class` objects: [`Ex1ClassObjects.java`](../../code/20-reflection/Ex1ClassObjects.java)
+### 1. `Class` objects: [`Ex1ClassObjects.java`](../../code/part-1-core-java/20-reflection/Ex1ClassObjects.java)
 
 ```text
 byLiteral = class Ex1Dog
@@ -437,7 +437,7 @@ Ex1Greeter.class.isInstance(pet) = true
 
 The three ways of getting a `Class` return one shared object. `forName` needs the fully-qualified name, and `getSuperclass()` ends with `null` above `Object`.
 
-### 2. Fields, methods, constructors and modifiers: [`Ex2InspectMembers.java`](../../code/20-reflection/Ex2InspectMembers.java)
+### 2. Fields, methods, constructors and modifiers: [`Ex2InspectMembers.java`](../../code/part-1-core-java/20-reflection/Ex2InspectMembers.java)
 
 ```text
 getFields() - public, including inherited:
@@ -463,7 +463,7 @@ toString: public double Ex2Circle.area()
 
 `getFields` brings in the inherited public `color` but hides the private `label`; `getDeclaredFields` shows every field of `Ex2Circle` and nothing inherited. Package-private shows up as an empty modifier string.
 
-### 3. `newInstance`, `invoke` and their exceptions: [`Ex3CreateAndInvoke.java`](../../code/20-reflection/Ex3CreateAndInvoke.java)
+### 3. `newInstance`, `invoke` and their exceptions: [`Ex3CreateAndInvoke.java`](../../code/part-1-core-java/20-reflection/Ex3CreateAndInvoke.java)
 
 ```text
   (Ex3Calculator constructor runs)
@@ -487,7 +487,7 @@ the ReflectiveOperationException family:
 
 The object is built and driven entirely from strings. Lookup mistakes are checked `ReflectiveOperationException`s, a bad argument type is an unchecked `IllegalArgumentException`, and the `ArithmeticException` from inside the method arrives wrapped.
 
-### 4. Private fields and strong encapsulation: [`Ex4FieldAccess.java`](../../code/20-reflection/Ex4FieldAccess.java)
+### 4. Private fields and strong encapsulation: [`Ex4FieldAccess.java`](../../code/part-1-core-java/20-reflection/Ex4FieldAccess.java)
 
 ```text
 owner.get(acc) = Ada
@@ -503,7 +503,7 @@ setAccessible(true) -> java.lang.reflect.InaccessibleObjectException: Unable to 
 
 `setAccessible(true)` unlocks private members of the program's own classes, but not of `java.base`, which doesn't open `java.lang`. The `@70dea4e` may differ between runs. With `--add-opens java.base/java.lang=ALL-UNNAMED` on the `java` command, the last two lines become `trySetAccessible() = true` and `setAccessible(true) worked`.
 
-### 5. Reading annotations: [`Ex5ReadingAnnotations.java`](../../code/20-reflection/Ex5ReadingAnnotations.java)
+### 5. Reading annotations: [`Ex5ReadingAnnotations.java`](../../code/part-1-core-java/20-reflection/Ex5ReadingAnnotations.java)
 
 ```text
 customers: city=London email=ada@example.org customer_id=7
@@ -517,7 +517,7 @@ annotations on Ex5Customer.toString: 0 (@Override has SOURCE retention)
 
 The mapper is driven only by annotations: table name, column names, a skipped field. An annotation's `toString` shows default values too (`name=""`), and `CLASS`- or `SOURCE`-retention annotations don't exist as far as reflection is concerned.
 
-### 6. Records and parameter names: [`Ex6RecordsAndParameters.java`](../../code/20-reflection/Ex6RecordsAndParameters.java)
+### 6. Records and parameter names: [`Ex6RecordsAndParameters.java`](../../code/part-1-core-java/20-reflection/Ex6RecordsAndParameters.java)
 
 Compiled with plain `javac -d out *.java`:
 
@@ -542,7 +542,7 @@ greet param: int times  (name in class file? true)
 
 Record components come back in order with working accessors. An ordinary method's parameter names exist at run time only with `-parameters`; the record's canonical constructor keeps them either way.
 
-### 7. Costs and `MethodHandles`: [`Ex7CostsAndAlternatives.java`](../../code/20-reflection/Ex7CostsAndAlternatives.java)
+### 7. Costs and `MethodHandles`: [`Ex7CostsAndAlternatives.java`](../../code/part-1-core-java/20-reflection/Ex7CostsAndAlternatives.java)
 
 ```text
 direct:     REFLECTION

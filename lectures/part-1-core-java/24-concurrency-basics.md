@@ -35,7 +35,7 @@ Concurrency has a cost: when threads share data, the order of their steps is no 
 
 ## Threads: `Thread`, `Runnable`, `start`, `join`
 
-A thread needs a job to do. The job is a `Runnable`, a functional interface (lesson 15) with one method, `void run()`, so a lambda works ([Exercise 1](../../code/24-concurrency-basics/Ex1ThreadBasics.java)):
+A thread needs a job to do. The job is a `Runnable`, a functional interface (lesson 15) with one method, `void run()`, so a lambda works ([Exercise 1](../../code/part-1-core-java/24-concurrency-basics/Ex1ThreadBasics.java)):
 
 ```java
 Runnable task = () ->
@@ -98,7 +98,7 @@ The methods `join()` and `Thread.sleep(...)` both declare `throws InterruptedExc
 
 ### Order between threads is not fixed
 
-Two threads that each print four lines ([Exercise 2](../../code/24-concurrency-basics/Ex2Interleaving.java)) can produce their lines in any mix. Each thread sleeps 1 ms between lines, only so the mixing is easy to see. Two real runs of the same program:
+Two threads that each print four lines ([Exercise 2](../../code/part-1-core-java/24-concurrency-basics/Ex2Interleaving.java)) can produce their lines in any mix. Each thread sleeps 1 ms between lines, only so the mixing is easy to see. Two real runs of the same program:
 
 ```text
 B 1          A 1
@@ -118,7 +118,7 @@ Other runs gave other orders, such as `B 1, A 1, A 2, B 2, ...`. The operating s
 
 ## Shared mutable state: the lost update
 
-Two threads each add 1 to the same `static int` 100,000 times ([Exercise 3](../../code/24-concurrency-basics/Ex3LostUpdates.java)):
+Two threads each add 1 to the same `static int` 100,000 times ([Exercise 3](../../code/part-1-core-java/24-concurrency-basics/Ex3LostUpdates.java)):
 
 ```java
 static int unsafeCount = 0;
@@ -227,7 +227,7 @@ flowchart LR
 
 ### `submit`, `Callable` and `Future`
 
-`Executors.newFixedThreadPool(3)` creates a pool of three threads. You give it a `Callable<V>`, the value-returning cousin of `Runnable` (its method is `V call() throws Exception`), and get back a `Future<V>`, a placeholder for the result ([Exercise 4](../../code/24-concurrency-basics/Ex4ExecutorBasics.java)):
+`Executors.newFixedThreadPool(3)` creates a pool of three threads. You give it a `Callable<V>`, the value-returning cousin of `Runnable` (its method is `V call() throws Exception`), and get back a `Future<V>`, a placeholder for the result ([Exercise 4](../../code/part-1-core-java/24-concurrency-basics/Ex4ExecutorBasics.java)):
 
 ```java
 try (ExecutorService pool = Executors.newFixedThreadPool(3)) {
@@ -269,7 +269,7 @@ List<Future<String>> done = pool.invokeAll(List.of(
 
 ### Exceptions come back wrapped
 
-An exception thrown inside a task doesn't reach your code when it happens; the pool thread catches it and stores it in the `Future`. `get()` then throws a checked `ExecutionException` with the original as its **cause**, returned by `e.getCause()`. Exercise 5 submits `Integer.parseInt(in)` for the inputs `"12"`, `"x"` and `"30"` ([Exercise 5](../../code/24-concurrency-basics/Ex5ExecutorErrors.java)):
+An exception thrown inside a task doesn't reach your code when it happens; the pool thread catches it and stores it in the `Future`. `get()` then throws a checked `ExecutionException` with the original as its **cause**, returned by `e.getCause()`. Exercise 5 submits `Integer.parseInt(in)` for the inputs `"12"`, `"x"` and `"30"` ([Exercise 5](../../code/part-1-core-java/24-concurrency-basics/Ex5ExecutorErrors.java)):
 
 ```text
 x -> java.util.concurrent.ExecutionException: java.lang.NumberFormatException: For input string: "x"
@@ -322,7 +322,7 @@ flowchart TB
 
 ### Creating them
 
-The code looks just like platform threads ([Exercise 6](../../code/24-concurrency-basics/Ex6VirtualThreads.java)):
+The code looks just like platform threads ([Exercise 6](../../code/part-1-core-java/24-concurrency-basics/Ex6VirtualThreads.java)):
 
 ```java
 Thread v1 = Thread.ofVirtual().name("virtual-1").start(task);   // builder
@@ -376,7 +376,7 @@ Don't pool virtual threads; create one per task. Spring Boot can serve every web
 
 ## Thread-safe collections
 
-The collections from lesson 13 (`ArrayList`, `HashMap`, ...) are **not** thread-safe. Changing one from several threads at once can lose updates or corrupt its internal structure. Exercise 7 counts words from 4 pool threads with `map.merge(word, 1, Integer::sum)` ([Exercise 7](../../code/24-concurrency-basics/Ex7ConcurrentMap.java)):
+The collections from lesson 13 (`ArrayList`, `HashMap`, ...) are **not** thread-safe. Changing one from several threads at once can lose updates or corrupt its internal structure. Exercise 7 counts words from 4 pool threads with `map.merge(word, 1, Integer::sum)` ([Exercise 7](../../code/part-1-core-java/24-concurrency-basics/Ex7ConcurrentMap.java)):
 
 ```text
 HashMap:           {blue=98044, green=100472, red=163224}
@@ -393,7 +393,7 @@ The same package has `CopyOnWriteArrayList` (for lists read often and changed ra
 
 ## Full example
 
-### [`PriceFetcher.java`](../../code/24-concurrency-basics/PriceFetcher.java)
+### [`PriceFetcher.java`](../../code/part-1-core-java/24-concurrency-basics/PriceFetcher.java)
 
 A price-comparison service asks five shops for the price of a book. Each "network call" is simulated by `fetch(shop)`, which sleeps for that shop's delay and then returns a `Quote` record, or throws `IllegalStateException` for a shop that is offline:
 
@@ -428,10 +428,10 @@ The shops answer in a different order from the list: InkWell (50 ms) is first, B
 
 ## Exercises
 
-All code for this lesson is in [`code/24-concurrency-basics/`](../../code/24-concurrency-basics/). Compile and run it from there:
+All code for this lesson is in [`code/part-1-core-java/24-concurrency-basics/`](../../code/part-1-core-java/24-concurrency-basics/). Compile and run it from there:
 
 ```bash
-cd code/24-concurrency-basics
+cd code/part-1-core-java/24-concurrency-basics
 javac -d out *.java
 java -cp out PriceFetcher
 java -cp out Ex1ThreadBasics      # ...and so on for each class
@@ -439,7 +439,7 @@ java -cp out Ex1ThreadBasics      # ...and so on for each class
 
 Exercises 2, 3 and 7 show races on purpose: their marked numbers or line order **differ between runs**. Exercise 6 prints a time that varies. Everything else is deterministic.
 
-### 1. Threads, `start` vs `run`, `join`: [`Ex1ThreadBasics.java`](../../code/24-concurrency-basics/Ex1ThreadBasics.java)
+### 1. Threads, `start` vs `run`, `join`: [`Ex1ThreadBasics.java`](../../code/part-1-core-java/24-concurrency-basics/Ex1ThreadBasics.java)
 
 ```text
 main runs on: main
@@ -456,7 +456,7 @@ squares after join: [1, 4, 9]
 
 Calling `run()` executes the task on `main`; only `start()` creates a thread. After `join()`, each thread's writes to its own array slot are complete and visible.
 
-### 2. Interleaving: [`Ex2Interleaving.java`](../../code/24-concurrency-basics/Ex2Interleaving.java)
+### 2. Interleaving: [`Ex2Interleaving.java`](../../code/part-1-core-java/24-concurrency-basics/Ex2Interleaving.java)
 
 One real run (the order varies between runs):
 
@@ -474,7 +474,7 @@ both done
 
 The two threads' lines mix in an order the scheduler decides; a different run started with `A 1`. Each thread's own lines stay in order, and `both done` is always last because of the two `join()` calls.
 
-### 3. Lost updates and three fixes: [`Ex3LostUpdates.java`](../../code/24-concurrency-basics/Ex3LostUpdates.java)
+### 3. Lost updates and three fixes: [`Ex3LostUpdates.java`](../../code/part-1-core-java/24-concurrency-basics/Ex3LostUpdates.java)
 
 One real run (the `unsafe` number varies between runs):
 
@@ -488,7 +488,7 @@ AtomicInteger       200000
 
 Unsynchronized `count++` from two threads lost about a third of the updates in this run. A `synchronized` method, a `synchronized` block and an `AtomicInteger` each give the exact total every time.
 
-### 4. A fixed pool, `Future` and `invokeAll`: [`Ex4ExecutorBasics.java`](../../code/24-concurrency-basics/Ex4ExecutorBasics.java)
+### 4. A fixed pool, `Future` and `invokeAll`: [`Ex4ExecutorBasics.java`](../../code/part-1-core-java/24-concurrency-basics/Ex4ExecutorBasics.java)
 
 ```text
 get() = 500500, isDone = true
@@ -501,7 +501,7 @@ pool closed
 
 Results are read in submission order, so the output never changes. `pool closed` prints after the try-with-resources block, whose `close()` waited for all tasks.
 
-### 5. `ExecutionException` and the old shutdown: [`Ex5ExecutorErrors.java`](../../code/24-concurrency-basics/Ex5ExecutorErrors.java)
+### 5. `ExecutionException` and the old shutdown: [`Ex5ExecutorErrors.java`](../../code/part-1-core-java/24-concurrency-basics/Ex5ExecutorErrors.java)
 
 ```text
 12 -> 12
@@ -515,7 +515,7 @@ submit after shutdown -> RejectedExecutionException
 
 The task's `NumberFormatException` reaches the caller only through `get()`, wrapped. A failure nobody asks about stays silently inside its `Future` (here read with `state()` and `exceptionNow()`, both Java 19+). `shutdown()` plus `awaitTermination` is the pre-Java-19 way to close a pool.
 
-### 6. Virtual threads: [`Ex6VirtualThreads.java`](../../code/24-concurrency-basics/Ex6VirtualThreads.java)
+### 6. Virtual threads: [`Ex6VirtualThreads.java`](../../code/part-1-core-java/24-concurrency-basics/Ex6VirtualThreads.java)
 
 One real run (the elapsed time varies):
 
@@ -529,7 +529,7 @@ elapsed: about 172 ms (varies)
 
 Ten thousand tasks that each block for 100 ms finish in well under a second, because every blocked virtual thread releases its carrier. `main` itself is a platform thread.
 
-### 7. `HashMap` vs `ConcurrentHashMap`: [`Ex7ConcurrentMap.java`](../../code/24-concurrency-basics/Ex7ConcurrentMap.java)
+### 7. `HashMap` vs `ConcurrentHashMap`: [`Ex7ConcurrentMap.java`](../../code/part-1-core-java/24-concurrency-basics/Ex7ConcurrentMap.java)
 
 One real run (the `HashMap` numbers vary between runs):
 

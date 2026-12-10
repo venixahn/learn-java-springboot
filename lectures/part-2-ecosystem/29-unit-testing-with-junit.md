@@ -10,7 +10,7 @@
 
 A **unit test** is a small piece of code that calls one piece of your code (a method, a class) and checks the result automatically. Every lesson so far checked results by reading printed output. That works once; it doesn't work the fiftieth time, after a change somewhere else. Tests give **fast feedback** (hundreds run in seconds), **safe changes** (a broken refactoring fails a test that names the method and line), and **documentation that can't go stale** (`refusesOverdraft` shows how a class should behave, and fails if it drifts).
 
-Lesson 20 built a mini test runner with reflection: find methods marked with an annotation, create an instance, call each method, and sort the outcomes into "passed", "failed" and "error" ([`MiniTestRunner.java`](../../code/20-reflection/MiniTestRunner.java)). **JUnit** is the real version of that idea, and the standard testing library in the Java world.
+Lesson 20 built a mini test runner with reflection: find methods marked with an annotation, create an instance, call each method, and sort the outcomes into "passed", "failed" and "error" ([`MiniTestRunner.java`](../../code/part-1-core-java/20-reflection/MiniTestRunner.java)). **JUnit** is the real version of that idea, and the standard testing library in the Java world.
 
 ### JUnit 6, JUnit 5, Jupiter
 
@@ -25,7 +25,7 @@ The **Platform** is the part that tools talk to: Maven's surefire plugin, IDEs a
 
 ## Setting up: the pom and the layout
 
-From lessons 27 and 28: tests go in `src/test/java`, test-only dependencies get `<scope>test</scope>`, and surefire runs in the `test` phase. All projects in this lesson use the same pom (Exercise 6 adds AssertJ; shown for [Exercise 1](../../code/29-unit-testing-with-junit/ex1-first-test/pom.xml), plugin pins left out):
+From lessons 27 and 28: tests go in `src/test/java`, test-only dependencies get `<scope>test</scope>`, and surefire runs in the `test` phase. All projects in this lesson use the same pom (Exercise 6 adds AssertJ; shown for [Exercise 1](../../code/part-2-ecosystem/29-unit-testing-with-junit/ex1-first-test/pom.xml), plugin pins left out):
 
 ```xml
 <dependencyManagement>
@@ -66,7 +66,7 @@ flowchart LR
 
 ## A first test
 
-[`CalculatorTest.java`](../../code/29-unit-testing-with-junit/ex1-first-test/src/test/java/com/example/testing/CalculatorTest.java):
+[`CalculatorTest.java`](../../code/part-2-ecosystem/29-unit-testing-with-junit/ex1-first-test/src/test/java/com/example/testing/CalculatorTest.java):
 
 ```java
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -167,7 +167,7 @@ The quotes stop the shell from treating `#` or `*` specially.
 
 ## Assertions
 
-`org.junit.jupiter.api.Assertions` holds static methods; the common ones, from [Exercise 2](../../code/29-unit-testing-with-junit/ex2-assertions/src/test/java/com/example/testing/AssertionsTourTest.java):
+`org.junit.jupiter.api.Assertions` holds static methods; the common ones, from [Exercise 2](../../code/part-2-ecosystem/29-unit-testing-with-junit/ex2-assertions/src/test/java/com/example/testing/AssertionsTourTest.java):
 
 | Assertion | Passes when |
 |---|---|
@@ -239,7 +239,7 @@ flowchart TB
     AE2 --> AA["@AfterAll (static, once)"]
 ```
 
-[Exercise 3](../../code/29-unit-testing-with-junit/ex3-lifecycle/src/test/java/com/example/testing/LifecycleTest.java) prints from each place, including the constructor. Its `@BeforeEach` creates a new `Counter`; `secondTest` increments twice and sees `2`, not `3`:
+[Exercise 3](../../code/part-2-ecosystem/29-unit-testing-with-junit/ex3-lifecycle/src/test/java/com/example/testing/LifecycleTest.java) prints from each place, including the constructor. Its `@BeforeEach` creates a new `Counter`; `secondTest` increments twice and sees `2`, not `3`:
 
 ```text
 @BeforeAll   (once, static)
@@ -261,7 +261,7 @@ Surefire shows the tests' `System.out` in the build output. The class has `@Test
 
 ## Organizing tests: `@DisplayName`, `@Nested`, `@Disabled`, `@Tag`
 
-[Exercise 4](../../code/29-unit-testing-with-junit/ex4-organizing/src/test/java/com/example/testing/PlaylistTest.java) tests a small `Playlist`:
+[Exercise 4](../../code/part-2-ecosystem/29-unit-testing-with-junit/ex4-organizing/src/test/java/com/example/testing/PlaylistTest.java) tests a small `Playlist`:
 
 ```java
 @DisplayName("A playlist")
@@ -319,7 +319,7 @@ java -jar target/junit-platform-console-standalone-6.1.3.jar execute --disable-b
 
 ## Parameterized tests
 
-Testing the same behaviour with many inputs by copying a test five times is tedious and hides the point. A **parameterized test** is one method that JUnit calls once per set of arguments. It is marked `@ParameterizedTest` instead of `@Test`, and a **source** annotation supplies the arguments. All of these live in `junit-jupiter-params`, which the `junit-jupiter` aggregator already includes. From [Exercise 5](../../code/29-unit-testing-with-junit/ex5-parameterized/src/test/java/com/example/testing/GradesTest.java):
+Testing the same behaviour with many inputs by copying a test five times is tedious and hides the point. A **parameterized test** is one method that JUnit calls once per set of arguments. It is marked `@ParameterizedTest` instead of `@Test`, and a **source** annotation supplies the arguments. All of these live in `junit-jupiter-params`, which the `junit-jupiter` aggregator already includes. From [Exercise 5](../../code/part-2-ecosystem/29-unit-testing-with-junit/ex5-parameterized/src/test/java/com/example/testing/GradesTest.java):
 
 ```java
 @ParameterizedTest
@@ -362,7 +362,7 @@ Each invocation is a separate test: surefire counts `Tests run: 17` for 4 method
 
 ## AssertJ: fluent assertions
 
-**AssertJ** (`org.assertj:assertj-core`, 3.27.7 here) is a separate library, added with `<scope>test</scope>`, that replaces JUnit's assertions with a chain that starts from the *actual* value. JUnit still finds and runs the tests; only the checks change. From [Exercise 6](../../code/29-unit-testing-with-junit/ex6-assertj/src/test/java/com/example/testing/ShelfTest.java):
+**AssertJ** (`org.assertj:assertj-core`, 3.27.7 here) is a separate library, added with `<scope>test</scope>`, that replaces JUnit's assertions with a chain that starts from the *actual* value. JUnit still finds and runs the tests; only the checks change. From [Exercise 6](../../code/part-2-ecosystem/29-unit-testing-with-junit/ex6-assertj/src/test/java/com/example/testing/ShelfTest.java):
 
 ```java
 assertThat(shelf.titlesBy("Austen"))
@@ -405,9 +405,9 @@ flowchart LR
 
 ## Full example
 
-### [`BankAccountTest.java`](../../code/29-unit-testing-with-junit/bank-account/src/test/java/com/example/bank/BankAccountTest.java)
+### [`BankAccountTest.java`](../../code/part-2-ecosystem/29-unit-testing-with-junit/bank-account/src/test/java/com/example/bank/BankAccountTest.java)
 
-[`BankAccount`](../../code/29-unit-testing-with-junit/bank-account/src/main/java/com/example/bank/BankAccount.java) keeps a balance in whole cents, a history of changes, and these rules: an owner is required, amounts must be positive, a withdrawal can't exceed the balance (it throws [`InsufficientFundsException`](../../code/29-unit-testing-with-junit/bank-account/src/main/java/com/example/bank/InsufficientFundsException.java)), and a failed transfer must change neither account (a transfer to the same account is refused). The test class groups the rules with `@Nested` classes, one per operation:
+[`BankAccount`](../../code/part-2-ecosystem/29-unit-testing-with-junit/bank-account/src/main/java/com/example/bank/BankAccount.java) keeps a balance in whole cents, a history of changes, and these rules: an owner is required, amounts must be positive, a withdrawal can't exceed the balance (it throws [`InsufficientFundsException`](../../code/part-2-ecosystem/29-unit-testing-with-junit/bank-account/src/main/java/com/example/bank/InsufficientFundsException.java)), and a failed transfer must change neither account (a transfer to the same account is refused). The test class groups the rules with `@Nested` classes, one per operation:
 
 ```java
 @Nested
@@ -464,17 +464,17 @@ Read top to bottom, the tree is a description of how a bank account behaves. One
 
 ## Exercises
 
-All code for this lesson is in [`code/29-unit-testing-with-junit/`](../../code/29-unit-testing-with-junit/). Each folder is its own Maven project, run from inside it. The broken-on-purpose tests in Exercises 1, 2 and 6 run only with `-Ddemo.failure=true`:
+All code for this lesson is in [`code/part-2-ecosystem/29-unit-testing-with-junit/`](../../code/part-2-ecosystem/29-unit-testing-with-junit/). Each folder is its own Maven project, run from inside it. The broken-on-purpose tests in Exercises 1, 2 and 6 run only with `-Ddemo.failure=true`:
 
 ```bash
-cd code/29-unit-testing-with-junit/bank-account
+cd code/part-2-ecosystem/29-unit-testing-with-junit/bank-account
 mvn test
 cd ../ex1-first-test
 mvn test                          # ...and so on for each ex folder
 mvn test -Ddemo.failure=true      # Exercises 1, 2 and 6: include the failing demos
 ```
 
-### 1. A first test: [`ex1-first-test/`](../../code/29-unit-testing-with-junit/ex1-first-test/src/test/java/com/example/testing/CalculatorTest.java)
+### 1. A first test: [`ex1-first-test/`](../../code/part-2-ecosystem/29-unit-testing-with-junit/ex1-first-test/src/test/java/com/example/testing/CalculatorTest.java)
 
 ```text
 $ mvn test
@@ -484,7 +484,7 @@ $ mvn test
 
 Three passing tests (one checks that `divide(-7, 3)` gives `-2`, rounding toward zero) and the two conditional demos whose failure and error output appears in the first-test section.
 
-### 2. Assertions: [`ex2-assertions/`](../../code/29-unit-testing-with-junit/ex2-assertions/src/test/java/com/example/testing/AssertionsTourTest.java)
+### 2. Assertions: [`ex2-assertions/`](../../code/part-2-ecosystem/29-unit-testing-with-junit/ex2-assertions/src/test/java/com/example/testing/AssertionsTourTest.java)
 
 ```text
 $ mvn test
@@ -499,7 +499,7 @@ $ mvn test -Ddemo.failure=true
 
 Eight passing tests cover the assertions in the table; the five demos' failure messages are in the Assertions section, except this one: `assertIterableEquals` names the first index that differs.
 
-### 3. Lifecycle: [`ex3-lifecycle/`](../../code/29-unit-testing-with-junit/ex3-lifecycle/src/test/java/com/example/testing/LifecycleTest.java)
+### 3. Lifecycle: [`ex3-lifecycle/`](../../code/part-2-ecosystem/29-unit-testing-with-junit/ex3-lifecycle/src/test/java/com/example/testing/LifecycleTest.java)
 
 ```text
 $ mvn test
@@ -510,7 +510,7 @@ $ mvn test
 
 The full printout is in the lifecycle section: two tests, two instances, and a fresh `Counter` from `@BeforeEach` for each.
 
-### 4. Display names, nesting, disabling, tags: [`ex4-organizing/`](../../code/29-unit-testing-with-junit/ex4-organizing/src/test/java/com/example/testing/PlaylistTest.java)
+### 4. Display names, nesting, disabling, tags: [`ex4-organizing/`](../../code/part-2-ecosystem/29-unit-testing-with-junit/ex4-organizing/src/test/java/com/example/testing/PlaylistTest.java)
 
 ```text
 $ mvn test
@@ -527,7 +527,7 @@ $ mvn test -DexcludedGroups=slow
 
 Surefire counts the nested tests under the outer class's display name (the tree is in the `@Nested` section). Tag filters reach into nested classes.
 
-### 5. Parameterized tests: [`ex5-parameterized/`](../../code/29-unit-testing-with-junit/ex5-parameterized/src/test/java/com/example/testing/GradesTest.java)
+### 5. Parameterized tests: [`ex5-parameterized/`](../../code/part-2-ecosystem/29-unit-testing-with-junit/ex5-parameterized/src/test/java/com/example/testing/GradesTest.java)
 
 ```text
 $ mvn test
@@ -537,7 +537,7 @@ $ mvn test
 
 Four methods become 17 tests: 3 leap years, 3 non-leap years (1900 and 2100 are divisible by 100 but not by 400), 8 grade-band edges and 3 out-of-range scores.
 
-### 6. AssertJ: [`ex6-assertj/`](../../code/29-unit-testing-with-junit/ex6-assertj/src/test/java/com/example/testing/ShelfTest.java)
+### 6. AssertJ: [`ex6-assertj/`](../../code/part-2-ecosystem/29-unit-testing-with-junit/ex6-assertj/src/test/java/com/example/testing/ShelfTest.java)
 
 ```text
 $ mvn test

@@ -81,7 +81,7 @@ flowchart LR
     C2["new Pizza(#quot;large#quot;, true)"] --> P2
 ```
 
-The shorter constructors only fill in defaults and pass everything along, so the fields are set (and checked) in exactly **one** place. The bodies run innermost first: the full constructor's body finishes before the shorter ones continue ([Exercise 2](../../code/08-encapsulation-constructors-static/Ex2Overloading.java) prints the order).
+The shorter constructors only fill in defaults and pass everything along, so the fields are set (and checked) in exactly **one** place. The bodies run innermost first: the full constructor's body finishes before the shorter ones continue ([Exercise 2](../../code/part-1-core-java/08-encapsulation-constructors-static/Ex2Overloading.java) prints the order).
 
 Two rules for `this(...)`:
 
@@ -260,7 +260,7 @@ flowchart LR
     S --> own
 ```
 
-In [Exercise 4](../../code/08-encapsulation-constructors-static/Ex4Immutable.java), the leaky version ends up as `[999, 999, 60]` after the caller writes to its array and to a returned array; the copying version still holds `[62, 58, 60]`.
+In [Exercise 4](../../code/part-1-core-java/08-encapsulation-constructors-static/Ex4Immutable.java), the leaky version ends up as `[999, 999, 60]` after the caller writes to its array and to a returned array; the copying version still holds `[62, 58, 60]`.
 
 ---
 
@@ -353,7 +353,7 @@ final class TextTools {
 }
 ```
 
-Then `new TextTools()` from another class fails with `error: TextTools() has private access in TextTools` ([Exercise 6](../../code/08-encapsulation-constructors-static/Ex6UtilityClass.java)).
+Then `new TextTools()` from another class fails with `error: TextTools() has private access in TextTools` ([Exercise 6](../../code/part-1-core-java/08-encapsulation-constructors-static/Ex6UtilityClass.java)).
 
 Use `static` for things that truly don't depend on any one object. If a method needs an object's fields, it should be an instance method.
 
@@ -390,7 +390,7 @@ Lesson 09 adds one more step for superclass constructors.
 
 ## Full example
 
-### [`BankAccount.java`](../../code/08-encapsulation-constructors-static/BankAccount.java) and [`BankDemo.java`](../../code/08-encapsulation-constructors-static/BankDemo.java)
+### [`BankAccount.java`](../../code/part-1-core-java/08-encapsulation-constructors-static/BankAccount.java) and [`BankDemo.java`](../../code/part-1-core-java/08-encapsulation-constructors-static/BankDemo.java)
 
 `BankAccount` brings the lesson together: private fields, two constructors chained with `this(...)`, validation, no `setBalance`, a `final` id taken from a `static` counter, and a `static final` constant.
 
@@ -446,16 +446,16 @@ Every refused operation leaves the accounts unchanged. Grace's account was never
 
 ## Exercises
 
-All code for this lesson is in [`code/08-encapsulation-constructors-static/`](../../code/08-encapsulation-constructors-static/). Compile and run it from there:
+All code for this lesson is in [`code/part-1-core-java/08-encapsulation-constructors-static/`](../../code/part-1-core-java/08-encapsulation-constructors-static/). Compile and run it from there:
 
 ```bash
-cd code/08-encapsulation-constructors-static
+cd code/part-1-core-java/08-encapsulation-constructors-static
 javac -d out *.java
 java -cp out BankDemo
 java -cp out Ex1DefaultConstructor      # ...and so on for each class
 ```
 
-### 1. The default constructor: [`Ex1DefaultConstructor.java`](../../code/08-encapsulation-constructors-static/Ex1DefaultConstructor.java)
+### 1. The default constructor: [`Ex1DefaultConstructor.java`](../../code/part-1-core-java/08-encapsulation-constructors-static/Ex1DefaultConstructor.java)
 
 ```text
 Bulb: watts=0, on=false
@@ -464,7 +464,7 @@ Lamp: room=hall, on=false
 
 `Bulb` has no constructor, so `new Bulb()` uses the default one and the fields keep their defaults. `Lamp` declares `Lamp(String)`, so `new Lamp()` is the compile error shown earlier; the file passes a room instead.
 
-### 2. Overloading and `this(...)`: [`Ex2Overloading.java`](../../code/08-encapsulation-constructors-static/Ex2Overloading.java)
+### 2. Overloading and `this(...)`: [`Ex2Overloading.java`](../../code/part-1-core-java/08-encapsulation-constructors-static/Ex2Overloading.java)
 
 ```text
 new Pizza():
@@ -481,7 +481,7 @@ new Pizza("huge") -> java.lang.IllegalArgumentException: unknown size: huge
 
 `new Pizza()` goes through all three constructors, and the bodies finish innermost first. The size check lives only in the full constructor, yet it protects all three entry points.
 
-### 3. Private fields and a validating setter: [`Ex3PrivateAccess.java`](../../code/08-encapsulation-constructors-static/Ex3PrivateAccess.java)
+### 3. Private fields and a validating setter: [`Ex3PrivateAccess.java`](../../code/part-1-core-java/08-encapsulation-constructors-static/Ex3PrivateAccess.java)
 
 ```text
 kitchen: 21.5 C = 70.7 F
@@ -492,7 +492,7 @@ still -10.0 C
 
 Writing `t.celsius` directly is the "has private access" error from above. The setter rejects an impossible value and leaves the old one in place; `getFahrenheit()` is computed, not stored, and `location` has no setter at all.
 
-### 4. Immutable objects and defensive copies: [`Ex4Immutable.java`](../../code/08-encapsulation-constructors-static/Ex4Immutable.java)
+### 4. Immutable objects and defensive copies: [`Ex4Immutable.java`](../../code/part-1-core-java/08-encapsulation-constructors-static/Ex4Immutable.java)
 
 ```text
 price 19.99 EUR + tax 3.80 EUR = 23.79 EUR
@@ -503,7 +503,7 @@ leaky: [999, 999, 60]
 
 `plus` returns a new `Money`, so `price` keeps its value. Both lap-time classes have a `private final int[]` field, but only the one that copies in the constructor and in the getter is really protected.
 
-### 5. Static vs instance fields: [`Ex5StaticCounter.java`](../../code/08-encapsulation-constructors-static/Ex5StaticCounter.java)
+### 5. Static vs instance fields: [`Ex5StaticCounter.java`](../../code/part-1-core-java/08-encapsulation-constructors-static/Ex5StaticCounter.java)
 
 ```text
 tickets issued: 0
@@ -516,7 +516,7 @@ a.issued = 100, c.issued = 100
 
 `Ticket.describeAll()` works before any ticket exists, because static members belong to the class. Each ticket has its own `number` and `visits`, while `issued` is one shared variable, as the last line shows.
 
-### 6. A utility class: [`Ex6UtilityClass.java`](../../code/08-encapsulation-constructors-static/Ex6UtilityClass.java)
+### 6. A utility class: [`Ex6UtilityClass.java`](../../code/part-1-core-java/08-encapsulation-constructors-static/Ex6UtilityClass.java)
 
 ```text
 Encapsu...
@@ -531,7 +531,7 @@ Integer.MAX_VALUE = 2147483647
 
 `TextTools` has only static methods and `static final` constants, and a private constructor so it can't be instantiated. The one-argument `shorten` uses the `DEFAULT_WIDTH` constant, and `Math` and `Integer` are used the same way.
 
-### 7. Order of initialization: [`Ex7InitOrder.java`](../../code/08-encapsulation-constructors-static/Ex7InitOrder.java)
+### 7. Order of initialization: [`Ex7InitOrder.java`](../../code/part-1-core-java/08-encapsulation-constructors-static/Ex7InitOrder.java)
 
 ```text
 main starts

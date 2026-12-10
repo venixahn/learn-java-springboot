@@ -247,7 +247,7 @@ System.out.println(grid.length);       // 2   (number of rows)
 System.out.println(grid[0].length);    // 3   (length of row 0)
 ```
 
-`new int[3][4]` creates 3 rows of 4 zeros each; a loop inside a loop visits every cell ([Exercise 5](../../code/06-arrays/Ex5Grid.java)).
+`new int[3][4]` creates 3 rows of 4 zeros each; a loop inside a loop visits every cell ([Exercise 5](../../code/part-1-core-java/06-arrays/Ex5Grid.java)).
 
 ### Jagged arrays
 
@@ -298,7 +298,7 @@ System.out.println(colors[1]);       // green (so lesson 03's split(" ")[0] pick
 
 ### Varargs are arrays
 
-A parameter written `int... numbers` accepts any number of `int` arguments, including none. Inside the method, `numbers` is just an `int[]`. With a `static int sum(int... numbers)` that adds up the array ([Exercise 6](../../code/06-arrays/Ex6SplitVarargs.java)):
+A parameter written `int... numbers` accepts any number of `int` arguments, including none. Inside the method, `numbers` is just an `int[]`. With a `static int sum(int... numbers)` that adds up the array ([Exercise 6](../../code/part-1-core-java/06-arrays/Ex6SplitVarargs.java)):
 
 ```java
 sum();                      // 0  (numbers is an empty array)
@@ -324,9 +324,9 @@ flowchart LR
 
 ## Full example
 
-[`ArrayBasics.java`](../../code/06-arrays/ArrayBasics.java) puts the first sections together (creating, indexing, both loops, aliasing vs. `copyOf`). The bigger example is below.
+[`ArrayBasics.java`](../../code/part-1-core-java/06-arrays/ArrayBasics.java) puts the first sections together (creating, indexing, both loops, aliasing vs. `copyOf`). The bigger example is below.
 
-### [`Gradebook.java`](../../code/06-arrays/Gradebook.java)
+### [`Gradebook.java`](../../code/part-1-core-java/06-arrays/Gradebook.java)
 
 ```java
 import java.util.Arrays;
@@ -404,16 +404,16 @@ Overall avg: 85.56
 
 ## Exercises
 
-All code for this lesson is in [`code/06-arrays/`](../../code/06-arrays/). Compile and run it from there:
+All code for this lesson is in [`code/part-1-core-java/06-arrays/`](../../code/part-1-core-java/06-arrays/). Compile and run it from there:
 
 ```bash
-cd code/06-arrays
+cd code/part-1-core-java/06-arrays
 javac -d out *.java
 java -cp out Ex1DefaultsAndBounds      # ...and so on for each class
 java -cp out Ex6SplitVarargs red green blue
 ```
 
-### 1. Default values and bounds: [`Ex1DefaultsAndBounds.java`](../../code/06-arrays/Ex1DefaultsAndBounds.java)
+### 1. Default values and bounds: [`Ex1DefaultsAndBounds.java`](../../code/part-1-core-java/06-arrays/Ex1DefaultsAndBounds.java)
 
 ```text
 int[3]     -> [0, 0, 0]
@@ -430,7 +430,7 @@ new int[-1] -> java.lang.NegativeArraySizeException: -1
 
 A new array is never "empty" in the sense of holding garbage: every slot has its type's default. An array of length `0` is legal; a negative length throws `NegativeArraySizeException`.
 
-### 2. Classic `for` vs enhanced `for`: [`Ex2ForVsForEach.java`](../../code/06-arrays/Ex2ForVsForEach.java)
+### 2. Classic `for` vs enhanced `for`: [`Ex2ForVsForEach.java`](../../code/part-1-core-java/06-arrays/Ex2ForVsForEach.java)
 
 ```text
 after enhanced for: [1, 2, 3, 4]
@@ -442,7 +442,7 @@ sum = 85
 
 Assigning to the enhanced-for variable changed nothing. Writing into the array, finding a position, and walking backwards all need the index; a plain sum doesn't.
 
-### 3. References and methods: [`Ex3References.java`](../../code/06-arrays/Ex3References.java)
+### 3. References and methods: [`Ex3References.java`](../../code/part-1-core-java/06-arrays/Ex3References.java)
 
 ```text
 a = [1, 42, 3], b = [1, 42, 3]
@@ -456,7 +456,7 @@ Arrays.equals(p, q) -> true
 
 `doubleAll` changes the caller's array through the copied reference. `replace` points its own parameter at a new array, which the caller never sees, and `addOne` only changes its copy of the `int`. Only `Arrays.equals` compares contents.
 
-### 4. The `Arrays` helpers: [`Ex4ArraysClass.java`](../../code/06-arrays/Ex4ArraysClass.java)
+### 4. The `Arrays` helpers: [`Ex4ArraysClass.java`](../../code/part-1-core-java/06-arrays/Ex4ArraysClass.java)
 
 ```text
 println(nums)    -> [I@2b2fa4f7
@@ -478,7 +478,7 @@ equals           -> true
 
 On the unsorted array, `binarySearch` reports `42` as missing even though it's there. A negative result means "not found": `20` would be inserted at index 3, so it returns `-3 - 1 = -4`. Strings sort by `char` code, so uppercase `Apple` comes before lowercase `apple`.
 
-### 5. 2D and jagged arrays: [`Ex5Grid.java`](../../code/06-arrays/Ex5Grid.java)
+### 5. 2D and jagged arrays: [`Ex5Grid.java`](../../code/part-1-core-java/06-arrays/Ex5Grid.java)
 
 ```text
   1  2  3  4
@@ -496,7 +496,7 @@ deepToString: [[X, O, X], [ , X, O], [O,  , X]]
 
 `Arrays.toString` on a 2D array prints the row references, because each element is an `int[]`. `new int[4][]` starts with `null` rows; each row is then created with its own length.
 
-### 6. `args`, `split` and varargs: [`Ex6SplitVarargs.java`](../../code/06-arrays/Ex6SplitVarargs.java)
+### 6. `args`, `split` and varargs: [`Ex6SplitVarargs.java`](../../code/part-1-core-java/06-arrays/Ex6SplitVarargs.java)
 
 Run as `java -cp out Ex6SplitVarargs red green blue`:
 
@@ -516,7 +516,7 @@ describe()         -> String[] of length 0: []
 
 Run with no arguments, the first line is `args = [] (length 0)`. `split(" ")` on two spaces yields an empty string between them; `split(" +")` (a pattern meaning "one or more spaces") doesn't. A varargs call with no arguments gets an empty array, not `null`. `String.join` does the reverse of `split`.
 
-### 7. Fixed size: [`Ex7FixedSize.java`](../../code/06-arrays/Ex7FixedSize.java)
+### 7. Fixed size: [`Ex7FixedSize.java`](../../code/part-1-core-java/06-arrays/Ex7FixedSize.java)
 
 The broken line `data.length = 4;` gives this compiler error:
 

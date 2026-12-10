@@ -132,7 +132,7 @@ $ java -jar ex2-plain.jar
 no main manifest attribute, in ex2-plain.jar
 ```
 
-With `--main-class`, the jar names its own starting point ([Exercise 2](../../code/26-packaging-with-jar/exercises/src/com/example/ex2/Ex2Hello.java)):
+With `--main-class`, the jar names its own starting point ([Exercise 2](../../code/part-2-ecosystem/26-packaging-with-jar/exercises/src/com/example/ex2/Ex2Hello.java)):
 
 ```text
 $ jar --create --file ex2.jar --main-class com.example.ex2.Ex2Hello -C out com/example/ex2
@@ -162,13 +162,13 @@ Error: Unable to access jarfile missing.jar
 
 ### Other classes in the same jar
 
-`java -jar` always starts `Main-Class`. Any other class with a `main` method is started the lesson-18 way, with the jar as the classpath: `java -cp app.jar com.example.Other`. Writing `java -jar app.jar com.example.Other` does *not* do that; the class name just becomes the first argument of the main class ([Exercise 5](../../code/26-packaging-with-jar/exercises/src/com/example/ex5/Ex5Tool.java)).
+`java -jar` always starts `Main-Class`. Any other class with a `main` method is started the lesson-18 way, with the jar as the classpath: `java -cp app.jar com.example.Other`. Writing `java -jar app.jar com.example.Other` does *not* do that; the class name just becomes the first argument of the main class ([Exercise 5](../../code/part-2-ecosystem/26-packaging-with-jar/exercises/src/com/example/ex5/Ex5Tool.java)).
 
 ---
 
 ## `java -jar` ignores `-cp` and `CLASSPATH`
 
-With `-jar`, the jar is the **only** source of application classes. A `-cp` option and the `CLASSPATH` variable are both ignored, without a warning ([Exercise 3](../../code/26-packaging-with-jar/exercises/src/com/example/ex3/Ex3ClasspathCheck.java) looks for a class from `lib/ex3-helper.jar`):
+With `-jar`, the jar is the **only** source of application classes. A `-cp` option and the `CLASSPATH` variable are both ignored, without a warning ([Exercise 3](../../code/part-2-ecosystem/26-packaging-with-jar/exercises/src/com/example/ex3/Ex3ClasspathCheck.java) looks for a class from `lib/ex3-helper.jar`):
 
 ```text
 $ java -cp ex3.jar:lib/ex3-helper.jar com.example.ex3.Ex3ClasspathCheck
@@ -215,7 +215,7 @@ InputStream in = Main.class.getResourceAsStream("/com/example/wordstats/stopword
 
 A resource that doesn't exist gives `null`, not an exception, so the code checks for it.
 
-The tempting alternative is to treat the resource as a file: get its URL, turn it into a `Path`, and use `Files` (lesson 23). That works only while the resource is a real file on disk. Inside a jar the URL has the `jar:` scheme, and the default file system can't open it ([Exercise 4](../../code/26-packaging-with-jar/exercises/src/com/example/ex4/Ex4Resources.java), same code, two runs; absolute paths shortened to `.../`):
+The tempting alternative is to treat the resource as a file: get its URL, turn it into a `Path`, and use `Files` (lesson 23). That works only while the resource is a real file on disk. Inside a jar the URL has the `jar:` scheme, and the default file system can't open it ([Exercise 4](../../code/part-2-ecosystem/26-packaging-with-jar/exercises/src/com/example/ex4/Ex4Resources.java), same code, two runs; absolute paths shortened to `.../`):
 
 ```text
 $ java -cp out com.example.ex4.Ex4Resources
@@ -246,7 +246,7 @@ flowchart LR
 
 ## Version information
 
-The `Implementation-*` attributes give a program its own version number without hard-coding it. `Package` reads them from the manifest of the jar the package was loaded from ([Exercise 6](../../code/26-packaging-with-jar/exercises/src/com/example/ex6/Ex6Version.java)):
+The `Implementation-*` attributes give a program its own version number without hard-coding it. `Package` reads them from the manifest of the jar the package was loaded from ([Exercise 6](../../code/part-2-ecosystem/26-packaging-with-jar/exercises/src/com/example/ex6/Ex6Version.java)):
 
 ```java
 String version = Main.class.getPackage().getImplementationVersion();
@@ -295,7 +295,7 @@ There are two common ways to build one, both done by build tools rather than by 
 
 ## `jar` vs zip tools, and git
 
-The `jar` tool writes a normal zip file, with two habits: it always adds a manifest, and it puts `META-INF/` first. Any zip tool can read a jar (`unzip -l` above), and the reverse works too: a zip with a `META-INF/MANIFEST.MF` entry, made by the `zip` command and named `ex7.zip`, runs with `java -jar ex7.zip` ([Exercise 7](../../code/26-packaging-with-jar/exercises/src/com/example/ex7/Ex7ZipMade.java)). The `.jar` ending is a convention; Java tools look at the content.
+The `jar` tool writes a normal zip file, with two habits: it always adds a manifest, and it puts `META-INF/` first. Any zip tool can read a jar (`unzip -l` above), and the reverse works too: a zip with a `META-INF/MANIFEST.MF` entry, made by the `zip` command and named `ex7.zip`, runs with `java -jar ex7.zip` ([Exercise 7](../../code/part-2-ecosystem/26-packaging-with-jar/exercises/src/com/example/ex7/Ex7ZipMade.java)). The `.jar` ending is a convention; Java tools look at the content.
 
 Jars are **build output**, made from the sources at any time, so they are not committed. The repository's `.gitignore` says so:
 
@@ -310,17 +310,17 @@ The one exception is the small Gradle wrapper jar of lesson 31, which is a tool 
 
 ## Full example
 
-### [`com.example.wordstats.Main`](../../code/26-packaging-with-jar/wordstats/src/com/example/wordstats/Main.java) and [`com.example.textkit.WordCounter`](../../code/26-packaging-with-jar/textkit/src/com/example/textkit/WordCounter.java)
+### [`com.example.wordstats.Main`](../../code/part-2-ecosystem/26-packaging-with-jar/wordstats/src/com/example/wordstats/Main.java) and [`com.example.textkit.WordCounter`](../../code/part-2-ecosystem/26-packaging-with-jar/textkit/src/com/example/textkit/WordCounter.java)
 
-Two separate projects in [`code/26-packaging-with-jar/`](../../code/26-packaging-with-jar/):
+Two separate projects in [`code/part-2-ecosystem/26-packaging-with-jar/`](../../code/part-2-ecosystem/26-packaging-with-jar/):
 
-- **`textkit/`**, the library: `WordCounter` splits text into words and counts them. Its [`manifest.txt`](../../code/26-packaging-with-jar/textkit/manifest.txt) gives it `Implementation-Version: 2.1.0`.
-- **`wordstats/`**, the CLI app: counts the words of a file (or of a bundled sample text), skips the stop words from a bundled list, and prints the top five. Both text files are resources under `resources/`. Its [`manifest.txt`](../../code/26-packaging-with-jar/wordstats/manifest.txt) holds `Class-Path: lib/textkit.jar` and `Implementation-Version: 1.0.0`.
+- **`textkit/`**, the library: `WordCounter` splits text into words and counts them. Its [`manifest.txt`](../../code/part-2-ecosystem/26-packaging-with-jar/textkit/manifest.txt) gives it `Implementation-Version: 2.1.0`.
+- **`wordstats/`**, the CLI app: counts the words of a file (or of a bundled sample text), skips the stop words from a bundled list, and prints the top five. Both text files are resources under `resources/`. Its [`manifest.txt`](../../code/part-2-ecosystem/26-packaging-with-jar/wordstats/manifest.txt) holds `Class-Path: lib/textkit.jar` and `Implementation-Version: 1.0.0`.
 
 The library is built first; the app is compiled **against** the library jar (`javac -cp`), then packaged into `dist/`, with the library copied to `dist/lib/`:
 
 ```bash
-cd code/26-packaging-with-jar/textkit
+cd code/part-2-ecosystem/26-packaging-with-jar/textkit
 javac -d out $(find src -name "*.java")
 jar --create --file textkit.jar --manifest manifest.txt -C out .
 
@@ -384,10 +384,10 @@ Caused by: java.lang.ClassNotFoundException: com.example.textkit.WordCounter
 
 ## Exercises
 
-The exercises are one source tree under [`code/26-packaging-with-jar/exercises/`](../../code/26-packaging-with-jar/exercises/), one package per exercise, plus `resources/` and the small manifest files in `manifests/`. Compile once, then each exercise builds its own jar; its commands are shown with its output:
+The exercises are one source tree under [`code/part-2-ecosystem/26-packaging-with-jar/exercises/`](../../code/part-2-ecosystem/26-packaging-with-jar/exercises/), one package per exercise, plus `resources/` and the small manifest files in `manifests/`. Compile once, then each exercise builds its own jar; its commands are shown with its output:
 
 ```bash
-cd code/26-packaging-with-jar/exercises
+cd code/part-2-ecosystem/26-packaging-with-jar/exercises
 javac -d out $(find src -name "*.java")
 cp -r resources/. out/
 jar --create --file ex1.jar --main-class com.example.ex1.Ex1JarInspector -C out com/example/ex1
@@ -396,7 +396,7 @@ java -jar ex1.jar      # ...and so on for each exercise
 
 The jars land in `exercises/` (and `exercises/lib/`); they are git-ignored. Sizes and dates inside jars vary.
 
-### 1. Looking inside a jar from Java: [`Ex1JarInspector.java`](../../code/26-packaging-with-jar/exercises/src/com/example/ex1/Ex1JarInspector.java)
+### 1. Looking inside a jar from Java: [`Ex1JarInspector.java`](../../code/part-2-ecosystem/26-packaging-with-jar/exercises/src/com/example/ex1/Ex1JarInspector.java)
 
 ```text
 $ java -jar ex1.jar
@@ -415,7 +415,7 @@ Main-Class via constant: com.example.ex1.Ex1JarInspector
 
 Run as `java -cp out com.example.ex1.Ex1JarInspector`, it prints `inspecting: out` and `not a jar: the class was loaded from a directory`. `JarFile` is a `ZipFile` that also parses the manifest. The entries are compressed, and with `-C out com/example/ex1` the jar holds only that folder, not `com/` and `com/example/`.
 
-### 2. An executable jar: [`Ex2Hello.java`](../../code/26-packaging-with-jar/exercises/src/com/example/ex2/Ex2Hello.java)
+### 2. An executable jar: [`Ex2Hello.java`](../../code/part-2-ecosystem/26-packaging-with-jar/exercises/src/com/example/ex2/Ex2Hello.java)
 
 The three jars and their runs are the ones in [Executable jars](#executable-jars-main-class-and-java--jar) above: `ex2-plain.jar` (no `Main-Class`), `ex2.jar` (`--main-class com.example.ex2.Ex2Hello`) and `ex2-typo.jar` (`--main-class com.example.ex2.Ex2Helo`):
 
@@ -433,9 +433,9 @@ Caused by: java.lang.ClassNotFoundException: com.example.ex2.Ex2Helo
 
 `--main-class` writes the `Main-Class` line that `java -jar` needs. The `jar` tool accepted the misspelled class name without complaint; only the run found the mistake.
 
-### 3. `-cp` ignored, `Class-Path` honoured: [`Ex3ClasspathCheck.java`](../../code/26-packaging-with-jar/exercises/src/com/example/ex3/Ex3ClasspathCheck.java)
+### 3. `-cp` ignored, `Class-Path` honoured: [`Ex3ClasspathCheck.java`](../../code/part-2-ecosystem/26-packaging-with-jar/exercises/src/com/example/ex3/Ex3ClasspathCheck.java)
 
-The helper class goes into its own jar; `ex3.jar` has no `Class-Path`, `ex3-cp.jar` gets one from [`manifests/ex3.mf`](../../code/26-packaging-with-jar/exercises/manifests/ex3.mf):
+The helper class goes into its own jar; `ex3.jar` has no `Class-Path`, `ex3-cp.jar` gets one from [`manifests/ex3.mf`](../../code/part-2-ecosystem/26-packaging-with-jar/exercises/manifests/ex3.mf):
 
 ```bash
 jar --create --file lib/ex3-helper.jar -C out com/example/ex3/helper
@@ -461,7 +461,7 @@ found Ex3Helper: helper loaded
 
 `CLASSPATH` fails here just like `-cp` did in [the section above](#java--jar-ignores--cp-and-classpath): neither reaches a `java -jar` program. `Class-Path` entries don't show up in `java.class.path`, but they are searched; they resolve next to the jar (the run from the parent folder still works), and they apply on a normal `-cp` too.
 
-### 4. Resources from a folder and from a jar: [`Ex4Resources.java`](../../code/26-packaging-with-jar/exercises/src/com/example/ex4/Ex4Resources.java)
+### 4. Resources from a folder and from a jar: [`Ex4Resources.java`](../../code/part-2-ecosystem/26-packaging-with-jar/exercises/src/com/example/ex4/Ex4Resources.java)
 
 ```bash
 jar --create --file ex4.jar --main-class com.example.ex4.Ex4Resources -C out com/example/ex4 -C out ex4-config.properties
@@ -481,7 +481,7 @@ Files.readString failed: java.nio.file.FileSystemNotFoundException
 
 The run from `out/` (`java -cp out com.example.ex4.Ex4Resources`) prints the same middle lines; only the URL and the last line differ, as shown in [Resources inside a jar](#resources-inside-a-jar). All three ways of naming a resource, and loading `.properties` from the classpath root, work in both runs. Only the `Path` plus `Files` approach breaks inside the jar.
 
-### 5. Two `main` methods in one jar: [`Ex5Main.java`](../../code/26-packaging-with-jar/exercises/src/com/example/ex5/Ex5Main.java), [`Ex5Tool.java`](../../code/26-packaging-with-jar/exercises/src/com/example/ex5/Ex5Tool.java)
+### 5. Two `main` methods in one jar: [`Ex5Main.java`](../../code/part-2-ecosystem/26-packaging-with-jar/exercises/src/com/example/ex5/Ex5Main.java), [`Ex5Tool.java`](../../code/part-2-ecosystem/26-packaging-with-jar/exercises/src/com/example/ex5/Ex5Tool.java)
 
 ```text
 $ jar --create --file ex5.jar --main-class com.example.ex5.Ex5Main -C out com/example/ex5
@@ -495,9 +495,9 @@ Ex5Main (the jar's Main-Class), args [com.example.ex5.Ex5Tool]
 
 `java -jar` always means `Main-Class`, and extra words are only arguments. With `-cp`, any class in the jar can be started by its full name.
 
-### 6. Version from the manifest: [`Ex6Version.java`](../../code/26-packaging-with-jar/exercises/src/com/example/ex6/Ex6Version.java)
+### 6. Version from the manifest: [`Ex6Version.java`](../../code/part-2-ecosystem/26-packaging-with-jar/exercises/src/com/example/ex6/Ex6Version.java)
 
-[`manifests/ex6.mf`](../../code/26-packaging-with-jar/exercises/manifests/ex6.mf) has three `Implementation-*` lines; [`ex6-no-newline.mf`](../../code/26-packaging-with-jar/exercises/manifests/ex6-no-newline.mf) is the same text without the final newline:
+[`manifests/ex6.mf`](../../code/part-2-ecosystem/26-packaging-with-jar/exercises/manifests/ex6.mf) has three `Implementation-*` lines; [`ex6-no-newline.mf`](../../code/part-2-ecosystem/26-packaging-with-jar/exercises/manifests/ex6-no-newline.mf) is the same text without the final newline:
 
 ```text
 $ java -cp out com.example.ex6.Ex6Version
@@ -521,9 +521,9 @@ Implementation-Vendor:  null
 
 From a folder there is no manifest, so all values are `null`. Without the final newline, `jar` drops the `Implementation-Vendor` line with no warning.
 
-### 7. A jar made with `zip`: [`Ex7ZipMade.java`](../../code/26-packaging-with-jar/exercises/src/com/example/ex7/Ex7ZipMade.java)
+### 7. A jar made with `zip`: [`Ex7ZipMade.java`](../../code/part-2-ecosystem/26-packaging-with-jar/exercises/src/com/example/ex7/Ex7ZipMade.java)
 
-The class and a hand-written manifest ([`manifests/ex7.mf`](../../code/26-packaging-with-jar/exercises/manifests/ex7.mf), one `Main-Class` line) are staged in `out/zip7/` and zipped with the ordinary `zip` command:
+The class and a hand-written manifest ([`manifests/ex7.mf`](../../code/part-2-ecosystem/26-packaging-with-jar/exercises/manifests/ex7.mf), one `Main-Class` line) are staged in `out/zip7/` and zipped with the ordinary `zip` command:
 
 ```bash
 mkdir -p out/zip7/META-INF out/zip7/com/example

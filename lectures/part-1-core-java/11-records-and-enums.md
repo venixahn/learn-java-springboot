@@ -58,7 +58,7 @@ p.hashCode() == q.hashCode()   // true
 
 `equals` compares the components, and `hashCode` agrees with it, exactly the contract from lesson 09, with nothing to forget. A plain class with the same two fields inherits `Object.equals` instead, so `a.equals(b)` is `false` for two `(3, 4)` objects, and its `toString` gives `Ex1PlainPoint@` plus a hash code.
 
-The fields are `private`, and there are no setters. Writing a field is a compile error ([Exercise 1](../../code/11-records-and-enums/Ex1RecordBasics.java)):
+The fields are `private`, and there are no setters. Writing a field is a compile error ([Exercise 1](../../code/part-1-core-java/11-records-and-enums/Ex1RecordBasics.java)):
 
 ```text
 Ex1RecordBasics.java:43: error: x has private access in Ex1Point
@@ -234,7 +234,7 @@ flowchart LR
     S --> copy
 ```
 
-Adding to the safe record's list throws `java.lang.UnsupportedOperationException` ([Exercise 3](../../code/11-records-and-enums/Ex3ShallowImmutability.java)). Since the copy can never change, the accessor can hand it out without a second copy. (Arrays in records have the same problem, and also an `equals` surprise: the generated `equals` compares arrays by identity, not by contents. Prefer lists.)
+Adding to the safe record's list throws `java.lang.UnsupportedOperationException` ([Exercise 3](../../code/part-1-core-java/11-records-and-enums/Ex3ShallowImmutability.java)). Since the copy can never change, the accessor can hand it out without a second copy. (Arrays in records have the same problem, and also an `equals` surprise: the generated `equals` compares arrays by identity, not by contents. Prefer lists.)
 
 ---
 
@@ -403,7 +403,7 @@ flowchart TB
     R -.-> P3
 ```
 
-The switch has **no `default`**, and that is the point. The compiler checks that every permitted type has a case. If a new record joins the `permits` list, every switch that forgets it is a compile error, in exactly the places that need updating. [Exercise 7](../../code/11-records-and-enums/Ex7SealedPatterns.java) removes one case and gets the same `error: the switch expression does not cover all possible input values` as the enum switch above.
+The switch has **no `default`**, and that is the point. The compiler checks that every permitted type has a case. If a new record joins the `permits` list, every switch that forgets it is a compile error, in exactly the places that need updating. [Exercise 7](../../code/part-1-core-java/11-records-and-enums/Ex7SealedPatterns.java) removes one case and gets the same `error: the switch expression does not cover all possible input values` as the enum switch above.
 
 A `default` would make that error disappear, and with it the help. The same holds for enums. This is the payoff of lesson 04's switch expressions and lesson 10's `sealed`: the data is described by records, the set of cases is fixed by `sealed`, and the compiler checks your `switch` against both.
 
@@ -413,7 +413,7 @@ The alternative from lesson 09, an `area()` method overridden in each class, is 
 
 ## Full example
 
-### [`ShapeDemo.java`](../../code/11-records-and-enums/ShapeDemo.java)
+### [`ShapeDemo.java`](../../code/part-1-core-java/11-records-and-enums/ShapeDemo.java)
 
 `ShapeDemo` uses the sealed `Shape` hierarchy above (with a compact constructor in `Circle` and a static factory `Rectangle.square`), an enum `Color` with a `hex` field, and a record `ColoredShape(Shape shape, Color color)` that combines them.
 
@@ -445,16 +445,16 @@ new Circle(-1) -> radius must be > 0, was -1.0
 
 ## Exercises
 
-All code for this lesson is in [`code/11-records-and-enums/`](../../code/11-records-and-enums/). Compile and run it from there:
+All code for this lesson is in [`code/part-1-core-java/11-records-and-enums/`](../../code/part-1-core-java/11-records-and-enums/). Compile and run it from there:
 
 ```bash
-cd code/11-records-and-enums
+cd code/part-1-core-java/11-records-and-enums
 javac -d out *.java
 java -cp out ShapeDemo
 java -cp out Ex1RecordBasics      # ...and so on for each class
 ```
 
-### 1. What a record gives you: [`Ex1RecordBasics.java`](../../code/11-records-and-enums/Ex1RecordBasics.java)
+### 1. What a record gives you: [`Ex1RecordBasics.java`](../../code/part-1-core-java/11-records-and-enums/Ex1RecordBasics.java)
 
 ```text
 p          = Ex1Point[x=3, y=4]
@@ -470,7 +470,7 @@ plain toString starts with: Ex1PlainPoint@
 
 The record gets value-based `equals`, `hashCode` and `toString` for free; the plain class with the same fields still compares by identity. The file's header shows the `p.x = 5` and `p.getX()` errors.
 
-### 2. Compact constructors: [`Ex2CompactConstructor.java`](../../code/11-records-and-enums/Ex2CompactConstructor.java)
+### 2. Compact constructors: [`Ex2CompactConstructor.java`](../../code/part-1-core-java/11-records-and-enums/Ex2CompactConstructor.java)
 
 ```text
 Ex2Range[low=10, high=25], length 15
@@ -481,7 +481,7 @@ new Ex2Username("   ") -> name must not be blank
 
 One compact constructor rejects a backwards range; the other normalizes the name before it is stored, so two spellings of the same name are equal.
 
-### 3. Shallow immutability: [`Ex3ShallowImmutability.java`](../../code/11-records-and-enums/Ex3ShallowImmutability.java)
+### 3. Shallow immutability: [`Ex3ShallowImmutability.java`](../../code/part-1-core-java/11-records-and-enums/Ex3ShallowImmutability.java)
 
 ```text
 Ex3LeakyPlaylist[name=leaky, songs=[Intro, Theme, Bonus, Hidden track]]
@@ -491,7 +491,7 @@ safe.songs().add(...) -> java.lang.UnsupportedOperationException
 
 The leaky record shares the caller's list, so changes through either reference show up. `List.copyOf` in the compact constructor gives the safe record its own list, which can't be changed at all.
 
-### 4. Methods, factories and limits: [`Ex4RecordMethods.java`](../../code/11-records-and-enums/Ex4RecordMethods.java)
+### 4. Methods, factories and limits: [`Ex4RecordMethods.java`](../../code/part-1-core-java/11-records-and-enums/Ex4RecordMethods.java)
 
 ```text
 Ex4Temperature[celsius=21.5] = 70.7 F
@@ -502,7 +502,7 @@ today unchanged: Ex4Temperature[celsius=21.5]
 
 A static factory converts from Fahrenheit, `fahrenheit()` is computed on demand, and `warmer` returns a new record while `today` stays the same. The header shows the `extends` and instance-field errors.
 
-### 5. Enum basics: [`Ex5EnumBasics.java`](../../code/11-records-and-enums/Ex5EnumBasics.java)
+### 5. Enum basics: [`Ex5EnumBasics.java`](../../code/part-1-core-java/11-records-and-enums/Ex5EnumBasics.java)
 
 ```text
 0 LOW -> relax
@@ -516,7 +516,7 @@ valueOf("high") -> java.lang.IllegalArgumentException: No enum constant Ex5Level
 
 `values()` loops in declaration order, `valueOf` returns the very same object as the constant (so `==` is `true`), and a wrong-case name throws.
 
-### 6. Enums with fields and behaviour: [`Ex6EnumFields.java`](../../code/11-records-and-enums/Ex6EnumFields.java)
+### 6. Enums with fields and behaviour: [`Ex6EnumFields.java`](../../code/part-1-core-java/11-records-and-enums/Ex6EnumFields.java)
 
 ```text
 PENNY = 1 cents, small change
@@ -531,7 +531,7 @@ biggest: QUARTER (3)
 
 Each coin carries its value in a field set by the enum's constructor, and `label` is an exhaustive switch expression with no `default`. Each `Ex6Op` constant implements `apply` in its own body.
 
-### 7. Sealed interfaces and record patterns: [`Ex7SealedPatterns.java`](../../code/11-records-and-enums/Ex7SealedPatterns.java)
+### 7. Sealed interfaces and record patterns: [`Ex7SealedPatterns.java`](../../code/part-1-core-java/11-records-and-enums/Ex7SealedPatterns.java)
 
 ```text
 cash, 1250 cents -> fee 0

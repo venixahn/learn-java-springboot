@@ -42,7 +42,7 @@ Why nest at all? A class that only makes sense next to another one (an iterator 
 
 ## Static nested classes
 
-A **static nested class** is an ordinary class that happens to live inside another one. It has no link to any outer object, so creating one needs no outer object ([Exercise 1](../../code/21-nested-inner-and-anonymous-classes/Ex1StaticNested.java)):
+A **static nested class** is an ordinary class that happens to live inside another one. It has no link to any outer object, so creating one needs no outer object ([Exercise 1](../../code/part-1-core-java/21-nested-inner-and-anonymous-classes/Ex1StaticNested.java)):
 
 ```java
 class Ex1Geometry {
@@ -87,7 +87,7 @@ Each `add` returns the builder itself (`return this;`), which allows the chain. 
 
 ## Inner classes
 
-Drop the `static` and you get an **inner class**. Every inner object is created *for* one outer object and keeps a hidden reference to it. Through that reference it can use the outer object's instance fields and methods, private ones included ([Exercise 2](../../code/21-nested-inner-and-anonymous-classes/Ex2InnerClass.java)):
+Drop the `static` and you get an **inner class**. Every inner object is created *for* one outer object and keeps a hidden reference to it. Through that reference it can use the outer object's instance fields and methods, private ones included ([Exercise 2](../../code/part-1-core-java/21-nested-inner-and-anonymous-classes/Ex2InnerClass.java)):
 
 ```java
 class Ex2Account {
@@ -147,7 +147,7 @@ Inside an inner class, `this` is the inner object. The outer object is `Outer.th
 
 ### The memory-retention pitfall
 
-The hidden reference is a real field. javac adds it to the inner class and calls it `this$0`; reflection (lesson 20) can list it ([Exercise 3](../../code/21-nested-inner-and-anonymous-classes/Ex3InnerRetention.java)):
+The hidden reference is a real field. javac adds it to the inner class and calls it `this$0`; reflection (lesson 20) can list it ([Exercise 3](../../code/part-1-core-java/21-nested-inner-and-anonymous-classes/Ex3InnerRetention.java)):
 
 ```java
 class Ex3Report {
@@ -190,7 +190,7 @@ Since JDK 18, javac leaves `this$0` out of an inner class that never uses the ou
 
 ## Local classes
 
-A **local class** is declared inside a method (or any block) and is visible only there, like a local variable. It can use the method's parameters and local variables ([Exercise 4](../../code/21-nested-inner-and-anonymous-classes/Ex4LocalClass.java)):
+A **local class** is declared inside a method (or any block) and is visible only there, like a local variable. It can use the method's parameters and local variables ([Exercise 4](../../code/part-1-core-java/21-nested-inner-and-anonymous-classes/Ex4LocalClass.java)):
 
 ```java
 List<String> labels(List<Integer> weights, int limit) {
@@ -239,7 +239,7 @@ The expression `new X(args) { body }` creates an object of a new, unnamed class 
 - **implements** interface `X` (then `args` must be empty), or
 - **extends** class `X`, passing `args` to `X`'s constructor.
 
-An anonymous class can't declare a constructor (it has no name to give it), so passing arguments to the superclass constructor is how it gets set up. `Ex5Shape` is an abstract class with a constructor `Ex5Shape(String name)`, an abstract `area()` and a `describe()` that uses both ([Exercise 5](../../code/21-nested-inner-and-anonymous-classes/Ex5AnonymousClass.java)):
+An anonymous class can't declare a constructor (it has no name to give it), so passing arguments to the superclass constructor is how it gets set up. `Ex5Shape` is an abstract class with a constructor `Ex5Shape(String name)`, an abstract `area()` and a `describe()` that uses both ([Exercise 5](../../code/part-1-core-java/21-nested-inner-and-anonymous-classes/Ex5AnonymousClass.java)):
 
 ```java
 double side = 3;
@@ -295,7 +295,7 @@ It also means an anonymous class created in an instance method has the same rete
 
 ## Nested records, enums and interfaces are static
 
-A record, an enum or an interface declared inside a class is **implicitly static**, with or without the keyword. A record's fields are its components, an enum's constants are created once per class, and an interface has no instance fields at all, so none of them could use an outer object anyway ([Exercise 6](../../code/21-nested-inner-and-anonymous-classes/Ex6ImplicitlyStatic.java)):
+A record, an enum or an interface declared inside a class is **implicitly static**, with or without the keyword. A record's fields are its components, an enum's constants are created once per class, and an interface has no instance fields at all, so none of them could use an outer object anyway ([Exercise 6](../../code/part-1-core-java/21-nested-inner-and-anonymous-classes/Ex6ImplicitlyStatic.java)):
 
 ```java
 class Ex6Order {
@@ -356,7 +356,7 @@ flowchart LR
 
 ## Private access both ways
 
-An outer class and its nested classes may use each other's `private` members, in both directions: in [Exercise 7](../../code/21-nested-inner-and-anonymous-classes/Ex7Nestmates.java) the inner class calls the outer class's private static method, and the outer class reads the nested classes' private fields and calls a private method.
+An outer class and its nested classes may use each other's `private` members, in both directions: in [Exercise 7](../../code/part-1-core-java/21-nested-inner-and-anonymous-classes/Ex7Nestmates.java) the inner class calls the outer class's private static method, and the outer class reads the nested classes' private fields and calls a private method.
 
 Since every class is a separate `.class` file, the JVM used to see two unrelated classes, and `private` meant "this class file only". To make the source rule work, javac generated hidden package-private synthetic accessor methods named `access$000` and so on. A small scratch class shows the difference: `N` has a `static class Nested { private int hidden = 7; }` and reads `new Nested().hidden`. Compiled for Java 10 and for Java 25, `javap -p` (which lists all members) gives:
 
@@ -394,7 +394,7 @@ Reflection can ask about it: `Inner.class.getNestHost()` is `Ex7Nestmates`, and 
 
 ## Full example
 
-### [`PlaylistDemo.java`](../../code/21-nested-inner-and-anonymous-classes/PlaylistDemo.java)
+### [`PlaylistDemo.java`](../../code/part-1-core-java/21-nested-inner-and-anonymous-classes/PlaylistDemo.java)
 
 A small, immutable collection of tracks that works in a for-each loop. It uses all four kinds, plus a nested record:
 
@@ -442,16 +442,16 @@ The two iterators `a` and `b` move independently, and `a` throws once it runs pa
 
 ## Exercises
 
-All code for this lesson is in [`code/21-nested-inner-and-anonymous-classes/`](../../code/21-nested-inner-and-anonymous-classes/). Compile everything once, then run each class:
+All code for this lesson is in [`code/part-1-core-java/21-nested-inner-and-anonymous-classes/`](../../code/part-1-core-java/21-nested-inner-and-anonymous-classes/). Compile everything once, then run each class:
 
 ```bash
-cd code/21-nested-inner-and-anonymous-classes
+cd code/part-1-core-java/21-nested-inner-and-anonymous-classes
 javac -d out *.java
 java -cp out PlaylistDemo
 java -cp out Ex1StaticNested      # ...and so on for each class
 ```
 
-### 1. Static nested classes: [`Ex1StaticNested.java`](../../code/21-nested-inner-and-anonymous-classes/Ex1StaticNested.java)
+### 1. Static nested classes: [`Ex1StaticNested.java`](../../code/part-1-core-java/21-nested-inner-and-anonymous-classes/Ex1StaticNested.java)
 
 ```text
 (0, 0) to (3, 4) = 5.0
@@ -464,7 +464,7 @@ Map.entry: ink=7, type java.util.Map$Entry
 
 Two `Point`s are created without any `Ex1Geometry` object, and each one bumps the outer class's private static counter, read back through a private nested helper. `Map.Entry` is a static nested interface of `Map`.
 
-### 2. Inner classes and `Outer.this`: [`Ex2InnerClass.java`](../../code/21-nested-inner-and-anonymous-classes/Ex2InnerClass.java)
+### 2. Inner classes and `Outer.this`: [`Ex2InnerClass.java`](../../code/part-1-core-java/21-nested-inner-and-anonymous-classes/Ex2InnerClass.java)
 
 ```text
 Ana #1: 25
@@ -476,7 +476,7 @@ shadowing: local variable / 1 / Ana
 
 Each transaction numbers itself and changes the balance of the account it was created for, whether through `deposit` or `ana.new Transaction(-40)`. `Ex2Account.this.owner` reaches past a shadowing local variable.
 
-### 3. The memory-retention pitfall: [`Ex3InnerRetention.java`](../../code/21-nested-inner-and-anonymous-classes/Ex3InnerRetention.java)
+### 3. The memory-retention pitfall: [`Ex3InnerRetention.java`](../../code/part-1-core-java/21-nested-inner-and-anonymous-classes/Ex3InnerRetention.java)
 
 ```text
 InnerSummary fields:
@@ -490,7 +490,7 @@ inner summary still holds: Ex3Report[Q1]
 
 The inner summary carries a synthetic `this$0` field that still points at its 4 MB report; the static nested one holds only a `String`. `Label` is inner but never uses its report, so javac (JDK 18 and later) leaves the field out.
 
-### 4. Local classes and capture: [`Ex4LocalClass.java`](../../code/21-nested-inner-and-anonymous-classes/Ex4LocalClass.java)
+### 4. Local classes and capture: [`Ex4LocalClass.java`](../../code/part-1-core-java/21-nested-inner-and-anonymous-classes/Ex4LocalClass.java)
 
 ```text
 [3 kg, 12 kg HEAVY, 7 kg]
@@ -501,7 +501,7 @@ Pair[key=size, value=2] LARGE Ex4LocalClass$1Pair
 
 The local `Label` reads a parameter, a local and a field. `Step` may only read `count`, while `Tally` changes the contents of a captured array; the two "effectively final" errors are in the file. The local record and enum are compiled as `$1Pair` and `$1Size`.
 
-### 5. Anonymous classes: [`Ex5AnonymousClass.java`](../../code/21-nested-inner-and-anonymous-classes/Ex5AnonymousClass.java)
+### 5. Anonymous classes: [`Ex5AnonymousClass.java`](../../code/part-1-core-java/21-nested-inner-and-anonymous-classes/Ex5AnonymousClass.java)
 
 ```text
 sorted by length: [fig, kiwi, banana, cherry]
@@ -518,7 +518,7 @@ isAnonymousClass: true, superclass: Ex5Shape
 
 An anonymous `Comparator`, a subclass of an abstract class with a constructor argument, and a two-method listener with a counter field. `this` and `Outer.this` are compared with a lambda, and the numbered class names follow source order.
 
-### 6. Implicitly static members: [`Ex6ImplicitlyStatic.java`](../../code/21-nested-inner-and-anonymous-classes/Ex6ImplicitlyStatic.java)
+### 6. Implicitly static members: [`Ex6ImplicitlyStatic.java`](../../code/part-1-core-java/21-nested-inner-and-anonymous-classes/Ex6ImplicitlyStatic.java)
 
 ```text
 Line                 static: true  member: true
@@ -532,7 +532,7 @@ note for Ada, notes: 1, Stamp[day=8]
 
 `java.lang.reflect.Modifier` reports the nested record, enum and interface as `static` although none says so. Only the inner `Note` needs an order, and since Java 16 it may hold a static field and a nested record.
 
-### 7. Nestmates: [`Ex7Nestmates.java`](../../code/21-nested-inner-and-anonymous-classes/Ex7Nestmates.java)
+### 7. Nestmates: [`Ex7Nestmates.java`](../../code/part-1-core-java/21-nested-inner-and-anonymous-classes/Ex7Nestmates.java)
 
 ```text
 inner reads outer: 42, outer's private static method

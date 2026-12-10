@@ -25,7 +25,7 @@ Every lesson has short notes with diagrams, a runnable example, and exercises. A
 Run the very first program, Hello World:
 
 ```bash
-cd code/01-how-hello-world-runs
+cd code/part-1-core-java/01-how-hello-world-runs
 javac -d out Main.java     # compile: Main.java -> out/Main.class
 java -cp out Main          # run: Hello, Java!
 ```
@@ -35,13 +35,13 @@ Lessons 18 and later use packages. Each of those lessons shows its exact command
 ## 🗂️ Layout
 
 ```
-lectures/   📖 notes   →  part-1-core-java/     01–24
-                          part-2-ecosystem/     25–31
-                          part-3-spring-boot/   32–40   (each: NN-topic.md)
-code/       ☕ code    →  NN-topic/
+lectures/   📖 notes  →  part-1-core-java/     01–24   NN-topic.md
+                         part-2-ecosystem/     25–31
+                         part-3-spring-boot/   32–40
+code/       ☕ code   →  the same part folders, NN-topic/ per lesson
 ```
 
-Notes and code share the same lesson name: `lectures/part-…/NN-topic.md` goes with `code/NN-topic/`.
+Notes and code share the same part and lesson name: `lectures/part-1-core-java/05-methods.md` goes with `code/part-1-core-java/05-methods/`.
 
 ---
 

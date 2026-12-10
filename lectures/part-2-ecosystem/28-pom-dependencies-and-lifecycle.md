@@ -10,7 +10,7 @@
 
 ## Adding a dependency
 
-A dependency is named by the same three coordinates as your own project (GAV: `groupId`, `artifactId`, `version`). The full example, [`quote-app`](../../code/28-pom-dependencies-and-lifecycle/quote-app/pom.xml), uses Google's JSON library, Gson:
+A dependency is named by the same three coordinates as your own project (GAV: `groupId`, `artifactId`, `version`). The full example, [`quote-app`](../../code/part-2-ecosystem/28-pom-dependencies-and-lifecycle/quote-app/pom.xml), uses Google's JSON library, Gson:
 
 ```xml
 <properties>
@@ -71,7 +71,7 @@ $ mvn dependency:tree
 
 Each line is `groupId:artifactId:type:version:scope`. Indentation is depth: gson is a **direct** dependency (depth 1), and the annotations jar is transitive (depth 2).
 
-Transitive jars are on your compile classpath too, so your code *can* import them without declaring them. [Exercise 1](../../code/28-pom-dependencies-and-lifecycle/ex1-transitive/) does that on purpose: it declares only `commons-text`, but also uses `StringUtils` from `commons-lang3`, which arrives through `commons-text`. It compiles and runs, but `mvn dependency:analyze` flags it:
+Transitive jars are on your compile classpath too, so your code *can* import them without declaring them. [Exercise 1](../../code/part-2-ecosystem/28-pom-dependencies-and-lifecycle/ex1-transitive/) does that on purpose: it declares only `commons-text`, but also uses `StringUtils` from `commons-lang3`, which arrives through `commons-text`. It compiles and runs, but `mvn dependency:analyze` flags it:
 
 ```text
 $ mvn dependency:analyze
@@ -86,7 +86,7 @@ The risk: if a future `commons-text` stops depending on `commons-lang3`, your co
 
 ## Version conflicts: nearest wins
 
-Two paths through the graph can ask for different versions of the same library. The classpath can only hold one, so Maven picks. [Exercise 2](../../code/28-pom-dependencies-and-lifecycle/ex2-nearest-wins/pom.xml) declares `commons-text` 1.15.0 (which wants `commons-lang3` 3.20.0) *and* `commons-lang3` 3.22.0 directly. With `-Dverbose`, the tree also shows the losers:
+Two paths through the graph can ask for different versions of the same library. The classpath can only hold one, so Maven picks. [Exercise 2](../../code/part-2-ecosystem/28-pom-dependencies-and-lifecycle/ex2-nearest-wins/pom.xml) declares `commons-text` 1.15.0 (which wants `commons-lang3` 3.20.0) *and* `commons-lang3` 3.22.0 directly. With `-Dverbose`, the tree also shows the losers:
 
 ```text
 $ mvn dependency:tree -Dverbose
@@ -110,7 +110,7 @@ Maven's rule is **nearest wins**: the version closest to your project in the tre
 
 ## Excluding a transitive dependency
 
-`<exclusions>` cuts one branch out of the graph. The `error_prone_annotations` jar holds annotations used while Gson was compiled; Gson doesn't need them at run time. [Exercise 3](../../code/28-pom-dependencies-and-lifecycle/ex3-exclusions/pom.xml) drops it:
+`<exclusions>` cuts one branch out of the graph. The `error_prone_annotations` jar holds annotations used while Gson was compiled; Gson doesn't need them at run time. [Exercise 3](../../code/part-2-ecosystem/28-pom-dependencies-and-lifecycle/ex3-exclusions/pom.xml) drops it:
 
 ```xml
 <dependency>
@@ -150,7 +150,7 @@ A dependency's `<scope>` decides which classpaths it joins. The default is `comp
 | `system` | | | | | a jar at a fixed path on disk; discouraged, use a repository instead |
 | `import` | | | | | only inside `<dependencyManagement>`, for BOMs (below) |
 
-[Exercise 4](../../code/28-pom-dependencies-and-lifecycle/ex4-scopes/pom.xml) has one dependency in each of the first four scopes, and the tree shows the scope at the end of every line. Transitive dependencies inherit it: everything under `junit-jupiter-api` is `test` too.
+[Exercise 4](../../code/part-2-ecosystem/28-pom-dependencies-and-lifecycle/ex4-scopes/pom.xml) has one dependency in each of the first four scopes, and the tree shows the scope at the end of every line. Transitive dependencies inherit it: everything under `junit-jupiter-api` is `test` too.
 
 ```text
 $ mvn dependency:tree
@@ -241,7 +241,7 @@ This is exactly what the `--- resources:3.5.0:resources (default-resources) @ ..
 
 ### Binding a goal of your own
 
-A plugin's `<executions>` attach its goals to phases. [Exercise 5](../../code/28-pom-dependencies-and-lifecycle/ex5-lifecycle/pom.xml) binds `exec:java` (below) to `verify`, as a quick smoke run of the built program:
+A plugin's `<executions>` attach its goals to phases. [Exercise 5](../../code/part-2-ecosystem/28-pom-dependencies-and-lifecycle/ex5-lifecycle/pom.xml) binds `exec:java` (below) to `verify`, as a quick smoke run of the built program:
 
 ```xml
 <execution>
@@ -258,7 +258,7 @@ A plugin's `<executions>` attach its goals to phases. [Exercise 5](../../code/28
 
 ## `mvn install` and the local repository
 
-`install` copies your jar (and pom) into `~/.m2/repository`, where any other project on the machine can use it as a dependency. [Exercise 6](../../code/28-pom-dependencies-and-lifecycle/ex6-install/) has two projects: `greeting-lib` and `greeting-app`, which depends on `com.example:greeting-lib:1.0`. Before the library is installed, the app can't resolve it:
+`install` copies your jar (and pom) into `~/.m2/repository`, where any other project on the machine can use it as a dependency. [Exercise 6](../../code/part-2-ecosystem/28-pom-dependencies-and-lifecycle/ex6-install/) has two projects: `greeting-lib` and `greeting-app`, which depends on `com.example:greeting-lib:1.0`. Before the library is installed, the app can't resolve it:
 
 ```text
 $ cd greeting-app && mvn compile
@@ -337,7 +337,7 @@ flowchart LR
 
 ## `<dependencyManagement>`, properties and BOMs
 
-`<dependencyManagement>` lists **versions without adding dependencies**. A dependency declared later without a `<version>` takes it from there. [Exercise 7](../../code/28-pom-dependencies-and-lifecycle/ex7-bom/pom.xml) keeps the version numbers themselves in `<properties>` (`commons-lang3.version` is `3.22.0`, `junit.version` is `6.1.3`):
+`<dependencyManagement>` lists **versions without adding dependencies**. A dependency declared later without a `<version>` takes it from there. [Exercise 7](../../code/part-2-ecosystem/28-pom-dependencies-and-lifecycle/ex7-bom/pom.xml) keeps the version numbers themselves in `<properties>` (`commons-lang3.version` is `3.22.0`, `junit.version` is `6.1.3`):
 
 ```xml
 <dependencyManagement>
@@ -390,9 +390,9 @@ In it, the `commons-lang3` dependency has `<version>3.22.0</version>` and `<scop
 
 ## Full example
 
-### [`quote-app`](../../code/28-pom-dependencies-and-lifecycle/quote-app/)
+### [`quote-app`](../../code/part-2-ecosystem/28-pom-dependencies-and-lifecycle/quote-app/)
 
-[`QuoteApp.java`](../../code/28-pom-dependencies-and-lifecycle/quote-app/src/main/java/com/example/quotes/QuoteApp.java) reads [`quotes.json`](../../code/28-pom-dependencies-and-lifecycle/quote-app/src/main/resources/quotes.json) from the classpath, turns it into a `List<Quote>` of records with Gson (`TypeToken` tells Gson the generic element type, which erasure would otherwise hide; lesson 14), prints the quotes sorted by year, turns the oldest one back into pretty-printed JSON, and reports which jar the `Gson` class was loaded from. The [`pom.xml`](../../code/28-pom-dependencies-and-lifecycle/quote-app/pom.xml) has everything from this lesson: a version property, the gson dependency, pinned plugins, `exec:java`, and the shade plugin.
+[`QuoteApp.java`](../../code/part-2-ecosystem/28-pom-dependencies-and-lifecycle/quote-app/src/main/java/com/example/quotes/QuoteApp.java) reads [`quotes.json`](../../code/part-2-ecosystem/28-pom-dependencies-and-lifecycle/quote-app/src/main/resources/quotes.json) from the classpath, turns it into a `List<Quote>` of records with Gson (`TypeToken` tells Gson the generic element type, which erasure would otherwise hide; lesson 14), prints the quotes sorted by year, turns the oldest one back into pretty-printed JSON, and reports which jar the `Gson` class was loaded from. The [`pom.xml`](../../code/part-2-ecosystem/28-pom-dependencies-and-lifecycle/quote-app/pom.xml) has everything from this lesson: a version property, the gson dependency, pinned plugins, `exec:java`, and the shade plugin.
 
 ```text
 $ mvn clean package
@@ -443,17 +443,17 @@ Gson isn't on the classpath, so it throws `NoClassDefFoundError` (lesson 25). Ex
 
 ## Exercises
 
-Each exercise is its own small Maven project in [`code/28-pom-dependencies-and-lifecycle/`](../../code/28-pom-dependencies-and-lifecycle/). They are run from inside the project folder; most need only:
+Each exercise is its own small Maven project in [`code/part-2-ecosystem/28-pom-dependencies-and-lifecycle/`](../../code/part-2-ecosystem/28-pom-dependencies-and-lifecycle/). They are run from inside the project folder; most need only:
 
 ```bash
-cd code/28-pom-dependencies-and-lifecycle/ex1-transitive
+cd code/part-2-ecosystem/28-pom-dependencies-and-lifecycle/ex1-transitive
 mvn -q compile exec:java
 mvn dependency:tree
 ```
 
 Exercise 5 is run with `mvn verify` and Exercise 6 with `mvn install` in `greeting-lib` first. Paths are shortened as above.
 
-### 1. Transitive dependencies: [`ex1-transitive`](../../code/28-pom-dependencies-and-lifecycle/ex1-transitive/src/main/java/com/example/transitive/TransitiveDemo.java)
+### 1. Transitive dependencies: [`ex1-transitive`](../../code/part-2-ecosystem/28-pom-dependencies-and-lifecycle/ex1-transitive/src/main/java/com/example/transitive/TransitiveDemo.java)
 
 ```text
 $ mvn -q compile exec:java
@@ -465,7 +465,7 @@ commons-lang3 3.20.0
 
 `StringUtils` compiles and runs although only `commons-text` is declared, in the version `commons-text` chose (its tree is `commons-text` 1.15.0 with `commons-lang3` 3.20.0 below it). `getImplementationVersion()` reads each jar's manifest ([lesson 26](26-packaging-with-jar.md#version-information)). `mvn dependency:analyze` warns about this ("Used undeclared dependencies found"), as shown earlier.
 
-### 2. Nearest wins: [`ex2-nearest-wins`](../../code/28-pom-dependencies-and-lifecycle/ex2-nearest-wins/pom.xml)
+### 2. Nearest wins: [`ex2-nearest-wins`](../../code/part-2-ecosystem/28-pom-dependencies-and-lifecycle/ex2-nearest-wins/pom.xml)
 
 ```text
 $ mvn -q compile exec:java
@@ -476,7 +476,7 @@ loaded from   file:~/.m2/repository/org/apache/commons/commons-lang3/3.22.0/comm
 
 The direct declaration (depth 1) beats the 3.20.0 that `commons-text` asks for (depth 2), and only the 3.22.0 jar is on the classpath. The verbose tree is in the conflicts section above.
 
-### 3. Exclusions: [`ex3-exclusions`](../../code/28-pom-dependencies-and-lifecycle/ex3-exclusions/src/main/java/com/example/exclusions/ExclusionDemo.java)
+### 3. Exclusions: [`ex3-exclusions`](../../code/part-2-ecosystem/28-pom-dependencies-and-lifecycle/ex3-exclusions/src/main/java/com/example/exclusions/ExclusionDemo.java)
 
 ```text
 $ mvn -q compile exec:java
@@ -487,7 +487,7 @@ not on the classpath: com.google.errorprone.annotations.CanIgnoreReturnValue
 
 With `error_prone_annotations` excluded, Gson still serializes records, and `Class.forName` confirms the excluded jar is gone.
 
-### 4. Scopes: [`ex4-scopes`](../../code/28-pom-dependencies-and-lifecycle/ex4-scopes/src/main/java/com/example/scopes/ScopeCheck.java)
+### 4. Scopes: [`ex4-scopes`](../../code/part-2-ecosystem/28-pom-dependencies-and-lifecycle/ex4-scopes/src/main/java/com/example/scopes/ScopeCheck.java)
 
 ```text
 $ mvn -q compile exec:java
@@ -502,7 +502,7 @@ At run time:
 
 The `provided` jar was there for compiling, but `exec:java` uses the runtime classpath, where it is missing, so the `StringUtils` call throws `NoClassDefFoundError` (caught here). The `runtime` jar is the opposite: present when running, but not available to compile against (the real compile errors are in the source comments and the scopes section). The verbose tree (`mvn dependency:tree -Dverbose`) shows a side effect, `commons-lang3:jar:3.22.0:provided (scope not updated to runtime)`: the direct `provided` commons-lang3 also wins over the 3.20.0 that `commons-text` needs, so at run time `commons-text` has no commons-lang3 at all.
 
-### 5. Lifecycle and bindings: [`ex5-lifecycle`](../../code/28-pom-dependencies-and-lifecycle/ex5-lifecycle/pom.xml)
+### 5. Lifecycle and bindings: [`ex5-lifecycle`](../../code/part-2-ecosystem/28-pom-dependencies-and-lifecycle/ex5-lifecycle/pom.xml)
 
 ```text
 $ mvn verify
@@ -520,7 +520,7 @@ smoke run: BuildInfo works on Java 25
 
 One phase, `verify`, runs six built-in goals and then the bound `smoke-run` execution. `mvn clean compiler:compile` runs only `clean:clean` and `compiler:3.16.0:compile (default-cli)`: a goal named on the command line runs alone. `help:describe -Dcmd=clean` lists the clean lifecycle as `pre-clean`, `clean` (bound to `clean:clean`) and `post-clean`.
 
-### 6. `mvn install`: [`ex6-install`](../../code/28-pom-dependencies-and-lifecycle/ex6-install/)
+### 6. `mvn install`: [`ex6-install`](../../code/part-2-ecosystem/28-pom-dependencies-and-lifecycle/ex6-install/)
 
 ```text
 $ cd greeting-lib && mvn install
@@ -538,7 +538,7 @@ Greeter loaded from: file:~/.m2/repository/com/example/greeting-lib/1.0/greeting
 
 `install` runs the whole lifecycle up to `install:install`, which copies the pom and jar into `~/.m2`. The app then finds the library there, exactly like a library from Central; before `install`, its build fails with the `Could not resolve dependencies` error shown earlier.
 
-### 7. `<dependencyManagement>` and a BOM: [`ex7-bom`](../../code/28-pom-dependencies-and-lifecycle/ex7-bom/pom.xml)
+### 7. `<dependencyManagement>` and a BOM: [`ex7-bom`](../../code/part-2-ecosystem/28-pom-dependencies-and-lifecycle/ex7-bom/pom.xml)
 
 ```text
 $ mvn -q compile exec:java

@@ -4,8 +4,8 @@ This repo is a beginner's path through core Java, the Java ecosystem, and Spring
 
 ## Layout: notes and code are kept separate
 
-- `lectures/<part>/NN-topic.md` holds markdown notes only, in one folder per part: `part-1-core-java/` (01–24), `part-2-ecosystem/` (25–31), `part-3-spring-boot/` (32–40). Link to code with relative links like ``[`Ex1Foo.java`](../../code/NN-topic/Ex1Foo.java)``. Links to lessons in the same part are just `NN-topic.md`; to another part, `../part-…/NN-topic.md`; the roadmap is `../ROADMAP.md`. In `ROADMAP.md`, lesson links include the part folder.
-- `code/NN-topic/` holds runnable code only:
+- `lectures/<part>/NN-topic.md` holds markdown notes only, in one folder per part: `part-1-core-java/` (01–24), `part-2-ecosystem/` (25–31), `part-3-spring-boot/` (32–40). Link to code with relative links like ``[`Ex1Foo.java`](../../code/<part>/NN-topic/Ex1Foo.java)``. Links to lessons in the same part are just `NN-topic.md`; to another part, `../part-…/NN-topic.md`; the roadmap is `../ROADMAP.md`. In `ROADMAP.md`, lesson links include the part folder.
+- `code/<part>/NN-topic/` holds runnable code only, in the same part folders as the notes:
   - one or more full example programs,
   - plus exercises named `Ex1<Name>.java` … `ExN<Name>.java` (usually 5–7).
 - Run code from inside its folder: `javac -d out *.java && java -cp out ClassName`. `out/` is git-ignored.
@@ -17,7 +17,7 @@ This repo is a beginner's path through core Java, the Java ecosystem, and Spring
 
 From lesson 27 on, code is built with Maven (or Gradle in lesson 31) instead of bare `javac`:
 
-- Each runnable project is its own folder with its own `pom.xml` and the standard layout (`src/main/java/...`, `src/test/java/...`). A lesson folder holds the main example project plus one small project per exercise: `code/NN-topic/<example>/`, `code/NN-topic/ex1-<name>/` … `exN-<name>/`.
+- Each runnable project is its own folder with its own `pom.xml` and the standard layout (`src/main/java/...`, `src/test/java/...`). A lesson folder holds the main example project plus one small project per exercise: `code/<part>/NN-topic/<example>/`, `.../ex1-<name>/` … `exN-<name>/`.
 - Use a package such as `com.example.<topic>`, `groupId` `com.example`, and `<maven.compiler.release>25</maven.compiler.release>`. Pin every plugin and dependency version explicitly.
 - Run from inside the project folder (`mvn -q package`, `mvn test`, `java -jar target/....jar`). The notes show the exact commands.
 - Captured Maven output is real but may be trimmed to the relevant lines; mark trims with `...` and say so once.
@@ -32,7 +32,7 @@ Follow the existing lessons (e.g. `lectures/part-1-core-java/03-operators-and-st
    **Target length: about 400–550 lines.** Prefer one sharp example over three similar ones, and let the exercises carry the extra depth.
 3. One full example that links to its file, with its real output.
 4. `## Exercises`:
-   - Start with a short intro and a ```bash block (`cd code/NN-topic`, `javac -d out *.java`, `java -cp out …`).
+   - Start with a short intro and a ```bash block (`cd code/<part>/NN-topic`, `javac -d out *.java`, `java -cp out …`).
    - Then, for each exercise: a `### N. Title: [link]` heading, a ```text block of the **real captured output**, and 1–2 sentences on what it shows.
 5. `## Recap` as a bullet list.
 6. Prev/next navigation bars at the top and bottom. Don't write them by hand: after ticking the lesson in the ROADMAP, run `python3 tools/update-nav.py`, which refreshes every lesson (so the previous lesson's "next" link updates too).

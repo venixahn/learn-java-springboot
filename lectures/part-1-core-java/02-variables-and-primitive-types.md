@@ -273,7 +273,7 @@ You'll also need wrappers for collections (`List<Integer>`, not `List<int>`). Mo
 
 ---
 
-## Full example: [`Variables.java`](../../code/02-variables-and-primitive-types/Variables.java)
+## Full example: [`Variables.java`](../../code/part-1-core-java/02-variables-and-primitive-types/Variables.java)
 
 ```java
 public class Variables {
@@ -311,15 +311,15 @@ Total:    161.97
 
 ## Exercises
 
-All code for this lesson is in [`code/02-variables-and-primitive-types/`](../../code/02-variables-and-primitive-types/). Compile and run it from there:
+All code for this lesson is in [`code/part-1-core-java/02-variables-and-primitive-types/`](../../code/part-1-core-java/02-variables-and-primitive-types/). Compile and run it from there:
 
 ```bash
-cd code/02-variables-and-primitive-types
+cd code/part-1-core-java/02-variables-and-primitive-types
 javac -d out *.java
 java -cp out Ex1AllPrimitives      # ...and so on for each class
 ```
 
-### 1. One of each primitive: [`Ex1AllPrimitives.java`](../../code/02-variables-and-primitive-types/Ex1AllPrimitives.java)
+### 1. One of each primitive: [`Ex1AllPrimitives.java`](../../code/part-1-core-java/02-variables-and-primitive-types/Ex1AllPrimitives.java)
 
 ```text
 byte:    100
@@ -332,7 +332,7 @@ boolean: true
 char:    J
 ```
 
-### 2. `Long.MAX_VALUE + 1`: [`Ex2LongOverflow.java`](../../code/02-variables-and-primitive-types/Ex2LongOverflow.java)
+### 2. `Long.MAX_VALUE + 1`: [`Ex2LongOverflow.java`](../../code/part-1-core-java/02-variables-and-primitive-types/Ex2LongOverflow.java)
 
 ```text
 Long.MAX_VALUE     = 9223372036854775807
@@ -343,7 +343,7 @@ Math.addExact      -> java.lang.ArithmeticException: long overflow
 
 `long` overflows exactly like `int`, just later. `Math.addExact` turns the silent bug into a loud error.
 
-### 3. Average of 5, 6, 8: [`Ex3Average.java`](../../code/02-variables-and-primitive-types/Ex3Average.java)
+### 3. Average of 5, 6, 8: [`Ex3Average.java`](../../code/part-1-core-java/02-variables-and-primitive-types/Ex3Average.java)
 
 ```text
 (a + b + c) / 3          -> 6
@@ -354,7 +354,7 @@ double = (a + b + c) / 3 -> 6.0
 
 The second line is the sneaky one. Storing the result in a `double` doesn't help, because the division already happened between two `int`s. Make one side a `double` **before** dividing.
 
-### 4. Fixing `int x = 10L;`: [`Ex4NarrowingCast.java`](../../code/02-variables-and-primitive-types/Ex4NarrowingCast.java)
+### 4. Fixing `int x = 10L;`: [`Ex4NarrowingCast.java`](../../code/part-1-core-java/02-variables-and-primitive-types/Ex4NarrowingCast.java)
 
 The broken line gives this compiler error:
 
@@ -372,7 +372,7 @@ Math.toIntExact      -> java.lang.ArithmeticException: integer overflow
 
 A cast tells the compiler "trust me". If the value doesn't fit, you get garbage. `Math.toIntExact` checks for you.
 
-### 5. `var` keeps its type: [`Ex5VarFixedType.java`](../../code/02-variables-and-primitive-types/Ex5VarFixedType.java)
+### 5. `var` keeps its type: [`Ex5VarFixedType.java`](../../code/part-1-core-java/02-variables-and-primitive-types/Ex5VarFixedType.java)
 
 Assigning a `String` to a `var` that holds a `double`:
 
@@ -391,7 +391,7 @@ count = 20, price = 5.0
 
 (It prints `Integer` rather than `int` because we wrapped each value in an object to ask its type. That's the wrapper-class sneak peek in action.)
 
-### 6. Characters are numbers: [`Ex6CharsAreNumbers.java`](../../code/02-variables-and-primitive-types/Ex6CharsAreNumbers.java)
+### 6. Characters are numbers: [`Ex6CharsAreNumbers.java`](../../code/part-1-core-java/02-variables-and-primitive-types/Ex6CharsAreNumbers.java)
 
 ```text
 'A' = 65  (hex 0x41)

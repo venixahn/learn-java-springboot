@@ -16,7 +16,7 @@ An **exception** is an object that describes a problem. When something goes wron
 2. If not, the method ends **immediately** (no return value, no remaining lines), and the search repeats in the method that called it.
 3. If even `main` doesn't catch it, the thread ends: the JVM prints the stack trace, and a simple program like ours stops with exit status 1.
 
-This is called **unwinding the call stack** (frames and the call stack were lesson 05). In [Exercise 1](../../code/12-exceptions/Ex1StackTrace.java), `main` calls `ageNextYear("forty")`, which calls `parseAge`, which calls `Integer.parseInt`:
+This is called **unwinding the call stack** (frames and the call stack were lesson 05). In [Exercise 1](../../code/part-1-core-java/12-exceptions/Ex1StackTrace.java), `main` calls `ageNextYear("forty")`, which calls `parseAge`, which calls `Integer.parseInt`:
 
 ```mermaid
 sequenceDiagram
@@ -101,7 +101,7 @@ The compiler treats two groups differently:
 | Must be caught or declared? | no | **yes**, `javac` enforces it |
 | Typical meaning | a programming mistake | an outside problem a correct program must still expect (missing file, network down) |
 
-A method that can throw a checked exception says so in its signature with **`throws`**. `Files.readString` (reads a whole file into a `String`) is declared as `public static String readString(Path path) throws IOException`. Calling it without handling that is a compile error ([Exercise 2](../../code/12-exceptions/Ex2CheckedUnchecked.java); its `import` lines at the top are explained in lesson 18):
+A method that can throw a checked exception says so in its signature with **`throws`**. `Files.readString` (reads a whole file into a `String`) is declared as `public static String readString(Path path) throws IOException`. Calling it without handling that is a compile error ([Exercise 2](../../code/part-1-core-java/12-exceptions/Ex2CheckedUnchecked.java); its `import` lines at the top are explained in lesson 18):
 
 ```java
 static String load(String name) {
@@ -149,7 +149,7 @@ flowchart TB
     F --> N["code after the try statement"]
 ```
 
-So the **more specific type must come first**. Because a `NumberFormatException` is an `IllegalArgumentException`, a `catch (NumberFormatException e)` placed after `catch (IllegalArgumentException e)` could never run, and javac refuses it ([Exercise 3](../../code/12-exceptions/Ex3CatchOrder.java)):
+So the **more specific type must come first**. Because a `NumberFormatException` is an `IllegalArgumentException`, a `catch (NumberFormatException e)` placed after `catch (IllegalArgumentException e)` could never run, and javac refuses it ([Exercise 3](../../code/part-1-core-java/12-exceptions/Ex3CatchOrder.java)):
 
 ```text
 Ex3CatchOrder.java:35: error: exception NumberFormatException has already been caught
@@ -174,7 +174,7 @@ The alternatives must not be related by inheritance: `NumberFormatException | Il
 
 ### `finally` always runs
 
-The `finally` block runs however the `try` block ends: normally, after a `catch`, when an exception keeps going up to the caller, and even when the `try` block executes `return`. Its job is cleanup that must happen no matter what. From [Exercise 4](../../code/12-exceptions/Ex4Finally.java):
+The `finally` block runs however the `try` block ends: normally, after a `catch`, when an exception keeps going up to the caller, and even when the `try` block executes `return`. Its job is cleanup that must happen no matter what. From [Exercise 4](../../code/part-1-core-java/12-exceptions/Ex4Finally.java):
 
 ```java
 static String withReturn() {
@@ -254,7 +254,7 @@ class Ex5CardLockedException extends RuntimeException {  // unchecked
 }
 ```
 
-Name them after the problem, ending in `Exception`. A wrong PIN is a normal event the caller should handle (checked); [Exercise 5](../../code/12-exceptions/Ex5CustomExceptions.java) uses `getTriesLeft()` to add "(now locked)" to its output.
+Name them after the problem, ending in `Exception`. A wrong PIN is a normal event the caller should handle (checked); [Exercise 5](../../code/part-1-core-java/12-exceptions/Ex5CustomExceptions.java) uses `getTriesLeft()` to add "(now locked)" to its output.
 
 ### Wrapping: keeping the cause
 
@@ -290,7 +290,7 @@ Caused by: java.lang.NumberFormatException: For input string: "5OO"
 
 ## try-with-resources
 
-Some objects hold something that must be given back when you're done: an open file, a network connection, a database connection. The classic pattern closes it in `finally`. **try-with-resources** does that automatically: resources declared in parentheses after `try` are closed when the block ends, normally or with an exception. Any class that implements the interface **`AutoCloseable`** (lesson 10) can be used this way; its single method is `void close() throws Exception`. Several resources are separated by `;`. They are closed in **reverse order** of opening, and **before** any `catch` or `finally` block of the same statement runs. [Exercise 6](../../code/12-exceptions/Ex6TryWithResources.java) uses a resource class whose constructor, `use()` and `close()` each print a line:
+Some objects hold something that must be given back when you're done: an open file, a network connection, a database connection. The classic pattern closes it in `finally`. **try-with-resources** does that automatically: resources declared in parentheses after `try` are closed when the block ends, normally or with an exception. Any class that implements the interface **`AutoCloseable`** (lesson 10) can be used this way; its single method is `void close() throws Exception`. Several resources are separated by `;`. They are closed in **reverse order** of opening, and **before** any `catch` or `finally` block of the same statement runs. [Exercise 6](../../code/part-1-core-java/12-exceptions/Ex6TryWithResources.java) uses a resource class whose constructor, `use()` and `close()` each print a line:
 
 ```java
 try (Ex6Resource a = new Ex6Resource("A", false);
@@ -323,7 +323,7 @@ What if the body throws, and then `close()` throws too? The body's exception is 
 
 ## Good practices
 
-**Don't swallow exceptions.** An empty `catch`, or one that returns a made-up value, hides the problem. In [Exercise 7](../../code/12-exceptions/Ex7GoodPractices.java), a parser that returns `0` on any error turns the price `"1O"` (letter O) into `0`, and the total comes out wrong with no message at all:
+**Don't swallow exceptions.** An empty `catch`, or one that returns a made-up value, hides the problem. In [Exercise 7](../../code/part-1-core-java/12-exceptions/Ex7GoodPractices.java), a parser that returns `0` on any error turns the price `"1O"` (letter O) into `0`, and the total comes out wrong with no message at all:
 
 ```java
 } catch (Exception e) {
@@ -345,7 +345,7 @@ In a Spring Boot web application, exceptions that escape your code are turned in
 
 ## Full example
 
-### [`Warehouse.java`](../../code/12-exceptions/Warehouse.java), [`OutOfStockException.java`](../../code/12-exceptions/OutOfStockException.java) and [`OrderDemo.java`](../../code/12-exceptions/OrderDemo.java)
+### [`Warehouse.java`](../../code/part-1-core-java/12-exceptions/Warehouse.java), [`OutOfStockException.java`](../../code/part-1-core-java/12-exceptions/OutOfStockException.java) and [`OrderDemo.java`](../../code/part-1-core-java/12-exceptions/OrderDemo.java)
 
 `Warehouse` keeps a fixed stock of apples, pears and lemons. It throws `IllegalArgumentException` for a bad quantity or an unknown item (the caller's mistake), and a custom **checked** `OutOfStockException` (a plain `extends Exception` with a message) when there simply isn't enough, a normal situation every caller must handle. Its `take` method is the `throw`/`throws` example from above: it checks the quantity, looks up the item, and only then changes the stock.
 
@@ -395,16 +395,16 @@ Every bad line is reported and the loop carries on. `"pear"` has no quantity, so
 
 ## Exercises
 
-All code for this lesson is in [`code/12-exceptions/`](../../code/12-exceptions/). Compile and run it from there:
+All code for this lesson is in [`code/part-1-core-java/12-exceptions/`](../../code/part-1-core-java/12-exceptions/). Compile and run it from there:
 
 ```bash
-cd code/12-exceptions
+cd code/part-1-core-java/12-exceptions
 javac -d out *.java
 java -cp out OrderDemo
 java -cp out Ex1StackTrace      # ...and so on for each class
 ```
 
-### 1. Unwinding and the stack trace: [`Ex1StackTrace.java`](../../code/12-exceptions/Ex1StackTrace.java)
+### 1. Unwinding and the stack trace: [`Ex1StackTrace.java`](../../code/part-1-core-java/12-exceptions/Ex1StackTrace.java)
 
 ```text
 main: "41"
@@ -429,7 +429,7 @@ main continues
 
 With `"forty"`, both "ends" lines are skipped: the exception leaves `parseAge` and `ageNextYear` at once. The trace lists the frames from where the exception was created down to `main`.
 
-### 2. Checked vs unchecked: [`Ex2CheckedUnchecked.java`](../../code/12-exceptions/Ex2CheckedUnchecked.java)
+### 2. Checked vs unchecked: [`Ex2CheckedUnchecked.java`](../../code/part-1-core-java/12-exceptions/Ex2CheckedUnchecked.java)
 
 ```text
 checked:   java.nio.file.NoSuchFileException: missing.txt
@@ -441,7 +441,7 @@ unchecked: java.lang.NumberFormatException: For input string: "12x"
 
 `load` must declare `throws IOException`, or javac reports "unreported exception". The parent chains show why: `NoSuchFileException` is under `IOException` (checked), while `NumberFormatException` is under `RuntimeException` and `StackOverflowError` under `Error` (both unchecked).
 
-### 3. Catch order and multi-catch: [`Ex3CatchOrder.java`](../../code/12-exceptions/Ex3CatchOrder.java)
+### 3. Catch order and multi-catch: [`Ex3CatchOrder.java`](../../code/part-1-core-java/12-exceptions/Ex3CatchOrder.java)
 
 ```text
 each pays 30
@@ -454,7 +454,7 @@ can't split: ArithmeticException
 
 `NumberFormatException` is caught before its parent `IllegalArgumentException`; the reverse order is the "has already been caught" error. `splitShort` handles two unrelated exceptions in one multi-catch block.
 
-### 4. `finally` always runs: [`Ex4Finally.java`](../../code/12-exceptions/Ex4Finally.java)
+### 4. `finally` always runs: [`Ex4Finally.java`](../../code/part-1-core-java/12-exceptions/Ex4Finally.java)
 
 ```text
 normal:
@@ -476,7 +476,7 @@ returnValueIsFixed() = 1
 
 `finally` runs in all four cases, including when the exception leaves the method and when `try` returns. Changing `x` in `finally` doesn't change the value that `return x` already chose.
 
-### 5. Custom exceptions and wrapping: [`Ex5CustomExceptions.java`](../../code/12-exceptions/Ex5CustomExceptions.java)
+### 5. Custom exceptions and wrapping: [`Ex5CustomExceptions.java`](../../code/part-1-core-java/12-exceptions/Ex5CustomExceptions.java)
 
 ```text
 4321: unlocked
@@ -500,7 +500,7 @@ Caused by: java.lang.NumberFormatException: For input string: "5OO"
 
 The checked `Ex5WrongPinException` carries `triesLeft` as a field; once the card is locked, even the right PIN gets the unchecked `Ex5CardLockedException`. `readLimit` wraps the `NumberFormatException`, so the trace shows both, joined by `Caused by:`.
 
-### 6. try-with-resources: [`Ex6TryWithResources.java`](../../code/12-exceptions/Ex6TryWithResources.java)
+### 6. try-with-resources: [`Ex6TryWithResources.java`](../../code/part-1-core-java/12-exceptions/Ex6TryWithResources.java)
 
 ```text
 1) two resources, no error:
@@ -526,7 +526,7 @@ The checked `Ex5WrongPinException` carries `triesLeft` as a field; once the card
 
 Resources close in reverse order, and before `catch` and `finally` run. When `close()` also fails, the body's exception still wins and the other one is kept as suppressed.
 
-### 7. Good practices: [`Ex7GoodPractices.java`](../../code/12-exceptions/Ex7GoodPractices.java)
+### 7. Good practices: [`Ex7GoodPractices.java`](../../code/part-1-core-java/12-exceptions/Ex7GoodPractices.java)
 
 ```text
 (a) swallowed:

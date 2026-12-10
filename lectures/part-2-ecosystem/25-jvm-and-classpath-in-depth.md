@@ -27,7 +27,7 @@ Two details matter in practice:
 
 ### Bytecode, a little closer
 
-`javap -c` disassembles a class file (lesson 01). For a tiny method from [Exercise 1](../../code/25-jvm-and-classpath-in-depth/Ex1Bytecode.java), an excerpt of `javap -c -cp out Ex1Bytecode`:
+`javap -c` disassembles a class file (lesson 01). For a tiny method from [Exercise 1](../../code/part-2-ecosystem/25-jvm-and-classpath-in-depth/Ex1Bytecode.java), an excerpt of `javap -c -cp out Ex1Bytecode`:
 
 ```java
 static int square(int x) {
@@ -75,7 +75,7 @@ A **class loader** is the object that finds the bytes of a class and turns them 
 | **platform** | the other JDK modules, such as `java.sql` | the platform loader |
 | **application** (also "system") | your classes, from the classpath | the app loader |
 
-[Exercise 2](../../code/25-jvm-and-classpath-in-depth/Ex2ClassLoading.java) asks `String`, `java.sql.Date` and itself who loaded them (bootstrap, platform, app), then walks up the chain with `getParent()`: `app`, then `platform`, then `null` for bootstrap. When the app loader is asked for a class, it first lets its parents try; it searches the classpath only for classes they don't have. That is why a class of your own called `java.lang.String` can never replace the real one.
+[Exercise 2](../../code/part-2-ecosystem/25-jvm-and-classpath-in-depth/Ex2ClassLoading.java) asks `String`, `java.sql.Date` and itself who loaded them (bootstrap, platform, app), then walks up the chain with `getParent()`: `app`, then `platform`, then `null` for bootstrap. When the app loader is asked for a class, it first lets its parents try; it searches the classpath only for classes they don't have. That is why a class of your own called `java.lang.String` can never replace the real one.
 
 ```mermaid
 flowchart TB
@@ -122,7 +122,7 @@ flowchart LR
 
 ### First match wins
 
-[Exercise 3](../../code/25-jvm-and-classpath-in-depth/Ex3Classpath.java) uses a helper class `Ex3Greeting` and prints where it was loaded from. A copy of the helper also goes into a jar (all under `out/`, which is git-ignored):
+[Exercise 3](../../code/part-2-ecosystem/25-jvm-and-classpath-in-depth/Ex3Classpath.java) uses a helper class `Ex3Greeting` and prints where it was loaded from. A copy of the helper also goes into a jar (all under `out/`, which is git-ignored):
 
 ```bash
 javac -d out *.java
@@ -236,7 +236,7 @@ flowchart LR
 
 ### Too deep: `StackOverflowError`
 
-A thread's stack has a fixed size, 1 MB by default on 64-bit Linux, set with **`-Xss`**. Recursion without a base case keeps pushing frames until it runs out. [Exercise 4](../../code/25-jvm-and-classpath-in-depth/Ex4StackDepth.java) recurses with `down(n + 1)` forever; run with the argument `crash`, it lets the error escape and **throws `StackOverflowError`**:
+A thread's stack has a fixed size, 1 MB by default on 64-bit Linux, set with **`-Xss`**. Recursion without a base case keeps pushing frames until it runs out. [Exercise 4](../../code/part-2-ecosystem/25-jvm-and-classpath-in-depth/Ex4StackDepth.java) recurses with `down(n + 1)` forever; run with the argument `crash`, it lets the error escape and **throws `StackOverflowError`**:
 
 ```text
 $ java -cp out Ex4StackDepth crash
@@ -259,7 +259,7 @@ The heap has a maximum size, **`-Xmx`**; **`-Xms`** sets the initial size. Witho
 | `totalMemory()` | the heap currently **committed**: claimed from the operating system |
 | `freeMemory()` | the unused part of `totalMemory()` |
 
-[Exercise 5](../../code/25-jvm-and-classpath-in-depth/Ex5HeapLimits.java) keeps adding 256 KB arrays to a list. Every array stays reachable through the list, so none can be freed. With a 32 MB heap and the argument `crash`, it **throws `OutOfMemoryError: Java heap space`**:
+[Exercise 5](../../code/part-2-ecosystem/25-jvm-and-classpath-in-depth/Ex5HeapLimits.java) keeps adding 256 KB arrays to a list. Every array stays reachable through the list, so none can be freed. With a 32 MB heap and the argument `crash`, it **throws `OutOfMemoryError: Java heap space`**:
 
 ```text
 $ java -Xmx32m -cp out Ex5HeapLimits crash
@@ -300,7 +300,7 @@ The shaded objects are unreachable. `pen` and `ink` refer to each other, but no 
 
 ### Dropping a reference doesn't free memory by itself
 
-[Exercise 6](../../code/25-jvm-and-classpath-in-depth/Ex6GarbageCollection.java) keeps about 40 MB in a list, sets the variable to `null`, then calls `System.gc()`. With `-Xlog:gc`, the JVM logs every collection:
+[Exercise 6](../../code/part-2-ecosystem/25-jvm-and-classpath-in-depth/Ex6GarbageCollection.java) keeps about 40 MB in a list, sets the variable to `null`, then calls `System.gc()`. With `-Xlog:gc`, the JVM logs every collection:
 
 ```text
 $ java -Xlog:gc -cp out Ex6GarbageCollection
@@ -353,7 +353,7 @@ Exercise 6 prints the names that `ManagementFactory.getGarbageCollectorMXBeans()
 
 ## JDK tools at a glance
 
-The JDK's `bin` folder has tools that look into running JVMs. `jps -l` lists them (process id and main class); `jcmd` alone prints the same list, and `jcmd <pid> <command>` sends a command to one of them: `VM.flags` (the flags in effect, including ones the JVM chose), `GC.heap_info` (the heap right now), `VM.metaspace`, and many more (`jcmd <pid> help` lists them). [Exercise 7](../../code/25-jvm-and-classpath-in-depth/Ex7JvmTools.java) sleeps for 20 seconds to give them something to look at.
+The JDK's `bin` folder has tools that look into running JVMs. `jps -l` lists them (process id and main class); `jcmd` alone prints the same list, and `jcmd <pid> <command>` sends a command to one of them: `VM.flags` (the flags in effect, including ones the JVM chose), `GC.heap_info` (the heap right now), `VM.metaspace`, and many more (`jcmd <pid> help` lists them). [Exercise 7](../../code/part-2-ecosystem/25-jvm-and-classpath-in-depth/Ex7JvmTools.java) sleeps for 20 seconds to give them something to look at.
 
 Without a running program, `-XX:+PrintFlagsFinal` prints the value of every JVM flag; `grep` picks the interesting ones:
 
@@ -370,7 +370,7 @@ $ java -XX:+PrintFlagsFinal -version 2>/dev/null | grep -E " UseG1GC | MaxHeapSi
 
 ## Full example
 
-### [`JvmReport.java`](../../code/25-jvm-and-classpath-in-depth/JvmReport.java)
+### [`JvmReport.java`](../../code/part-2-ecosystem/25-jvm-and-classpath-in-depth/JvmReport.java)
 
 A report about the JVM it runs in, read through the standard API: `System.getProperty` for version and classpath, `Runtime` for heap figures, the `java.lang.management` beans (`ManagementFactory`) for collectors and metaspace, and a loop over `getParent()` for the class-loader chain. With custom flags and a second classpath entry (the jar from Exercise 3):
 
@@ -405,10 +405,10 @@ $ java -Xmx256m -XX:+UseSerialGC -cp out:out/lib/greeting.jar JvmReport
 
 ## Exercises
 
-All code for this lesson is in [`code/25-jvm-and-classpath-in-depth/`](../../code/25-jvm-and-classpath-in-depth/). Compile and run it from there; the extra flags and setup for each exercise are shown with its output:
+All code for this lesson is in [`code/part-2-ecosystem/25-jvm-and-classpath-in-depth/`](../../code/part-2-ecosystem/25-jvm-and-classpath-in-depth/). Compile and run it from there; the extra flags and setup for each exercise are shown with its output:
 
 ```bash
-cd code/25-jvm-and-classpath-in-depth
+cd code/part-2-ecosystem/25-jvm-and-classpath-in-depth
 javac -d out *.java
 java -cp out JvmReport
 java -cp out Ex1Bytecode      # ...and so on for each class
@@ -416,7 +416,7 @@ java -cp out Ex1Bytecode      # ...and so on for each class
 
 Memory sizes, timings, stack depths and process ids **vary** between runs and machines; class names, messages and the order of events don't.
 
-### 1. Bytecode and the JIT: [`Ex1Bytecode.java`](../../code/25-jvm-and-classpath-in-depth/Ex1Bytecode.java)
+### 1. Bytecode and the JIT: [`Ex1Bytecode.java`](../../code/part-2-ecosystem/25-jvm-and-classpath-in-depth/Ex1Bytecode.java)
 
 ```text
 $ java -cp out Ex1Bytecode
@@ -425,7 +425,7 @@ result: 333833500
 
 `javap -c` shows `square` as four instructions working on the operand stack. With `-XX:+PrintCompilation` (shown earlier), `square` and `sumOfSquares` are compiled at tier 3 and then tier 4 within the first few milliseconds.
 
-### 2. Class loaders and lazy loading: [`Ex2ClassLoading.java`](../../code/25-jvm-and-classpath-in-depth/Ex2ClassLoading.java)
+### 2. Class loaders and lazy loading: [`Ex2ClassLoading.java`](../../code/part-2-ecosystem/25-jvm-and-classpath-in-depth/Ex2ClassLoading.java)
 
 ```text
 String               -> bootstrap (null)
@@ -444,7 +444,7 @@ Class.forName -> java.lang.ClassNotFoundException: com.example.DoesNotExist
 
 Core classes report a `null` loader (bootstrap). `Ex2Lazy` is initialized on first use, once. Asking for a missing class by name throws the checked `ClassNotFoundException`.
 
-### 3. The classpath: [`Ex3Classpath.java`](../../code/25-jvm-and-classpath-in-depth/Ex3Classpath.java)
+### 3. The classpath: [`Ex3Classpath.java`](../../code/part-2-ecosystem/25-jvm-and-classpath-in-depth/Ex3Classpath.java)
 
 After the setup commands from the classpath section:
 
@@ -461,7 +461,7 @@ loaded from: .
 
 Without `-cp` or `CLASSPATH`, the classpath is the current directory. Together with the runs above, this shows first match wins, `-cp` beating `CLASSPATH`, the jar wildcard, and the two "class not found" errors.
 
-### 4. Stack depth: [`Ex4StackDepth.java`](../../code/25-jvm-and-classpath-in-depth/Ex4StackDepth.java)
+### 4. Stack depth: [`Ex4StackDepth.java`](../../code/part-2-ecosystem/25-jvm-and-classpath-in-depth/Ex4StackDepth.java)
 
 Three runs with different stack sizes:
 
@@ -482,7 +482,7 @@ after the catch: 7
 
 The depths **vary** between runs (other default runs gave 21427, 21225 and 21679; another `-Xss256k` run gave 1905; `-Xss4m` runs gave either about 100,000 or about 200,000) because frame sizes depend on whether `down` is still interpreted or already JIT-compiled at that moment. With `-Xint` (interpreter only) the default stack held about 9837 frames, with `-Xcomp` (compile everything first) about 59024: compiled frames are much smaller. A quarter of the stack holds only about a twelfth of the frames, for two reasons: about 100 KB of every stack is reserved as guard space and never available to these calls, and with so few calls `down` is never JIT-compiled, so every frame is a large interpreter frame. Run in one mode only, a quarter of the stack holds about a sixth of the frames (`-Xint`: 9837 vs 1645). Once the error has unwound the frames, ordinary calls work again.
 
-### 5. Heap limits: [`Ex5HeapLimits.java`](../../code/25-jvm-and-classpath-in-depth/Ex5HeapLimits.java)
+### 5. Heap limits: [`Ex5HeapLimits.java`](../../code/part-2-ecosystem/25-jvm-and-classpath-in-depth/Ex5HeapLimits.java)
 
 ```text
 $ java -Xmx32m -cp out Ex5HeapLimits
@@ -495,7 +495,7 @@ at the end:  max   32 MB, total  21 MB, free   8 MB
 
 Only about 23 of the 32 MB could be filled: G1 splits this heap into 1 MB regions (Exercise 7), and each array is a little over 256 KB because of its header, so only three fit in a region and about a quarter of every region stays empty. The catch block sets the list to `null` **before** printing: an earlier version printed first and failed again with `OutOfMemoryError` inside the catch block, since building the message needs memory too. Once the list is unreachable, a 10 MB allocation succeeds.
 
-### 6. Garbage collection: [`Ex6GarbageCollection.java`](../../code/25-jvm-and-classpath-in-depth/Ex6GarbageCollection.java)
+### 6. Garbage collection: [`Ex6GarbageCollection.java`](../../code/part-2-ecosystem/25-jvm-and-classpath-in-depth/Ex6GarbageCollection.java)
 
 The G1 run with `-Xlog:gc` is shown in the garbage collection section. The same program with the Serial collector:
 
@@ -515,7 +515,7 @@ collectors: [Copy, MarkSweepCompact]
 
 Serial starts a young collection when its young area is full ("Allocation Failure" is the normal reason, not an error). The figures differ from G1's because the heap is laid out differently, but the story is the same: garbage counts as "used" until a collection runs.
 
-### 7. `jps` and `jcmd`: [`Ex7JvmTools.java`](../../code/25-jvm-and-classpath-in-depth/Ex7JvmTools.java)
+### 7. `jps` and `jcmd`: [`Ex7JvmTools.java`](../../code/part-2-ecosystem/25-jvm-and-classpath-in-depth/Ex7JvmTools.java)
 
 `java -Xmx64m -cp out Ex7JvmTools &` starts it in the background, then the tools run while it sleeps (pid 9813 in this run):
 

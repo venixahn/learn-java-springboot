@@ -21,7 +21,7 @@ names                                     // [Ada, Linus]
 
 The `import` line is needed because these types live in the package `java.util`, not `java.lang`. The code files either import everything with `java.util.*` or list each type (`import java.util.List;`). Both work; packages and imports in full are lesson 18. A collection also prints itself readably, with no `Arrays.toString` needed.
 
-`List<String>` reads "a list of `String`". The type in `<...>` tells the compiler what the collection holds, so `names.get(0)` returns a `String` with no cast, and `names.add(42)` is rejected with `error: incompatible types: int cannot be converted to String` ([Exercise 1](../../code/13-collections/Ex1ListBasics.java)'s header). On the right, `new ArrayList<>()` uses the **diamond** `<>`: the compiler copies `String` from the left side. These are **generics**; lesson 14 explains how they work, and here we simply use them. They only accept reference types, so a list of whole numbers is `List<Integer>`, not `List<int>`, using the wrapper class from lesson 02.
+`List<String>` reads "a list of `String`". The type in `<...>` tells the compiler what the collection holds, so `names.get(0)` returns a `String` with no cast, and `names.add(42)` is rejected with `error: incompatible types: int cannot be converted to String` ([Exercise 1](../../code/part-1-core-java/13-collections/Ex1ListBasics.java)'s header). On the right, `new ArrayList<>()` uses the **diamond** `<>`: the compiler copies `String` from the left side. These are **generics**; lesson 14 explains how they work, and here we simply use them. They only accept reference types, so a list of whole numbers is `List<Integer>`, not `List<int>`, using the wrapper class from lesson 02.
 
 ---
 
@@ -122,7 +122,7 @@ Arrays still have their place: fixed-size data, primitives in bulk (`int[]` avoi
 
 ## `Set`: no duplicates
 
-A `Set` holds each element at most once. `add` returns `true` if the element was new and `false` if an equal one was already there. There are three common implementations, and they differ only in **order** ([Exercise 2](../../code/13-collections/Ex2SetKinds.java)):
+A `Set` holds each element at most once. `add` returns `true` if the element was new and `false` if an equal one was already there. There are three common implementations, and they differ only in **order** ([Exercise 2](../../code/part-1-core-java/13-collections/Ex2SetKinds.java)):
 
 ```text
 input:         [pear, apple, fig, apple, banana, pear, cherry]
@@ -166,7 +166,7 @@ flowchart LR
 - If two equal objects have **different** hash codes, they usually land in different buckets, `equals` is never called, and the "duplicate" gets in.
 - `Object`'s default `hashCode` is based on identity, so a class that doesn't override it gives every object its own hash code.
 
-[Exercise 3](../../code/13-collections/Ex3HashEquality.java) adds the "same" card twice to three sets:
+[Exercise 3](../../code/part-1-core-java/13-collections/Ex3HashEquality.java) adds the "same" card twice to three sets:
 
 ```text
 plain class:  size 2, contains a new Ace? false
@@ -205,7 +205,7 @@ counts.merge(w, 1, Integer::sum);               // same thing in one call
 
 ### Three implementations, three orders
 
-The same rules as for sets apply, because each `XxxSet` is built on the matching `XxxMap`. [Exercise 4](../../code/13-collections/Ex4MapBasics.java) puts the same four fruits into all three and prints them in three different orders. `HashMap` is the default; its key order is unspecified. Use `LinkedHashMap` to keep insertion order and `TreeMap` to keep keys sorted. A `HashMap` allows one `null` key and `null` values; a `TreeMap` with natural ordering rejects a `null` key.
+The same rules as for sets apply, because each `XxxSet` is built on the matching `XxxMap`. [Exercise 4](../../code/part-1-core-java/13-collections/Ex4MapBasics.java) puts the same four fruits into all three and prints them in three different orders. `HashMap` is the default; its key order is unspecified. Use `LinkedHashMap` to keep insertion order and `TreeMap` to keep keys sorted. A `HashMap` allows one `null` key and `null` values; a `TreeMap` with natural ordering rejects a `null` key.
 
 ### Looping over a map
 
@@ -223,7 +223,7 @@ for (Map.Entry<String, Integer> e : tree.entrySet()) {
 
 ## Unmodifiable collections
 
-`List.of`, `Set.of` and `Map.of` create small collections that **can't change at all**. Every changing method throws ([Exercise 5](../../code/13-collections/Ex5Immutable.java)):
+`List.of`, `Set.of` and `Map.of` create small collections that **can't change at all**. Every changing method throws ([Exercise 5](../../code/part-1-core-java/13-collections/Ex5Immutable.java)):
 
 ```text
 List.of(...).add -> java.lang.UnsupportedOperationException
@@ -265,7 +265,7 @@ flowchart LR
 
 ## Autoboxing: `int` in, `Integer` out
 
-Collections hold objects. When you put an `int` into a `List<Integer>`, Java **autoboxes** it (calls `Integer.valueOf`), and when you take it out into an `int`, it **unboxes** it (calls `intValue()`). Usually you don't notice: `scores.add(90)` boxes, and `for (int s : scores)` unboxes each element. Two places where you do notice ([Exercise 6](../../code/13-collections/Ex6Autoboxing.java)):
+Collections hold objects. When you put an `int` into a `List<Integer>`, Java **autoboxes** it (calls `Integer.valueOf`), and when you take it out into an `int`, it **unboxes** it (calls `intValue()`). Usually you don't notice: `scores.add(90)` boxes, and `for (int s : scores)` unboxes each element. Two places where you do notice ([Exercise 6](../../code/part-1-core-java/13-collections/Ex6Autoboxing.java)):
 
 **`==` on two `Integer` objects compares references** (lesson 03's `String` trap, again). `Integer.valueOf` reuses cached objects for -128 to 127, so small values *seem* to work:
 
@@ -295,7 +295,7 @@ The helpful message (lesson 07) points straight at the hidden `intValue()` call.
 
 ## Removing while looping
 
-Removing from a list inside its own for-each loop breaks the loop's iterator, and the next step throws ([Exercise 7](../../code/13-collections/Ex7RemoveWhileIterating.java)):
+Removing from a list inside its own for-each loop breaks the loop's iterator, and the next step throws ([Exercise 7](../../code/part-1-core-java/13-collections/Ex7RemoveWhileIterating.java)):
 
 ```java
 for (String t : tasks) {
@@ -387,7 +387,7 @@ Two extra rules on top of the diagram: for enum keys or elements, use `EnumMap` 
 
 ## Full example
 
-### [`WordStatsDemo.java`](../../code/13-collections/WordStatsDemo.java)
+### [`WordStatsDemo.java`](../../code/part-1-core-java/13-collections/WordStatsDemo.java)
 
 `WordStatsDemo` splits a sentence into a `List` of words, collects the distinct ones in a `TreeSet`, counts them in a `HashMap` with `merge` (as above), turns the counts into `WordCount` records, and sorts them twice: by their natural order, then alphabetically with a `Comparator`. Finally an `EnumMap` groups the words by an enum `WordSize`, and an `EnumSet` tracks which sizes have no repeated word. The core of it:
 
@@ -417,16 +417,16 @@ sizes with no repeated word: [MEDIUM, LONG]
 
 ## Exercises
 
-All code for this lesson is in [`code/13-collections/`](../../code/13-collections/). Compile and run it from there:
+All code for this lesson is in [`code/part-1-core-java/13-collections/`](../../code/part-1-core-java/13-collections/). Compile and run it from there:
 
 ```bash
-cd code/13-collections
+cd code/part-1-core-java/13-collections
 javac -d out *.java
 java -cp out WordStatsDemo
 java -cp out Ex1ListBasics      # ...and so on for each class
 ```
 
-### 1. `ArrayList` basics: [`Ex1ListBasics.java`](../../code/13-collections/Ex1ListBasics.java)
+### 1. `ArrayList` basics: [`Ex1ListBasics.java`](../../code/part-1-core-java/13-collections/Ex1ListBasics.java)
 
 ```text
 [Ada, Alan, Linus, Grace], size 4
@@ -443,7 +443,7 @@ remove(Integer.valueOf(3)) -> [5, 10]
 
 The list grows, shifts on `add(1, ...)` and `remove`, and loops like an array. The last two lines are the trap: `remove(3)` removes index 3, and only `remove(Integer.valueOf(3))` removes the value.
 
-### 2. Three kinds of `Set`: [`Ex2SetKinds.java`](../../code/13-collections/Ex2SetKinds.java)
+### 2. Three kinds of `Set`: [`Ex2SetKinds.java`](../../code/part-1-core-java/13-collections/Ex2SetKinds.java)
 
 ```text
 input:         [pear, apple, fig, apple, banana, pear, cherry]
@@ -457,7 +457,7 @@ contains("apple") -> true, size 6
 
 All three keep five distinct words and differ only in order. `add` reports whether the element was new.
 
-### 3. `equals`, `hashCode` and `HashSet`: [`Ex3HashEquality.java`](../../code/13-collections/Ex3HashEquality.java)
+### 3. `equals`, `hashCode` and `HashSet`: [`Ex3HashEquality.java`](../../code/part-1-core-java/13-collections/Ex3HashEquality.java)
 
 ```text
 plain class:  size 2, contains a new Ace? false
@@ -468,7 +468,7 @@ record:       size 1, contains a new Ace? true
 
 Without a matching `hashCode`, equal cards land in different buckets and both get in; the record's generated methods make the set work. Compiled with `-Xlint:all`, the equals-only class gets lesson 09's `[overrides]` warning.
 
-### 4. `Map` methods and orders: [`Ex4MapBasics.java`](../../code/13-collections/Ex4MapBasics.java)
+### 4. `Map` methods and orders: [`Ex4MapBasics.java`](../../code/part-1-core-java/13-collections/Ex4MapBasics.java)
 
 ```text
 put(apple, 5)  -> null
@@ -488,7 +488,7 @@ keySet [apple, banana, cherry, pear], values [80, 30, 300, 120], total 530
 
 `put` returns the replaced value, `get` returns `null` for a missing key, and `merge` either adds to or creates an entry. The `entrySet()` loop reads each key and value in one pass.
 
-### 5. Unmodifiable collections: [`Ex5Immutable.java`](../../code/13-collections/Ex5Immutable.java)
+### 5. Unmodifiable collections: [`Ex5Immutable.java`](../../code/part-1-core-java/13-collections/Ex5Immutable.java)
 
 ```text
 List.of(...).add -> java.lang.UnsupportedOperationException
@@ -502,7 +502,7 @@ view.add -> java.lang.UnsupportedOperationException
 
 The `of` factories reject changes, `null`s and duplicates. After `source.add("blue")`, the `copyOf` snapshot is unchanged while the unmodifiable view shows the new element.
 
-### 6. Autoboxing traps: [`Ex6Autoboxing.java`](../../code/13-collections/Ex6Autoboxing.java)
+### 6. Autoboxing traps: [`Ex6Autoboxing.java`](../../code/part-1-core-java/13-collections/Ex6Autoboxing.java)
 
 ```text
 scores [90, 75], sum 165
@@ -516,7 +516,7 @@ Cannot invoke "java.lang.Integer.intValue()" because the return value of "java.u
 
 Boxing and unboxing are invisible in the loop. `==` compares `Integer` objects, which only coincides with comparing values inside the cache, and unboxing the `null` from `get` throws.
 
-### 7. Removing while iterating: [`Ex7RemoveWhileIterating.java`](../../code/13-collections/Ex7RemoveWhileIterating.java)
+### 7. Removing while iterating: [`Ex7RemoveWhileIterating.java`](../../code/part-1-core-java/13-collections/Ex7RemoveWhileIterating.java)
 
 ```text
 java.util.ConcurrentModificationException

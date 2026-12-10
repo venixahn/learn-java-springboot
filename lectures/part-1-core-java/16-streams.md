@@ -8,7 +8,7 @@
 
 ## What a stream is
 
-Lesson 15 ended with loops that filter, count and group. A **stream** (`java.util.stream.Stream<T>`) expresses the same jobs as a chain of method calls, each taking a lambda. The job from [Exercise 1](../../code/16-streams/Ex1LoopVsStream.java): the names of students who passed, in upper case, sorted.
+Lesson 15 ended with loops that filter, count and group. A **stream** (`java.util.stream.Stream<T>`) expresses the same jobs as a chain of method calls, each taking a lambda. The job from [Exercise 1](../../code/part-1-core-java/16-streams/Ex1LoopVsStream.java): the names of students who passed, in upper case, sorted.
 
 ```java
 List<String> loopResult = new ArrayList<>();       // loop: say HOW
@@ -54,7 +54,7 @@ The source is left alone: after the pipeline, `students` still has its 5 records
 
 ## Laziness: nothing runs until the terminal operation
 
-Intermediate operations don't do any work. They only record what *should* happen. [Exercise 2](../../code/16-streams/Ex2Laziness.java) puts a print inside each lambda:
+Intermediate operations don't do any work. They only record what *should* happen. [Exercise 2](../../code/part-1-core-java/16-streams/Ex2Laziness.java) puts a print inside each lambda:
 
 ```java
 Stream<String> pipeline = List.of("kiwi", "apple", "fig", "banana", "plum").stream()
@@ -124,7 +124,7 @@ Without the `limit`, `toList()` would keep collecting until memory ran out.
 
 ### `filter`, `map`, `distinct`, `sorted`, `limit`, `skip`
 
-All of these take a stream and return a stream. On `nums = [5, 3, 8, 3, 1, 8, 9, 2]` ([Exercise 3](../../code/16-streams/Ex3CoreOps.java)):
+All of these take a stream and return a stream. On `nums = [5, 3, 8, 3, 1, 8, 9, 2]` ([Exercise 3](../../code/part-1-core-java/16-streams/Ex3CoreOps.java)):
 
 | Operation | Takes | Does | Result |
 |---|---|---|---|
@@ -185,7 +185,7 @@ Ex4NumberStreams.java:26: error: cannot find symbol
 1 error
 ```
 
-The fix is to switch to an **`IntStream`**, a stream of plain `int`s, with `mapToInt` ([Exercise 4](../../code/16-streams/Ex4NumberStreams.java)). It has the number methods:
+The fix is to switch to an **`IntStream`**, a stream of plain `int`s, with `mapToInt` ([Exercise 4](../../code/part-1-core-java/16-streams/Ex4NumberStreams.java)). It has the number methods:
 
 ```java
 int total = prices.stream().mapToInt(Integer::intValue).sum();   // 959
@@ -235,7 +235,7 @@ none.getAsDouble()                                   // throws java.util.NoSuchE
 
 ## Collecting the results
 
-`toList()` (Java 16) is the shortest way to finish a pipeline. For everything else there is `collect(collector)`, with ready-made collectors in the class **`Collectors`** ([Exercise 5](../../code/16-streams/Ex5Collectors.java)).
+`toList()` (Java 16) is the shortest way to finish a pipeline. For everything else there is `collect(collector)`, with ready-made collectors in the class **`Collectors`** ([Exercise 5](../../code/part-1-core-java/16-streams/Ex5Collectors.java)).
 
 ### Lists and sets
 
@@ -282,7 +282,7 @@ titles.collect(Collectors.joining(" | ", "<", ">"))   // <Dune | Emma | Persuasi
 
 ### `groupingBy` and `partitioningBy`
 
-`Collectors.groupingBy(classifier)` is lesson 15's `computeIfAbsent` grouping loop in one call. It asks the classifier for each element's key and builds a `Map` from each key to a `List` of the elements with that key ([Exercise 6](../../code/16-streams/Ex6Grouping.java)):
+`Collectors.groupingBy(classifier)` is lesson 15's `computeIfAbsent` grouping loop in one call. It asks the classifier for each element's key and builds a `Map` from each key to a `List` of the elements with that key ([Exercise 6](../../code/part-1-core-java/16-streams/Ex6Grouping.java)):
 
 ```java
 words.stream().collect(Collectors.groupingBy(w -> w.substring(w.length() - 1)));
@@ -328,7 +328,7 @@ basket.stream().collect(Collectors.partitioningBy(i -> i.cents() < 100,
 
 ## Pitfalls
 
-**A stream can be used only once.** A terminal operation consumes it, and any further operation on it throws ([Exercise 7](../../code/16-streams/Ex7Pitfalls.java)):
+**A stream can be used only once.** A terminal operation consumes it, and any further operation on it throws ([Exercise 7](../../code/part-1-core-java/16-streams/Ex7Pitfalls.java)):
 
 ```java
 Stream<String> once = Stream.of("a", "b", "c");
@@ -365,7 +365,7 @@ Java 24 also added **gatherers**, `stream.gather(...)`, for custom intermediate 
 
 ## Full example
 
-### [`SalesReport.java`](../../code/16-streams/SalesReport.java)
+### [`SalesReport.java`](../../code/part-1-core-java/16-streams/SalesReport.java)
 
 A list of `record Sale(String region, String product, String category, int units, int unitCents)` with a method `totalCents()`. Every line of the report is one pipeline: `mapToInt` + `sum` for revenue, `sorted` with a reversed comparator + `limit(3)` for the top sales, `distinct` + `sorted` + `joining` for the categories, `groupingBy` into a `TreeMap` with `summingInt` and with `mapping`, `partitioningBy` with `counting`, `filter` + `average` + `orElse`, and `anyMatch`. The grouping by region, for example:
 
@@ -394,16 +394,16 @@ Money is formatted with integer arithmetic (`"%d.%02d"`, as in lesson 15), so it
 
 ## Exercises
 
-All code for this lesson is in [`code/16-streams/`](../../code/16-streams/). Compile and run it from there:
+All code for this lesson is in [`code/part-1-core-java/16-streams/`](../../code/part-1-core-java/16-streams/). Compile and run it from there:
 
 ```bash
-cd code/16-streams
+cd code/part-1-core-java/16-streams
 javac -d out *.java
 java -cp out SalesReport
 java -cp out Ex1LoopVsStream      # ...and so on for each class
 ```
 
-### 1. Loop vs stream: [`Ex1LoopVsStream.java`](../../code/16-streams/Ex1LoopVsStream.java)
+### 1. Loop vs stream: [`Ex1LoopVsStream.java`](../../code/part-1-core-java/16-streams/Ex1LoopVsStream.java)
 
 ```text
 loop:   [AVA, MIA, SAM]
@@ -416,7 +416,7 @@ passed: 3 of 5
 
 The loop and the pipeline build equal lists, the source list is untouched, and the list from `toList()` can't be changed.
 
-### 2. Laziness and short-circuiting: [`Ex2Laziness.java`](../../code/16-streams/Ex2Laziness.java)
+### 2. Laziness and short-circuiting: [`Ex2Laziness.java`](../../code/part-1-core-java/16-streams/Ex2Laziness.java)
 
 ```text
 -- no terminal operation:
@@ -450,7 +450,7 @@ first 10 powers of 2: [1, 2, 4, 8, 16, 32, 64, 128, 256, 512]
 
 Nothing runs until `toList()`, each element goes through `filter` and `map` before the next one starts, and `findFirst`, `anyMatch` and `limit` stop pulling elements as soon as they have their answer.
 
-### 3. Core operations: [`Ex3CoreOps.java`](../../code/16-streams/Ex3CoreOps.java)
+### 3. Core operations: [`Ex3CoreOps.java`](../../code/part-1-core-java/16-streams/Ex3CoreOps.java)
 
 ```text
 nums:             [5, 3, 8, 3, 1, 8, 9, 2]
@@ -474,7 +474,7 @@ first letters:    smf
 
 Each intermediate operation on its own, then `map` vs `flatMap` on the teams. `reduce` with an identity returns a plain value; without one it returns an `Optional`, which is empty for an empty stream.
 
-### 4. Number streams and sources: [`Ex4NumberStreams.java`](../../code/16-streams/Ex4NumberStreams.java)
+### 4. Number streams and sources: [`Ex4NumberStreams.java`](../../code/part-1-core-java/16-streams/Ex4NumberStreams.java)
 
 ```text
 sum 959
@@ -495,7 +495,7 @@ boxed squares     [1, 4, 9, 16]
 
 `mapToInt` unlocks `sum`; `average` and `max` return optionals that are empty for an empty stream. The header holds the real javac error for `sum()` on a `Stream<Integer>`. The `14.800000` is locale-dependent (`%f`).
 
-### 5. Collectors: [`Ex5Collectors.java`](../../code/16-streams/Ex5Collectors.java)
+### 5. Collectors: [`Ex5Collectors.java`](../../code/part-1-core-java/16-streams/Ex5Collectors.java)
 
 ```text
 Collectors.toList() then add: [Dune, Emma, Persuasion, Ubik, Kindred]
@@ -511,7 +511,7 @@ with prefix/suffix: <Dune | Emma | Persuasion | Ubik>
 
 `Collectors.toList()` happened to give a modifiable list, `toList()` doesn't. `toMap` throws on a duplicate key until a merge function says how to combine the two values.
 
-### 6. Grouping and partitioning: [`Ex6Grouping.java`](../../code/16-streams/Ex6Grouping.java)
+### 6. Grouping and partitioning: [`Ex6Grouping.java`](../../code/part-1-core-java/16-streams/Ex6Grouping.java)
 
 ```text
 groupingBy last letter: {p=[wasp], t=[ant, cricket], e=[bee, beetle], h=[moth], y=[fly]}   (a HashMap, order unspecified)
@@ -527,7 +527,7 @@ grouping nothing:       {}
 
 The same grouping in a `HashMap` and a `TreeMap`, then the downstream collectors `counting`, `mapping` and `summingInt`. `partitioningBy` always has both keys; `groupingBy` only has keys that occurred.
 
-### 7. Pitfalls: [`Ex7Pitfalls.java`](../../code/16-streams/Ex7Pitfalls.java)
+### 7. Pitfalls: [`Ex7Pitfalls.java`](../../code/part-1-core-java/16-streams/Ex7Pitfalls.java)
 
 ```text
 first use: 3

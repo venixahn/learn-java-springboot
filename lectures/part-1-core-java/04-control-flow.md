@@ -344,7 +344,7 @@ So a `for` loop's own variable doesn't exist after the loop, and a value that mu
 
 ## Full examples
 
-[`Conditions.java`](../../code/04-control-flow/Conditions.java) prices a ticket with an `if` chain and two switch expressions (one with multiple labels, one with a `yield` block). It prints:
+[`Conditions.java`](../../code/part-1-core-java/04-control-flow/Conditions.java) prices a ticket with an `if` chain and two switch expressions (one with multiple labels, one with a `yield` block). It prints:
 
 ```text
 (weekend surcharge applied)
@@ -353,7 +353,7 @@ Price: 12 + 3 = 15
 Tip: weekdays are cheaper
 ```
 
-### [`Loops.java`](../../code/04-control-flow/Loops.java)
+### [`Loops.java`](../../code/part-1-core-java/04-control-flow/Loops.java)
 
 ```java
 public class Loops {
@@ -401,15 +401,15 @@ The digit sum uses `do-while` because every number has at least one digit. The i
 
 ## Exercises
 
-All code for this lesson is in [`code/04-control-flow/`](../../code/04-control-flow/). Compile and run it from there:
+All code for this lesson is in [`code/part-1-core-java/04-control-flow/`](../../code/part-1-core-java/04-control-flow/). Compile and run it from there:
 
 ```bash
-cd code/04-control-flow
+cd code/part-1-core-java/04-control-flow
 javac -d out *.java
 java -cp out Ex1DanglingElse      # ...and so on for each class
 ```
 
-### 1. The dangling else: [`Ex1DanglingElse.java`](../../code/04-control-flow/Ex1DanglingElse.java)
+### 1. The dangling else: [`Ex1DanglingElse.java`](../../code/part-1-core-java/04-control-flow/Ex1DanglingElse.java)
 
 ```text
 Without braces:
@@ -421,7 +421,7 @@ Bonus for score 40: 100
 
 Without braces, the `else` pairs with the inner `if (raining)`, so nothing prints before the end marker for 5 degrees. The bonus line shows the other brace trap: only the first statement after an `if` belongs to it, so `bonus = 100` runs even for a score of 40.
 
-### 2. Fall-through in a classic switch: [`Ex2FallThrough.java`](../../code/04-control-flow/Ex2FallThrough.java)
+### 2. Fall-through in a classic switch: [`Ex2FallThrough.java`](../../code/part-1-core-java/04-control-flow/Ex2FallThrough.java)
 
 ```text
 Missing breaks, level 2:
@@ -437,7 +437,7 @@ Arrow switch, level 2:
 
 Without `break`, a colon `case` runs every case below it, including `default`. Stacked empty cases (`case 4: case 6: case 9: case 11:`) use fall-through on purpose. Arrow cases never fall through.
 
-### 3. Switch expressions and `yield`: [`Ex3SwitchExpression.java`](../../code/04-control-flow/Ex3SwitchExpression.java)
+### 3. Switch expressions and `yield`: [`Ex3SwitchExpression.java`](../../code/part-1-core-java/04-control-flow/Ex3SwitchExpression.java)
 
 Without the `default` case, the `char` switch expression gives this compiler error:
 
@@ -459,7 +459,7 @@ Place 2: silver
 
 A switch expression must have a value for every input, so a `char` or `String` switch needs a `default`. Blocks hand back their value with `yield`, which also works with colon-style cases.
 
-### 4. Four kinds of loops: [`Ex4LoopKinds.java`](../../code/04-control-flow/Ex4LoopKinds.java)
+### 4. Four kinds of loops: [`Ex4LoopKinds.java`](../../code/part-1-core-java/04-control-flow/Ex4LoopKinds.java)
 
 ```text
 while:        1 2 3 4 5 
@@ -473,7 +473,7 @@ countdown by 2: 10 8 6 4 2
 
 All four loops can count from 1 to 5. The difference shows when the condition is false from the start: `while` skips the body, `do-while` runs it once.
 
-### 5. `break`, `continue` and labels: [`Ex5BreakContinue.java`](../../code/04-control-flow/Ex5BreakContinue.java)
+### 5. `break`, `continue` and labels: [`Ex5BreakContinue.java`](../../code/part-1-core-java/04-control-flow/Ex5BreakContinue.java)
 
 ```text
 continue skips multiples of 3: 1 2 4 5 7 8 10 
@@ -492,7 +492,7 @@ labeled continue:
 
 `while (true)` with a `break` searches until found. A plain `break` in the inner loop only ends that row, while `break grid` ends both loops. `continue rows` jumps to the next row, skipping the `(full)` line for rows that stop early.
 
-### 6. Off-by-one errors: [`Ex6OffByOne.java`](../../code/04-control-flow/Ex6OffByOne.java)
+### 6. Off-by-one errors: [`Ex6OffByOne.java`](../../code/part-1-core-java/04-control-flow/Ex6OffByOne.java)
 
 ```text
 for (i = 1; i < 5; i++)  runs 4 times
@@ -507,7 +507,7 @@ backwards:     p o o l
 
 A 10 m fence with posts every 2 m needs 6 posts, because both ends need one. `i <= length()` reads one index past the last char and throws; `try`/`catch` (lesson 12) lets the program report it and continue.
 
-### 7. Variable scope: [`Ex7Scope.java`](../../code/04-control-flow/Ex7Scope.java)
+### 7. Variable scope: [`Ex7Scope.java`](../../code/part-1-core-java/04-control-flow/Ex7Scope.java)
 
 Using the loop variable after the loop, and redeclaring `total` inside the loop, give these compiler errors:
 

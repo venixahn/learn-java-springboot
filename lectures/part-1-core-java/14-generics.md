@@ -19,7 +19,7 @@ String first = (String) raw.get(0);       // every read needs a cast
 String second = (String) raw.get(1);      // the 42 is found only here
 ```
 
-The compiler accepts all of it. The mistake shows up only at run time, on the line that *reads* the bad element, which may be far from the line that added it ([Exercise 1](../../code/14-generics/Ex1RawVsTyped.java)):
+The compiler accepts all of it. The mistake shows up only at run time, on the line that *reads* the bad element, which may be far from the line that added it ([Exercise 1](../../code/part-1-core-java/14-generics/Ex1RawVsTyped.java)):
 
 ```text
 cast of element 1 -> java.lang.ClassCastException: class java.lang.Integer cannot be cast to class java.lang.String (java.lang.Integer and java.lang.String are in module java.base of loader 'bootstrap')
@@ -119,7 +119,7 @@ flowchart TB
     C --> P["Ex2Box of Ex2Pair of String, Double<br/>type arguments can be generic too"]
 ```
 
-One class, written once, works for every element type, and each use is still fully type-checked: `Integer n = word.get();` is `error: incompatible types: String cannot be converted to Integer` ([Exercise 2](../../code/14-generics/Ex2GenericClasses.java)).
+One class, written once, works for every element type, and each use is still fully type-checked: `Integer n = word.get();` is `error: incompatible types: String cannot be converted to Integer` ([Exercise 2](../../code/part-1-core-java/14-generics/Ex2GenericClasses.java)).
 
 ### The diamond `<>`
 
@@ -180,7 +180,7 @@ firstOrDefault(scores, 0)          // 0         (T = Integer: the list is empty)
 Ex3GenericMethods.<String>firstOrDefault(names, "?")   // Ada, with T written out
 ```
 
-The explicit form `Class.<Type>method(...)` is rarely needed: it helps when the compiler has nothing to infer `T` from (like `List.<String>of()` with no target type), and it shows up in compiler errors. Inference has to find **one** `T` that fits every argument. A `List<Integer>` with a `String` fallback has none ([Exercise 3](../../code/14-generics/Ex3GenericMethods.java)):
+The explicit form `Class.<Type>method(...)` is rarely needed: it helps when the compiler has nothing to infer `T` from (like `List.<String>of()` with no target type), and it shows up in compiler errors. Inference has to find **one** `T` that fits every argument. A `List<Integer>` with a `String` fallback has none ([Exercise 3](../../code/part-1-core-java/14-generics/Ex3GenericMethods.java)):
 
 ```text
 Ex3GenericMethods.java:52: error: method firstOrDefault in class Ex3GenericMethods cannot be applied to given types;
@@ -218,7 +218,7 @@ static <T extends Comparable<T>> T max(List<T> items) {
 }
 ```
 
-`<T extends Comparable<T>>` means "`T` may be any type that can be compared with other `T`s". In a bound, `extends` is used for interfaces too (never `implements`). The bound works in both directions: the method body may call `compareTo`, and callers may only pass suitable types ([Exercise 4](../../code/14-generics/Ex4BoundedTypes.java)):
+`<T extends Comparable<T>>` means "`T` may be any type that can be compared with other `T`s". In a bound, `extends` is used for interfaces too (never `implements`). The bound works in both directions: the method body may call `compareTo`, and callers may only pass suitable types ([Exercise 4](../../code/part-1-core-java/14-generics/Ex4BoundedTypes.java)):
 
 ```java
 max(List.of(3, 17, 8))                               // 17
@@ -252,7 +252,7 @@ Classes take bounds the same way: `class Ex4Stats<T extends Number>`. Then `new 
 
 ### A `List<Integer>` is not a `List<Number>`
 
-`Integer` is a subclass of `Number`, so an `Integer` can go anywhere a `Number` is expected (lesson 09). It's natural to expect the same of lists, but it isn't so ([Exercise 5](../../code/14-generics/Ex5Wildcards.java)):
+`Integer` is a subclass of `Number`, so an `Integer` can go anywhere a `Number` is expected (lesson 09). It's natural to expect the same of lists, but it isn't so ([Exercise 5](../../code/part-1-core-java/14-generics/Ex5Wildcards.java)):
 
 ```text
 Ex5Wildcards.java:60: error: incompatible types: List<Integer> cannot be converted to List<Number>
@@ -265,7 +265,7 @@ The reason is what you could do **through** the `List<Number>` variable. Adding 
 
 ### Arrays do it the other way
 
-Arrays are older than generics and follow the opposite rule: a `String[]` **is** an `Object[]` (arrays are **covariant**). So the same mistake compiles, and the array has to check every store at run time ([Exercise 6](../../code/14-generics/Ex6ArraysVsLists.java)):
+Arrays are older than generics and follow the opposite rule: a `String[]` **is** an `Object[]` (arrays are **covariant**). So the same mistake compiles, and the array has to check every store at run time ([Exercise 6](../../code/part-1-core-java/14-generics/Ex6ArraysVsLists.java)):
 
 ```java
 String[] strings = {"a", "b"};
@@ -390,7 +390,7 @@ flowchart LR
     B --> V["JVM at run time<br/>sees only Ex2Box,<br/>no type argument"]
 ```
 
-So at run time, a `List<String>` and a `List<Integer>` are the same class ([Exercise 7](../../code/14-generics/Ex7TypeErasure.java)):
+So at run time, a `List<String>` and a `List<Integer>` are the same class ([Exercise 7](../../code/part-1-core-java/14-generics/Ex7TypeErasure.java)):
 
 ```java
 words.getClass() == numbers.getClass()    // true
@@ -427,7 +427,7 @@ The last line reads: "`T` must be comparable with `T` **or a supertype** of `T`"
 
 ## Full example
 
-### [`LeaderboardDemo.java`](../../code/14-generics/LeaderboardDemo.java)
+### [`LeaderboardDemo.java`](../../code/part-1-core-java/14-generics/LeaderboardDemo.java)
 
 `LeaderboardDemo` defines one generic class, `Leaderboard<T extends Comparable<T>>`, and uses it twice: once for a record `Score(String player, int points)` that compares by points, and once for plain `String`s. Its `ranking()` method returns a `List<Ranked<T>>`, built from a generic record `Ranked<T>(int rank, T item)`. `LeaderboardDemo` itself adds a generic `printAll`, `average(List<? extends Number>)`, which reads, and `collectPoints(List<Score>, List<? super Integer>)`, which writes.
 
@@ -453,10 +453,10 @@ average of List<Integer>: 2.3333333333333335
 
 ## Exercises
 
-All code for this lesson is in [`code/14-generics/`](../../code/14-generics/). Compile and run it from there:
+All code for this lesson is in [`code/part-1-core-java/14-generics/`](../../code/part-1-core-java/14-generics/). Compile and run it from there:
 
 ```bash
-cd code/14-generics
+cd code/part-1-core-java/14-generics
 javac -d out *.java
 java -cp out LeaderboardDemo
 java -cp out Ex1RawVsTyped      # ...and so on for each class
@@ -464,7 +464,7 @@ java -cp out Ex1RawVsTyped      # ...and so on for each class
 
 Compiling the folder prints `Note: Ex1RawVsTyped.java uses unchecked or unsafe operations.` and a second note line. That is Exercise 1's raw `List` on purpose; it's a warning, and all classes are still compiled.
 
-### 1. Raw types vs type arguments: [`Ex1RawVsTyped.java`](../../code/14-generics/Ex1RawVsTyped.java)
+### 1. Raw types vs type arguments: [`Ex1RawVsTyped.java`](../../code/part-1-core-java/14-generics/Ex1RawVsTyped.java)
 
 ```text
 raw list: [Ada, 42]
@@ -476,7 +476,7 @@ length of get(1): 5
 
 The raw list accepts an `Integer` next to a `String`, and the problem appears only when a cast fails. The typed list needs no casts, and its header shows `typed.add(42)` rejected at compile time.
 
-### 2. Generic classes and records: [`Ex2GenericClasses.java`](../../code/14-generics/Ex2GenericClasses.java)
+### 2. Generic classes and records: [`Ex2GenericClasses.java`](../../code/part-1-core-java/14-generics/Ex2GenericClasses.java)
 
 ```text
 Box(hello) HELLO
@@ -488,7 +488,7 @@ Box(Ex2Pair[first=pi, second=3.14159]), second = 3.14159
 
 The same `Ex2Box` class holds a `String`, an `Integer` and even a nested `Ex2Pair<String, Double>`, and `get()` returns the right type each time. `swap()` returns an `Ex2Pair<B, A>`, so the compiler knows the types swapped too.
 
-### 3. Generic methods and inference: [`Ex3GenericMethods.java`](../../code/14-generics/Ex3GenericMethods.java)
+### 3. Generic methods and inference: [`Ex3GenericMethods.java`](../../code/part-1-core-java/14-generics/Ex3GenericMethods.java)
 
 ```text
 first name: Ada, first score: 0
@@ -499,7 +499,7 @@ with explicit <String>: Ada
 
 `T` is inferred from the arguments at each call, and can be written out with `Ex3GenericMethods.<String>firstOrDefault(...)`. `invert` has two type parameters and returns a `Map<V, K>`; both maps are `TreeMap`s, so they print sorted by key.
 
-### 4. Bounded type parameters: [`Ex4BoundedTypes.java`](../../code/14-generics/Ex4BoundedTypes.java)
+### 4. Bounded type parameters: [`Ex4BoundedTypes.java`](../../code/part-1-core-java/14-generics/Ex4BoundedTypes.java)
 
 ```text
 max of ints:     17
@@ -513,7 +513,7 @@ points (no max): [Ex4Point[x=1, y=2], Ex4Point[x=3, y=4]]
 
 One `max` serves integers, strings and a `Comparable` record, and `total` and `Ex4Stats` call `doubleValue()` thanks to `extends Number`. The header shows the errors for `max` of non-`Comparable` points and for `Ex4Stats<String>`.
 
-### 5. Wildcards and PECS: [`Ex5Wildcards.java`](../../code/14-generics/Ex5Wildcards.java)
+### 5. Wildcards and PECS: [`Ex5Wildcards.java`](../../code/part-1-core-java/14-generics/Ex5Wildcards.java)
 
 ```text
 sum(ints) = 6.0
@@ -525,7 +525,7 @@ after copy: [1, 2, 3, 1.5, 2.5], sum = 10.0
 
 `sum` reads from any `List<? extends Number>`, `addCounting` writes into a `List<Number>` or a `List<Object>`, and `copy` uses both wildcards. The header shows the three compile errors: the `List<Number>` assignment, adding through `? extends`, and reading an `Integer` through `? super`.
 
-### 6. Covariant arrays vs invariant lists: [`Ex6ArraysVsLists.java`](../../code/14-generics/Ex6ArraysVsLists.java)
+### 6. Covariant arrays vs invariant lists: [`Ex6ArraysVsLists.java`](../../code/part-1-core-java/14-generics/Ex6ArraysVsLists.java)
 
 ```text
 strings[0] = c
@@ -536,7 +536,7 @@ read through ? extends Object: a
 
 A `String[]` used as an `Object[]` compiles but rejects the `Integer` at run time. A `List<String>` can't be used as a `List<Object>` at all (see the header), only as a `List<?>` or a `List<? extends Object>`, which are safe because they allow reading only.
 
-### 7. Type erasure: [`Ex7TypeErasure.java`](../../code/14-generics/Ex7TypeErasure.java)
+### 7. Type erasure: [`Ex7TypeErasure.java`](../../code/part-1-core-java/14-generics/Ex7TypeErasure.java)
 
 ```text
 same class at run time: true

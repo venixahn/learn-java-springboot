@@ -74,7 +74,7 @@ flowchart BT
     PA["Ex1Parrot<br/>implements sound() and owner()"] -->|"extends"| PE
 ```
 
-`Ex1Pet` stays abstract, so it may leave `sound()` open and even add another abstract method. The first concrete class below it, `Ex1Parrot`, has to implement both ([Exercise 1](../../code/10-interfaces-and-abstract-classes/Ex1AbstractBasics.java)).
+`Ex1Pet` stays abstract, so it may leave `sound()` open and even add another abstract method. The first concrete class below it, `Ex1Parrot`, has to implement both ([Exercise 1](../../code/part-1-core-java/10-interfaces-and-abstract-classes/Ex1AbstractBasics.java)).
 
 ### The template-method pattern
 
@@ -103,7 +103,7 @@ flowchart LR
     S3 --> S4["addExtras()<br/>hook: the subclass<br/>may override it"]
 ```
 
-`Ex2Tea` and `Ex2Coffee` only write `brew()` and `addExtras()`; neither repeats the boiling and pouring. Dynamic dispatch (lesson 09) makes it work: the call to `brew()` inside `prepare()` runs the subclass's version. Trying to override `prepare()` itself fails with `prepare() in Ex2Coffee cannot override prepare() in Ex2Beverage` / `overridden method is final` ([Exercise 2](../../code/10-interfaces-and-abstract-classes/Ex2TemplateMethod.java)). The full example's `Shape.describe()` is a template method too.
+`Ex2Tea` and `Ex2Coffee` only write `brew()` and `addExtras()`; neither repeats the boiling and pouring. Dynamic dispatch (lesson 09) makes it work: the call to `brew()` inside `prepare()` runs the subclass's version. Trying to override `prepare()` itself fails with `prepare() in Ex2Coffee cannot override prepare() in Ex2Beverage` / `overridden method is final` ([Exercise 2](../../code/part-1-core-java/10-interfaces-and-abstract-classes/Ex2TemplateMethod.java)). The full example's `Shape.describe()` is a template method too.
 
 ---
 
@@ -146,7 +146,7 @@ flowchart BT
     PL["Ex3Plane"] -.->|"implements"| FL
 ```
 
-Solid arrows are "is-a" through `extends`, dotted ones are "can-do" through `implements`. `Ex3Fish` and `Ex3Plane` have nothing in common with birds, yet one `Ex3Swimmer[]` array holds a duck and a fish, and one loop calls `swim()` on both ([Exercise 3](../../code/10-interfaces-and-abstract-classes/Ex3MultipleInterfaces.java)).
+Solid arrows are "is-a" through `extends`, dotted ones are "can-do" through `implements`. `Ex3Fish` and `Ex3Plane` have nothing in common with birds, yet one `Ex3Swimmer[]` array holds a duck and a fish, and one loop calls `swim()` on both ([Exercise 3](../../code/part-1-core-java/10-interfaces-and-abstract-classes/Ex3MultipleInterfaces.java)).
 
 ### Implementations must be `public`
 
@@ -194,7 +194,7 @@ A **default method** is a normal instance method that every implementer inherits
 
 A default method can call the abstract ones (`hello()` above), but it can't use instance fields (state), because an interface has none. That's the big difference from an abstract class.
 
-A **static method** belongs to the interface and must be called through its name. Calling it through an object, which works for static methods of a class (lesson 08), is an error here ([Exercise 4](../../code/10-interfaces-and-abstract-classes/Ex4DefaultMethods.java)):
+A **static method** belongs to the interface and must be called through its name. Calling it through an object, which works for static methods of a class (lesson 08), is an error here ([Exercise 4](../../code/part-1-core-java/10-interfaces-and-abstract-classes/Ex4DefaultMethods.java)):
 
 ```text
 Ex4DefaultMethods.java:25: error: illegal static interface method call
@@ -252,7 +252,7 @@ Interfaces have no instance fields, so unlike multiple inheritance of classes, t
 2. **The more specific interface wins.** If `B extends A` and both have a default `m()`, `B`'s is used.
 3. **Otherwise it's the error above**, and the class must override the method.
 
-`Ex5Robot extends Ex5Machine implements Ex5Walker`, and `Ex5Machine` has its own `public String move()`, so a robot `rolls on wheels` and `Ex5Walker`'s default is ignored ([Exercise 5](../../code/10-interfaces-and-abstract-classes/Ex5DiamondDefaults.java)).
+`Ex5Robot extends Ex5Machine implements Ex5Walker`, and `Ex5Machine` has its own `public String move()`, so a robot `rolls on wheels` and `Ex5Walker`'s default is ignored ([Exercise 5](../../code/part-1-core-java/10-interfaces-and-abstract-classes/Ex5DiamondDefaults.java)).
 
 ---
 
@@ -318,7 +318,7 @@ Ex6Check big = new Ex6Check() {
 };
 ```
 
-Lesson 15 replaces those six lines with a **lambda**, `n -> n > 10`, which works for any functional interface. Adding a second abstract method breaks that, and javac says so at the annotation ([Exercise 6](../../code/10-interfaces-and-abstract-classes/Ex6FunctionalInterface.java)):
+Lesson 15 replaces those six lines with a **lambda**, `n -> n > 10`, which works for any functional interface. Adding a second abstract method breaks that, and javac says so at the annotation ([Exercise 6](../../code/part-1-core-java/10-interfaces-and-abstract-classes/Ex6FunctionalInterface.java)):
 
 ```text
 Ex6FunctionalInterface.java:52: error: Unexpected @FunctionalInterface annotation
@@ -370,13 +370,13 @@ flowchart BT
     CR["Ex7Crypto"] -.->|"not in permits:<br/>compile error"| PA
 ```
 
-`sealed` classes work the same way (`sealed abstract class Shape permits Circle, Square`). The permitted types must be in the same package as the sealed type (or the same module, once you use modules). The value of sealing: code that handles an `Ex7Payment` knows the complete list of cases. Lesson 11's records and pattern-matching `switch` build on that, and javac can then check that every case is handled ([Exercise 7](../../code/10-interfaces-and-abstract-classes/Ex7Sealed.java)).
+`sealed` classes work the same way (`sealed abstract class Shape permits Circle, Square`). The permitted types must be in the same package as the sealed type (or the same module, once you use modules). The value of sealing: code that handles an `Ex7Payment` knows the complete list of cases. Lesson 11's records and pattern-matching `switch` build on that, and javac can then check that every case is handled ([Exercise 7](../../code/part-1-core-java/10-interfaces-and-abstract-classes/Ex7Sealed.java)).
 
 ---
 
 ## Full example
 
-### [`ShapeGallery.java`](../../code/10-interfaces-and-abstract-classes/ShapeGallery.java)
+### [`ShapeGallery.java`](../../code/part-1-core-java/10-interfaces-and-abstract-classes/ShapeGallery.java)
 
 The example combines both tools. `Measurable` is an interface with one abstract method, a default, a static and a private method. `Shape` is an abstract class that implements it, holds a name, counts its instances and has a template method. `Resizable` is a second interface that only some shapes implement, and `Plot` is `Measurable` without being a `Shape`.
 
@@ -437,16 +437,16 @@ shapes created: 3
 
 ## Exercises
 
-All code for this lesson is in [`code/10-interfaces-and-abstract-classes/`](../../code/10-interfaces-and-abstract-classes/). Compile and run it from there:
+All code for this lesson is in [`code/part-1-core-java/10-interfaces-and-abstract-classes/`](../../code/part-1-core-java/10-interfaces-and-abstract-classes/). Compile and run it from there:
 
 ```bash
-cd code/10-interfaces-and-abstract-classes
+cd code/part-1-core-java/10-interfaces-and-abstract-classes
 javac -d out *.java
 java -cp out ShapeGallery
 java -cp out Ex1AbstractBasics      # ...and so on for each class
 ```
 
-### 1. Abstract classes: [`Ex1AbstractBasics.java`](../../code/10-interfaces-and-abstract-classes/Ex1AbstractBasics.java)
+### 1. Abstract classes: [`Ex1AbstractBasics.java`](../../code/part-1-core-java/10-interfaces-and-abstract-classes/Ex1AbstractBasics.java)
 
 ```text
 Rex says woof
@@ -458,7 +458,7 @@ Tweety says tweet, owned by Granny
 
 `Ex1Animal` has a field, a constructor, a static counter and a normal method that calls the abstract `sound()`. The two compile errors from the start of the lesson are recorded in the file, and `Ex1Pet` shows an abstract subclass of an abstract class.
 
-### 2. The template method: [`Ex2TemplateMethod.java`](../../code/10-interfaces-and-abstract-classes/Ex2TemplateMethod.java)
+### 2. The template method: [`Ex2TemplateMethod.java`](../../code/part-1-core-java/10-interfaces-and-abstract-classes/Ex2TemplateMethod.java)
 
 ```text
 tea:
@@ -479,7 +479,7 @@ black coffee:
 
 All three drinks follow the same `final` recipe. The black coffee's `addExtras()` does nothing, so its list ends after pouring.
 
-### 3. Several interfaces: [`Ex3MultipleInterfaces.java`](../../code/10-interfaces-and-abstract-classes/Ex3MultipleInterfaces.java)
+### 3. Several interfaces: [`Ex3MultipleInterfaces.java`](../../code/part-1-core-java/10-interfaces-and-abstract-classes/Ex3MultipleInterfaces.java)
 
 ```text
 -- swimmers --
@@ -495,7 +495,7 @@ duck is a Swimmer: true, a Flyer: true, a Bird: true
 
 The same duck object sits in a swimmer array and a flyer array. `Ex3Plane` uses the inherited constant `MAX_ALTITUDE_M` without a prefix, and the last line is the `List`/`ArrayList` preview.
 
-### 4. `default`, `static` and `private` methods: [`Ex4DefaultMethods.java`](../../code/10-interfaces-and-abstract-classes/Ex4DefaultMethods.java)
+### 4. `default`, `static` and `private` methods: [`Ex4DefaultMethods.java`](../../code/part-1-core-java/10-interfaces-and-abstract-classes/Ex4DefaultMethods.java)
 
 ```text
 [ Hello, Ada! ]
@@ -507,7 +507,7 @@ Dear guest
 
 English and French inherit the default `greet()`, which frames the text through the private helper. The pirate overrides it, so its line has no frame.
 
-### 5. The diamond conflict: [`Ex5DiamondDefaults.java`](../../code/10-interfaces-and-abstract-classes/Ex5DiamondDefaults.java)
+### 5. The diamond conflict: [`Ex5DiamondDefaults.java`](../../code/part-1-core-java/10-interfaces-and-abstract-classes/Ex5DiamondDefaults.java)
 
 ```text
 frog:  walks, then swims
@@ -519,7 +519,7 @@ robot: rolls on wheels
 
 The frog combines both defaults with `X.super.move()`, and its override runs whichever interface type the variable has. The duck picks one default; the robot's superclass method beats the interface default.
 
-### 6. A functional interface: [`Ex6FunctionalInterface.java`](../../code/10-interfaces-and-abstract-classes/Ex6FunctionalInterface.java)
+### 6. A functional interface: [`Ex6FunctionalInterface.java`](../../code/part-1-core-java/10-interfaces-and-abstract-classes/Ex6FunctionalInterface.java)
 
 ```text
 even:  4
@@ -531,7 +531,7 @@ anonymous class name: Ex6FunctionalInterface$1
 
 The same `count` method works with a named class, an anonymous class and a one-line lambda preview. javac names the anonymous class `Ex6FunctionalInterface$1`, after the class it appears in.
 
-### 7. A sealed interface: [`Ex7Sealed.java`](../../code/10-interfaces-and-abstract-classes/Ex7Sealed.java)
+### 7. A sealed interface: [`Ex7Sealed.java`](../../code/part-1-core-java/10-interfaces-and-abstract-classes/Ex7Sealed.java)
 
 ```text
 Ex7Card 50.00 (card 1234-5678)         fee  50 cents

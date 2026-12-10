@@ -541,7 +541,7 @@ Java has no `**` power operator; use `Math.pow`.
 
 ## Full examples
 
-### [`Operators.java`](../../code/03-operators-and-strings/Operators.java)
+### [`Operators.java`](../../code/part-1-core-java/03-operators-and-strings/Operators.java)
 
 ```java
 public class Operators {
@@ -582,7 +582,7 @@ Avg/lap:  2461.3333333333335s
 
 `"Avg/lap:  " + totalSeconds / laps` works without parentheses because `/` binds tighter than `+`, so the division happens before the join.
 
-### [`Strings.java`](../../code/03-operators-and-strings/Strings.java)
+### [`Strings.java`](../../code/part-1-core-java/03-operators-and-strings/Strings.java)
 
 ```java
 public class Strings {
@@ -633,15 +633,15 @@ Same?   true
 
 ## Exercises
 
-All code for this lesson is in [`code/03-operators-and-strings/`](../../code/03-operators-and-strings/). Compile and run it from there:
+All code for this lesson is in [`code/part-1-core-java/03-operators-and-strings/`](../../code/part-1-core-java/03-operators-and-strings/). Compile and run it from there:
 
 ```bash
-cd code/03-operators-and-strings
+cd code/part-1-core-java/03-operators-and-strings
 javac -d out *.java
 java -cp out Ex1Remainder      # ...and so on for each class
 ```
 
-### 1. Remainders and negative numbers: [`Ex1Remainder.java`](../../code/03-operators-and-strings/Ex1Remainder.java)
+### 1. Remainders and negative numbers: [`Ex1Remainder.java`](../../code/part-1-core-java/03-operators-and-strings/Ex1Remainder.java)
 
 ```text
  7 %  3 = 1
@@ -657,7 +657,7 @@ Math.floorMod(-7, 3) = 2
 
 The sign of `%` follows the left operand, so an odd check must test `!= 0`, not `== 1`. `% 10` and `/ 10` peel digits off a number.
 
-### 2. Prefix vs postfix: [`Ex2IncrementPuzzle.java`](../../code/03-operators-and-strings/Ex2IncrementPuzzle.java)
+### 2. Prefix vs postfix: [`Ex2IncrementPuzzle.java`](../../code/part-1-core-java/03-operators-and-strings/Ex2IncrementPuzzle.java)
 
 ```text
 b = a++  -> b = 5, a = 6
@@ -669,7 +669,7 @@ j++; ++j; -> j = 7
 
 `i = i++` leaves `i` unchanged: `i++` produces the old value `5`, and that `5` is assigned back to `i` after the increment. On its own line, `j++` and `++j` are identical.
 
-### 3. The hidden cast in `+=`: [`Ex3CompoundCast.java`](../../code/03-operators-and-strings/Ex3CompoundCast.java)
+### 3. The hidden cast in `+=`: [`Ex3CompoundCast.java`](../../code/part-1-core-java/03-operators-and-strings/Ex3CompoundCast.java)
 
 The broken line `b = b + 1;` gives this compiler error:
 
@@ -690,7 +690,7 @@ b = 12
 
 `b += 1` compiles because it includes a cast back to `byte`. The same cast silently wraps overflow and drops decimals.
 
-### 4. Short-circuit evaluation: [`Ex4ShortCircuit.java`](../../code/03-operators-and-strings/Ex4ShortCircuit.java)
+### 4. Short-circuit evaluation: [`Ex4ShortCircuit.java`](../../code/part-1-core-java/03-operators-and-strings/Ex4ShortCircuit.java)
 
 ```text
 &&  -> false
@@ -703,7 +703,7 @@ true ^ true  -> false
 
 `&&` and `||` skip the right side once the answer is known, which makes `count != 0 && total / count > 10` safe. `&` and `|` always evaluate both sides.
 
-### 5. Concatenation order: [`Ex5ConcatOrder.java`](../../code/03-operators-and-strings/Ex5ConcatOrder.java)
+### 5. Concatenation order: [`Ex5ConcatOrder.java`](../../code/part-1-core-java/03-operators-and-strings/Ex5ConcatOrder.java)
 
 ```text
 33
@@ -720,7 +720,7 @@ Half: 1.5
 
 `+` adds numbers until it meets a `String`, then joins everything after it. `*` and `/` bind tighter than `+`, so they need no parentheses, but a `+` meant as addition does.
 
-### 6. `==` vs `.equals()`: [`Ex6StringEquality.java`](../../code/03-operators-and-strings/Ex6StringEquality.java)
+### 6. `==` vs `.equals()`: [`Ex6StringEquality.java`](../../code/part-1-core-java/03-operators-and-strings/Ex6StringEquality.java)
 
 ```text
 a == b          -> true
@@ -735,7 +735,7 @@ a == d.intern() -> true
 
 `e = "h" + "i"` joins two literals at **compile time**, so it's pooled like `"hi"`; `d = part + "i"` is built at runtime and is a new object. `intern()` returns the pooled copy. These rules are why `==` on strings is unreliable, and `.equals()` is always right.
 
-### 7. Building and converting: [`Ex7BuildAndConvert.java`](../../code/03-operators-and-strings/Ex7BuildAndConvert.java)
+### 7. Building and converting: [`Ex7BuildAndConvert.java`](../../code/part-1-core-java/03-operators-and-strings/Ex7BuildAndConvert.java)
 
 ```text
 Squares: 1, 4, 9, 16, 25

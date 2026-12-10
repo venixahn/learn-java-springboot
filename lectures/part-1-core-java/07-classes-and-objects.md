@@ -54,7 +54,7 @@ Each lamp counts its own switches. This is the same dot you've used since lesson
 
 ### Where the class goes
 
-A file may hold **one `public` class**, named like the file, plus any number of non-`public` classes. In [`Ex1FirstClass.java`](../../code/07-classes-and-objects/Ex1FirstClass.java), `class Lamp` sits above `public class Ex1FirstClass`. The usual style is one class per file (`Lamp.java`); either way, every class in a folder needs a unique name. `javac` writes one `.class` file per class, so compiling `Ex1FirstClass.java` produces both `Ex1FirstClass.class` and `Lamp.class`.
+A file may hold **one `public` class**, named like the file, plus any number of non-`public` classes. In [`Ex1FirstClass.java`](../../code/part-1-core-java/07-classes-and-objects/Ex1FirstClass.java), `class Lamp` sits above `public class Ex1FirstClass`. The usual style is one class per file (`Lamp.java`); either way, every class in a folder needs a unique name. `javac` writes one `.class` file per class, so compiling `Ex1FirstClass.java` produces both `Ex1FirstClass.class` and `Lamp.class`.
 
 ### Instance methods need an object
 
@@ -137,7 +137,7 @@ flowchart LR
     pc -- "after" --> o2
 ```
 
-In [Exercise 2](../../code/07-classes-and-objects/Ex2References.java), `bump(a)` takes the shared object's `value` from 2 to 12. After `replace(a)` it's still 12: the new object was only ever reachable through `replace`'s `c`. **A method can change an object's fields through a copied reference, but it can't make the caller's variable point somewhere else.** To hand back a new object, `return` it (`Counter c = fresh(42);`).
+In [Exercise 2](../../code/part-1-core-java/07-classes-and-objects/Ex2References.java), `bump(a)` takes the shared object's `value` from 2 to 12. After `replace(a)` it's still 12: the new object was only ever reachable through `replace`'s `c`. **A method can change an object's fields through a copied reference, but it can't make the caller's variable point somewhere else.** To hand back a new object, `return` it (`Counter c = fresh(42);`).
 
 ---
 
@@ -207,7 +207,7 @@ void rename(String name) {
 }
 ```
 
-`rex.renameBroken("Max")` leaves the name as `Rex`; `rex.rename("Max")` changes it ([Exercise 4](../../code/07-classes-and-objects/Ex4This.java)). `this` is also an ordinary reference you can compare or pass on: `this == other` asks "is `other` the very object I was called on?".
+`rex.renameBroken("Max")` leaves the name as `Rex`; `rex.rename("Max")` changes it ([Exercise 4](../../code/part-1-core-java/07-classes-and-objects/Ex4This.java)). `this` is also an ordinary reference you can compare or pass on: `this == other` asks "is `other` the very object I was called on?".
 
 ### A first constructor
 
@@ -321,7 +321,7 @@ flowchart LR
     arr -->|"[2]"| i2
 ```
 
-Loops over such an array must skip the `null` slots (`if (it != null)`), or `cart[3].name` throws `Cannot read field "name" because "<local1>[3]" is null`. `Arrays.toString(cart)` calls each element's `toString()` and prints `null` for empty slots. And `Arrays.copyOf(cart, 4)` copies the **references**: the copy's `[0]` is the very same `Item` as `cart[0]` ([Exercise 6](../../code/07-classes-and-objects/Ex6ObjectArrays.java)).
+Loops over such an array must skip the `null` slots (`if (it != null)`), or `cart[3].name` throws `Cannot read field "name" because "<local1>[3]" is null`. `Arrays.toString(cart)` calls each element's `toString()` and prints `null` for empty slots. And `Arrays.copyOf(cart, 4)` copies the **references**: the copy's `[0]` is the very same `Item` as `cart[0]` ([Exercise 6](../../code/part-1-core-java/07-classes-and-objects/Ex6ObjectArrays.java)).
 
 ---
 
@@ -355,15 +355,15 @@ flowchart LR
 - Objects that only point to *each other* (with nothing live pointing in) are still garbage; reachability is what counts, not "is anything pointing at it".
 - A reachable object is never collected. Keeping references you no longer need (for example, in a big array) is a common way a Java program runs out of memory.
 
-[Exercise 7](../../code/07-classes-and-objects/Ex7Garbage.java) creates about 762 MB of data in a loop with a 32 MB heap and finishes fine, because each previous object becomes garbage. How the GC works inside is part of lesson 25.
+[Exercise 7](../../code/part-1-core-java/07-classes-and-objects/Ex7Garbage.java) creates about 762 MB of data in a loop with a 32 MB heap and finishes fine, because each previous object becomes garbage. How the GC works inside is part of lesson 25.
 
 ---
 
 ## Full example
 
-[`Account.java`](../../code/07-classes-and-objects/Account.java) is a small class: fields `String owner` and `int balance`, a constructor `Account(String owner, int balance)` that sets them with `this.owner = owner;`, `deposit(int)`, `withdraw(int)` (returns `false` and changes nothing if the balance is too low), and a `toString()` that returns `owner + " (" + balance + ")"`. [`Bank.java`](../../code/07-classes-and-objects/Bank.java) uses it.
+[`Account.java`](../../code/part-1-core-java/07-classes-and-objects/Account.java) is a small class: fields `String owner` and `int balance`, a constructor `Account(String owner, int balance)` that sets them with `this.owner = owner;`, `deposit(int)`, `withdraw(int)` (returns `false` and changes nothing if the balance is too low), and a `toString()` that returns `owner + " (" + balance + ")"`. [`Bank.java`](../../code/part-1-core-java/07-classes-and-objects/Bank.java) uses it.
 
-### [`Bank.java`](../../code/07-classes-and-objects/Bank.java)
+### [`Bank.java`](../../code/part-1-core-java/07-classes-and-objects/Bank.java)
 
 ```java
 import java.util.Arrays;
@@ -437,16 +437,16 @@ twin.equals(fav):   false
 
 ## Exercises
 
-All code for this lesson is in [`code/07-classes-and-objects/`](../../code/07-classes-and-objects/). Compile and run it from there:
+All code for this lesson is in [`code/part-1-core-java/07-classes-and-objects/`](../../code/part-1-core-java/07-classes-and-objects/). Compile and run it from there:
 
 ```bash
-cd code/07-classes-and-objects
+cd code/part-1-core-java/07-classes-and-objects
 javac -d out *.java
 java -cp out Ex1FirstClass      # ...and so on for each class
 java -Xmx32m -cp out Ex7Garbage
 ```
 
-### 1. A first class: [`Ex1FirstClass.java`](../../code/07-classes-and-objects/Ex1FirstClass.java)
+### 1. A first class: [`Ex1FirstClass.java`](../../code/part-1-core-java/07-classes-and-objects/Ex1FirstClass.java)
 
 ```text
 Kitchen lamp is on (switches: 3)
@@ -457,7 +457,7 @@ Desk lamp is off (switches: 2)
 
 Two objects of one class keep separate fields, and `describe()` prints the fields of whichever lamp it's called on. The file's comment shows the `non-static method toggle() cannot be referenced from a static context` error from calling `Lamp.toggle()`.
 
-### 2. References and aliasing: [`Ex2References.java`](../../code/07-classes-and-objects/Ex2References.java)
+### 2. References and aliasing: [`Ex2References.java`](../../code/part-1-core-java/07-classes-and-objects/Ex2References.java)
 
 ```text
 a.value = 2, b.value = 2, a == b: true
@@ -469,7 +469,7 @@ fresh(42).value = 42
 
 `bump` changes the shared object; `replace` only re-points its own parameter. Re-assigning `a` leaves `b` on the old object, and `fresh` hands a new object back with `return`.
 
-### 3. Defaults and `null`: [`Ex3DefaultsAndNull.java`](../../code/07-classes-and-objects/Ex3DefaultsAndNull.java)
+### 3. Defaults and `null`: [`Ex3DefaultsAndNull.java`](../../code/part-1-core-java/07-classes-and-objects/Ex3DefaultsAndNull.java)
 
 ```text
 name = null, age = 0, score = 0.0
@@ -484,7 +484,7 @@ checking with == null first avoids the exception
 
 Every field type has a default; the comment in the file shows the `might not have been initialized` error for a local. Each `NullPointerException` message names the `null` part (`<localN>` because the code was compiled without `-g`).
 
-### 4. `this` and a constructor: [`Ex4This.java`](../../code/07-classes-and-objects/Ex4This.java)
+### 4. `this` and a constructor: [`Ex4This.java`](../../code/part-1-core-java/07-classes-and-objects/Ex4This.java)
 
 ```text
 Rex 3, Tom 5
@@ -497,7 +497,7 @@ rex.isSameAs(tom)  = false
 
 `name = name` silently assigns the parameter to itself (it compiles without any error), while `this.name = name` sets the field. `birthday()` changes only the pet it was called on, and `this == other` is an identity check.
 
-### 5. `toString()` and `equals`: [`Ex5ToStringEquals.java`](../../code/07-classes-and-objects/Ex5ToStringEquals.java)
+### 5. `toString()` and `equals`: [`Ex5ToStringEquals.java`](../../code/part-1-core-java/07-classes-and-objects/Ex5ToStringEquals.java)
 
 ```text
 plain           -> PlainPoint@1dbd16a6
@@ -517,7 +517,7 @@ String: s == t -> false, s.equals(t) -> true
 
 The part after `@` is the hash code in hex. Printing and string concatenation both use `toString()`. For `Point` the inherited `equals` gives the same answers as `==`, while `String`'s own `equals` compares text.
 
-### 6. Arrays of objects: [`Ex6ObjectArrays.java`](../../code/07-classes-and-objects/Ex6ObjectArrays.java)
+### 6. Arrays of objects: [`Ex6ObjectArrays.java`](../../code/part-1-core-java/07-classes-and-objects/Ex6ObjectArrays.java)
 
 ```text
 new Item[4]   -> [null, null, null, null]
@@ -531,7 +531,7 @@ cart[3].name  -> Cannot read field "name" because "<local1>[3]" is null
 
 The array starts with no objects at all. Changing `copy[0].qty` also changes `cart[0]` (one shared `Item`), but setting `copy[1] = null` only clears the copy's own slot.
 
-### 7. Garbage collection: [`Ex7Garbage.java`](../../code/07-classes-and-objects/Ex7Garbage.java)
+### 7. Garbage collection: [`Ex7Garbage.java`](../../code/part-1-core-java/07-classes-and-objects/Ex7Garbage.java)
 
 Run as `java -Xmx32m -cp out Ex7Garbage` (a 32 MB maximum heap):
 

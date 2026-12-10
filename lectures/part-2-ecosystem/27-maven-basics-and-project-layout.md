@@ -84,7 +84,7 @@ Every Maven project in the world has this shape, so you can open an unknown proj
 
 ## A minimal `pom.xml`, line by line
 
-POM stands for **Project Object Model**. This is the `pom.xml` of this lesson's [`temperature-converter`](../../code/27-maven-basics-and-project-layout/temperature-converter/pom.xml), without its `<build>` section (shown later):
+POM stands for **Project Object Model**. This is the `pom.xml` of this lesson's [`temperature-converter`](../../code/part-2-ecosystem/27-maven-basics-and-project-layout/temperature-converter/pom.xml), without its `<build>` section (shown later):
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -305,11 +305,11 @@ $ mvn clean
 [INFO] BUILD SUCCESS
 ```
 
-Goals can be combined, and run in order: `mvn clean package` throws away the old output and builds from scratch. It is the safe choice when something looks stale ([Exercise 6](../../code/27-maven-basics-and-project-layout/ex6-clean-vs-not/) shows a case where it matters).
+Goals can be combined, and run in order: `mvn clean package` throws away the old output and builds from scratch. It is the safe choice when something looks stale ([Exercise 6](../../code/part-2-ecosystem/27-maven-basics-and-project-layout/ex6-clean-vs-not/) shows a case where it matters).
 
 ### `BUILD FAILURE`
 
-When a step fails, Maven stops and prints `BUILD FAILURE`. A scratch copy of [Exercise 5](../../code/27-maven-basics-and-project-layout/ex5-compile-failure/) with `double total` changed to `int total`:
+When a step fails, Maven stops and prints `BUILD FAILURE`. A scratch copy of [Exercise 5](../../code/part-2-ecosystem/27-maven-basics-and-project-layout/ex5-compile-failure/) with `double total` changed to `int total`:
 
 ```text
 $ mvn compile
@@ -392,12 +392,12 @@ It is the same `javac -d ... -cp ...` from lesson 25, with `--release 25` coming
 
 ## Full example
 
-### [`temperature-converter`](../../code/27-maven-basics-and-project-layout/temperature-converter/)
+### [`temperature-converter`](../../code/part-2-ecosystem/27-maven-basics-and-project-layout/temperature-converter/)
 
-Two classes in `com.example.temperature`: [`Converter.java`](../../code/27-maven-basics-and-project-layout/temperature-converter/src/main/java/com/example/temperature/Converter.java) holds the formulas, and [`TemperatureApp.java`](../../code/27-maven-basics-and-project-layout/temperature-converter/src/main/java/com/example/temperature/TemperatureApp.java) parses arguments like `100C` or `-40F`, with a few sample values when there are none. The [`pom.xml`](../../code/27-maven-basics-and-project-layout/temperature-converter/pom.xml) pins the plugin versions and sets `Main-Class` for `java -jar`. The output is formatted with `String.format(Locale.ROOT, ...)`, so the decimal separator is a `.` in every locale.
+Two classes in `com.example.temperature`: [`Converter.java`](../../code/part-2-ecosystem/27-maven-basics-and-project-layout/temperature-converter/src/main/java/com/example/temperature/Converter.java) holds the formulas, and [`TemperatureApp.java`](../../code/part-2-ecosystem/27-maven-basics-and-project-layout/temperature-converter/src/main/java/com/example/temperature/TemperatureApp.java) parses arguments like `100C` or `-40F`, with a few sample values when there are none. The [`pom.xml`](../../code/part-2-ecosystem/27-maven-basics-and-project-layout/temperature-converter/pom.xml) pins the plugin versions and sets `Main-Class` for `java -jar`. The output is formatted with `String.format(Locale.ROOT, ...)`, so the decimal separator is a `.` in every locale.
 
 ```text
-$ cd code/27-maven-basics-and-project-layout/temperature-converter
+$ cd code/part-2-ecosystem/27-maven-basics-and-project-layout/temperature-converter
 $ mvn -q package
 $ java -jar target/temperature-converter-1.0-SNAPSHOT.jar
   100.0 C =   212.0 F
@@ -422,7 +422,7 @@ $ mvn -q clean
 Each exercise is its own small Maven project with its own `pom.xml` (same pinned plugins as the example). Every one is built and run from inside its folder, for example:
 
 ```bash
-cd code/27-maven-basics-and-project-layout/ex1-minimal-pom
+cd code/part-2-ecosystem/27-maven-basics-and-project-layout/ex1-minimal-pom
 mvn -q compile
 java -cp target/classes com.example.minimal.Hello
 mvn -q clean
@@ -430,7 +430,7 @@ mvn -q clean
 
 Absolute paths in the outputs are shortened to `.../`.
 
-### 1. A first project: [`ex1-minimal-pom`](../../code/27-maven-basics-and-project-layout/ex1-minimal-pom/)
+### 1. A first project: [`ex1-minimal-pom`](../../code/part-2-ecosystem/27-maven-basics-and-project-layout/ex1-minimal-pom/)
 
 ```text
 $ mvn -q compile
@@ -443,7 +443,7 @@ Java:        25
 
 One class, one `pom.xml` with coordinates, the two properties and the pinned plugins. The program confirms that Maven's output folder is just a classpath directory, like `out/` in lesson 25.
 
-### 2. Resources: [`ex2-resources`](../../code/27-maven-basics-and-project-layout/ex2-resources/)
+### 2. Resources: [`ex2-resources`](../../code/part-2-ecosystem/27-maven-basics-and-project-layout/ex2-resources/)
 
 `src/main/resources/app.properties` is read with `getResourceAsStream("/app.properties")`, from the classpath instead of a file path. `mvn -q package` copies it unchanged to `target/classes/app.properties`, next to `com/`, and from there into the jar. Run once from the folder and once from the jar:
 
@@ -461,7 +461,7 @@ found at: jar:file:.../ex2-resources/target/ex2-resources-1.0-SNAPSHOT.jar!/app.
 
 The same code finds the file in both places, which a path like `src/main/resources/app.properties` would not: inside a jar it is not a file at all. A missing resource gives `null`, not an exception. The file is read with an explicit UTF-8 reader, so `世界` survives.
 
-### 3. Several packages: [`ex3-multi-package`](../../code/27-maven-basics-and-project-layout/ex3-multi-package/)
+### 3. Several packages: [`ex3-multi-package`](../../code/part-2-ecosystem/27-maven-basics-and-project-layout/ex3-multi-package/)
 
 Three classes in three packages: `com.example.library` (the app), `.model` (a `Book` record) and `.service` (a `Catalog`). After `mvn -q compile`:
 
@@ -488,7 +488,7 @@ published before 2005:
 
 Maven compiles every `.java` file under `src/main/java`, with no file list. After touching only `Book.java`, `mvn compile` printed `Recompiling the module because of changed source code.` and `Compiling 3 source files`: the compiler plugin recompiles the whole module, not just the changed file.
 
-### 4. An executable jar: [`ex4-executable-jar`](../../code/27-maven-basics-and-project-layout/ex4-executable-jar/)
+### 4. An executable jar: [`ex4-executable-jar`](../../code/part-2-ecosystem/27-maven-basics-and-project-layout/ex4-executable-jar/)
 
 ```text
 $ mvn -q package
@@ -511,16 +511,16 @@ arguments:    [x]
 
 `java -jar` fails with exit code 1, while `-cp` plus a class name still works: the jar's content is fine, only the manifest entry is missing.
 
-### 5. A compile failure: [`ex5-compile-failure`](../../code/27-maven-basics-and-project-layout/ex5-compile-failure/)
+### 5. A compile failure: [`ex5-compile-failure`](../../code/part-2-ecosystem/27-maven-basics-and-project-layout/ex5-compile-failure/)
 
 ```text
 $ java -cp target/classes com.example.failure.Invoice
 3 x 19.99 = 59.97
 ```
 
-The project in the repo builds; [`Invoice.java`](../../code/27-maven-basics-and-project-layout/ex5-compile-failure/src/main/java/com/example/failure/Invoice.java) keeps the broken line and Maven's real error in a comment. The full `BUILD FAILURE` output of the broken scratch copy is in the `BUILD FAILURE` section above; with `-q`, only the `[ERROR]` lines remain. `printf` with `%.2f` uses the default locale, which prints `59.97` on this machine (`en`); with `-Duser.language=de -Duser.country=DE` the same class prints `3 x 19,99 = 59,97`.
+The project in the repo builds; [`Invoice.java`](../../code/part-2-ecosystem/27-maven-basics-and-project-layout/ex5-compile-failure/src/main/java/com/example/failure/Invoice.java) keeps the broken line and Maven's real error in a comment. The full `BUILD FAILURE` output of the broken scratch copy is in the `BUILD FAILURE` section above; with `-q`, only the `[ERROR]` lines remain. `printf` with `%.2f` uses the default locale, which prints `59.97` on this machine (`en`); with `-Duser.language=de -Duser.country=DE` the same class prints `3 x 19,99 = 59,97`.
 
-### 6. `mvn clean` vs not: [`ex6-clean-vs-not`](../../code/27-maven-basics-and-project-layout/ex6-clean-vs-not/)
+### 6. `mvn clean` vs not: [`ex6-clean-vs-not`](../../code/part-2-ecosystem/27-maven-basics-and-project-layout/ex6-clean-vs-not/)
 
 `WhatIsInTarget` checks whether the class `Legacy` and the resource `old-notes.txt` are on the classpath. In the repo, both exist:
 

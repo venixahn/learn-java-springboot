@@ -55,7 +55,7 @@ flowchart LR
 
 For the **compiled** classes the rule is strict: the JVM looks for `com.example.shop.model.Product` in `com/example/shop/model/Product.class` and nowhere else. For **sources**, `javac` doesn't check the folder when you list the files yourself, but every tool and IDE expects the same layout, so always keep it.
 
-Despite the folder nesting, **packages are not nested for Java**. `com.example.shop.model` is a "subpackage" only by name; it gets no special access to `com.example.shop`, and the other way round. Classes in one still need an `import` to use classes in the other ([Exercise 1](../../code/18-packages-imports-and-access-modifiers/src/com/example/ex1/Ex1PackageNames.java)).
+Despite the folder nesting, **packages are not nested for Java**. `com.example.shop.model` is a "subpackage" only by name; it gets no special access to `com.example.shop`, and the other way round. Classes in one still need an `import` to use classes in the other ([Exercise 1](../../code/part-1-core-java/18-packages-imports-and-access-modifiers/src/com/example/ex1/Ex1PackageNames.java)).
 
 ---
 
@@ -64,7 +64,7 @@ Despite the folder nesting, **packages are not nested for Java**. `com.example.s
 This lesson's code folder has a source tree instead of a flat folder:
 
 ```text
-code/18-packages-imports-and-access-modifiers/
+code/part-1-core-java/18-packages-imports-and-access-modifiers/
 └── src/
     ├── Ex6DefaultPackage.java
     └── com/example/
@@ -162,7 +162,7 @@ Caused by: java.lang.NoClassDefFoundError: Main (wrong name: com/example/shop/Ma
 
 ## The default (unnamed) package
 
-A file without a `package` line belongs to the **unnamed package**. Lessons 01–17 used it, which kept the commands short: `java -cp out WordStatsDemo`. [Exercise 6](../../code/18-packages-imports-and-access-modifiers/src/Ex6DefaultPackage.java) shows its empty package name, `Ex6DefaultPackage in package ""`.
+A file without a `package` line belongs to the **unnamed package**. Lessons 01–17 used it, which kept the commands short: `java -cp out WordStatsDemo`. [Exercise 6](../../code/part-1-core-java/18-packages-imports-and-access-modifiers/src/Ex6DefaultPackage.java) shows its empty package name, `Ex6DefaultPackage in package ""`.
 
 Real projects avoid it, for three reasons:
 
@@ -189,7 +189,7 @@ An `import` lets you write a class's simple name instead of its FQCN. It goes af
 
 Three things to know about them:
 
-- **`*` is not recursive.** `import java.util.*;` brings in `java.util.List` but not `java.util.function.Function`: that's a different package, which only *looks* nested. Without its own import, `Function` gives `error: cannot find symbol` ([Exercise 2](../../code/18-packages-imports-and-access-modifiers/src/com/example/ex2/Ex2Imports.java)).
+- **`*` is not recursive.** `import java.util.*;` brings in `java.util.List` but not `java.util.function.Function`: that's a different package, which only *looks* nested. Without its own import, `Function` gives `error: cannot find symbol` ([Exercise 2](../../code/part-1-core-java/18-packages-imports-and-access-modifiers/src/com/example/ex2/Ex2Imports.java)).
 - **Static imports** drop the class name for static members: after `import static java.lang.Math.*;` you write `sqrt(16)`, `max(3, 7)` and `PI`. Handy for constants and math-heavy code. Used everywhere, they make it hard to tell where a method comes from.
 - **On-demand imports are not slower** and don't make the program bigger. Many style guides still prefer single-type imports because the reader sees exactly which classes a file uses, and IDEs write them for you.
 
@@ -269,7 +269,7 @@ flowchart TB
 
 ### Package-private: the level without a keyword
 
-Leaving out the modifier doesn't mean "public" or "private". It means **this package only**. Lessons 01–17 used it all the time (`static void helper()`, lesson 13's `class Ex3PlainCard`) without noticing, because everything was in one package. [Exercise 3](../../code/18-packages-imports-and-access-modifiers/src/com/example/ex3/app/Ex3PackagePrivate.java) has a public class `Ex3Counter` with a package-private field `int count`, and a package-private helper class, both in `com.example.ex3.lib`. Inside `lib` they work together freely. From `com.example.ex3.app`:
+Leaving out the modifier doesn't mean "public" or "private". It means **this package only**. Lessons 01–17 used it all the time (`static void helper()`, lesson 13's `class Ex3PlainCard`) without noticing, because everything was in one package. [Exercise 3](../../code/part-1-core-java/18-packages-imports-and-access-modifiers/src/com/example/ex3/app/Ex3PackagePrivate.java) has a public class `Ex3Counter` with a package-private field `int count`, and a package-private helper class, both in `com.example.ex3.lib`. Inside `lib` they work together freely. From `com.example.ex3.app`:
 
 ```text
 src/com/example/ex3/app/Ex3PackagePrivate.java:40: error: count is not public in Ex3Counter; cannot be accessed from outside package
@@ -281,7 +281,7 @@ A package-private **class** can't even be imported from outside: `error: Ex3Coun
 
 ### `protected` from another package
 
-`protected` adds subclasses to package access. The subtle part: a subclass in **another** package may use the protected members only on objects of **its own type** (usually `this`), not on any object of the parent type. [Exercise 4](../../code/18-packages-imports-and-access-modifiers/src/com/example/ex4/app/Ex4ProtectedAccess.java) has `Ex4Account` (with `protected long balanceCents`) in `com.example.ex4.base`, and the subclass `Ex4SavingsAccount` in `com.example.ex4.app`:
+`protected` adds subclasses to package access. The subtle part: a subclass in **another** package may use the protected members only on objects of **its own type** (usually `this`), not on any object of the parent type. [Exercise 4](../../code/part-1-core-java/18-packages-imports-and-access-modifiers/src/com/example/ex4/app/Ex4ProtectedAccess.java) has `Ex4Account` (with `protected long balanceCents`) in `com.example.ex4.base`, and the subclass `Ex4SavingsAccount` in `com.example.ex4.app`:
 
 ```java
 public void addInterest(int percent) {
@@ -318,7 +318,7 @@ flowchart LR
 
 ### Top-level classes: `public` or nothing
 
-The four levels apply to **members** (fields, methods, constructors, nested classes). A **top-level** class, one not nested in another class, has only two options ([Exercise 5](../../code/18-packages-imports-and-access-modifiers/src/com/example/ex5/Ex5TopLevelRules.java)):
+The four levels apply to **members** (fields, methods, constructors, nested classes). A **top-level** class, one not nested in another class, has only two options ([Exercise 5](../../code/part-1-core-java/18-packages-imports-and-access-modifiers/src/com/example/ex5/Ex5TopLevelRules.java)):
 
 - `public class X`: usable from any package. It must be in a file named `X.java`.
 - `class X`: package-private. Any file in the package may hold it, and one file may hold several.
@@ -369,7 +369,7 @@ Since Java 9, the JDK itself is split into **modules** (`java.base`, `java.sql`,
 
 ## Full example
 
-### [`com.example.shop.Main`](../../code/18-packages-imports-and-access-modifiers/src/com/example/shop/Main.java)
+### [`com.example.shop.Main`](../../code/part-1-core-java/18-packages-imports-and-access-modifiers/src/com/example/shop/Main.java)
 
 A tiny shop split into three packages. Arrows mean "uses". The `public` classes form each package's API; the package-private ones are implementation details:
 
@@ -397,8 +397,8 @@ flowchart LR
     P --> MO
 ```
 
-- [`Product`](../../code/18-packages-imports-and-access-modifiers/src/com/example/shop/model/Product.java) has `private` fields and `public` getters, and checks its price with the package-private [`PriceRules`](../../code/18-packages-imports-and-access-modifiers/src/com/example/shop/model/PriceRules.java).
-- [`Cart`](../../code/18-packages-imports-and-access-modifiers/src/com/example/shop/cart/Cart.java) is the public face of its package; it stores package-private [`CartLine`](../../code/18-packages-imports-and-access-modifiers/src/com/example/shop/cart/CartLine.java) records that nobody outside ever sees.
+- [`Product`](../../code/part-1-core-java/18-packages-imports-and-access-modifiers/src/com/example/shop/model/Product.java) has `private` fields and `public` getters, and checks its price with the package-private [`PriceRules`](../../code/part-1-core-java/18-packages-imports-and-access-modifiers/src/com/example/shop/model/PriceRules.java).
+- [`Cart`](../../code/part-1-core-java/18-packages-imports-and-access-modifiers/src/com/example/shop/cart/Cart.java) is the public face of its package; it stores package-private [`CartLine`](../../code/part-1-core-java/18-packages-imports-and-access-modifiers/src/com/example/shop/cart/CartLine.java) records that nobody outside ever sees.
 - `Main` imports `Cart` and `Product` and statically imports `Money.format`. Adding `import com.example.shop.cart.CartLine;` gives `error: CartLine is not public in com.example.shop.cart; cannot be accessed from outside package` (the full text is in `Main.java`).
 
 ```java
@@ -427,10 +427,10 @@ rejected: bad price: 5000000
 
 ## Exercises
 
-All code for this lesson is under [`code/18-packages-imports-and-access-modifiers/src/`](../../code/18-packages-imports-and-access-modifiers/src/), one package per exercise. Compile everything at once, then run each class by its fully qualified name:
+All code for this lesson is under [`code/part-1-core-java/18-packages-imports-and-access-modifiers/src/`](../../code/part-1-core-java/18-packages-imports-and-access-modifiers/src/), one package per exercise. Compile everything at once, then run each class by its fully qualified name:
 
 ```bash
-cd code/18-packages-imports-and-access-modifiers
+cd code/part-1-core-java/18-packages-imports-and-access-modifiers
 javac -d out $(find src -name "*.java")
 java -cp out com.example.shop.Main
 java -cp out com.example.ex1.Ex1PackageNames
@@ -441,7 +441,7 @@ java -cp out com.example.ex5.Ex5TopLevelRules
 java -cp out Ex6DefaultPackage
 ```
 
-### 1. Package names: [`Ex1PackageNames.java`](../../code/18-packages-imports-and-access-modifiers/src/com/example/ex1/Ex1PackageNames.java)
+### 1. Package names: [`Ex1PackageNames.java`](../../code/part-1-core-java/18-packages-imports-and-access-modifiers/src/com/example/ex1/Ex1PackageNames.java)
 
 ```text
 simple name:  Ex1PackageNames
@@ -456,7 +456,7 @@ FQCN, no import: 2026-12-08 is a java.time.LocalDate
 
 The FQCN is package plus simple name. `Ex1Greeter` in the "subpackage" `com.example.ex1.util` still needs an import (without it: `cannot find symbol`), `java.lang` needs none, and an FQCN like `java.time.LocalDate` works with no import at all.
 
-### 2. Imports and a name clash: [`Ex2Imports.java`](../../code/18-packages-imports-and-access-modifiers/src/com/example/ex2/Ex2Imports.java)
+### 2. Imports and a name clash: [`Ex2Imports.java`](../../code/part-1-core-java/18-packages-imports-and-access-modifiers/src/com/example/ex2/Ex2Imports.java)
 
 ```text
 java.util.*:     [Scala, Kotlin, Java]
@@ -468,7 +468,7 @@ java.sql.Date is java.sql.Date: 2026-12-08
 
 `java.util.*` covers `List`, `ArrayList`, `Collections`, `Comparator` and `Date`, but `Function` needs its own import. The static import drops `Math.`, and `java.sql.Date` is written as an FQCN to avoid the `reference to Date is ambiguous` error shown in the file's header.
 
-### 3. Package-private across packages: [`Ex3PackagePrivate.java`](../../code/18-packages-imports-and-access-modifiers/src/com/example/ex3/app/Ex3PackagePrivate.java)
+### 3. Package-private across packages: [`Ex3PackagePrivate.java`](../../code/part-1-core-java/18-packages-imports-and-access-modifiers/src/com/example/ex3/app/Ex3PackagePrivate.java)
 
 ```text
 after 2 increments: 2
@@ -479,7 +479,7 @@ subclass bumped:    10
 
 Inside `com.example.ex3.lib`, the helper class sets the package-private `count` directly. From `com.example.ex3.app`, only the public methods work, for the subclass too; the header has the three `not public ... cannot be accessed from outside package` errors.
 
-### 4. `protected` across packages: [`Ex4ProtectedAccess.java`](../../code/18-packages-imports-and-access-modifiers/src/com/example/ex4/app/Ex4ProtectedAccess.java)
+### 4. `protected` across packages: [`Ex4ProtectedAccess.java`](../../code/part-1-core-java/18-packages-imports-and-access-modifiers/src/com/example/ex4/app/Ex4ProtectedAccess.java)
 
 ```text
   [Ex4SavingsAccount] added 500 cents interest
@@ -488,9 +488,9 @@ after takeOver:  13000 and 0
 auditor read balanceCents = 13000
 ```
 
-The subclass [`Ex4SavingsAccount`](../../code/18-packages-imports-and-access-modifiers/src/com/example/ex4/app/Ex4SavingsAccount.java) uses the protected field and method on its own type, and the protected constructor through `super(...)`, and the same-package [`Ex4Auditor`](../../code/18-packages-imports-and-access-modifiers/src/com/example/ex4/base/Ex4Auditor.java) reads the field without being a subclass. The `has protected access` errors for a parent-typed reference and for a non-subclass are in the two files' headers.
+The subclass [`Ex4SavingsAccount`](../../code/part-1-core-java/18-packages-imports-and-access-modifiers/src/com/example/ex4/app/Ex4SavingsAccount.java) uses the protected field and method on its own type, and the protected constructor through `super(...)`, and the same-package [`Ex4Auditor`](../../code/part-1-core-java/18-packages-imports-and-access-modifiers/src/com/example/ex4/base/Ex4Auditor.java) reads the field without being a subclass. The `has protected access` errors for a parent-typed reference and for a non-subclass are in the two files' headers.
 
-### 5. Top-level class rules: [`Ex5TopLevelRules.java`](../../code/18-packages-imports-and-access-modifiers/src/com/example/ex5/Ex5TopLevelRules.java)
+### 5. Top-level class rules: [`Ex5TopLevelRules.java`](../../code/part-1-core-java/18-packages-imports-and-access-modifiers/src/com/example/ex5/Ex5TopLevelRules.java)
 
 ```text
 Ex5TopLevelRules: public
@@ -501,7 +501,7 @@ Ex5Helper.help() -> helping, an Ex5Helper
 
 `java.lang.reflect.Modifier` prints the modifiers each class really has: one public top-level class per file, any number of package-private ones, and `private` only for the nested class. `private` or `public` in the wrong place, or an override without `public`, gives the errors shown above.
 
-### 6. The unnamed package: [`Ex6DefaultPackage.java`](../../code/18-packages-imports-and-access-modifiers/src/Ex6DefaultPackage.java)
+### 6. The unnamed package: [`Ex6DefaultPackage.java`](../../code/part-1-core-java/18-packages-imports-and-access-modifiers/src/Ex6DefaultPackage.java)
 
 ```text
 Ex6DefaultPackage in package ""
@@ -509,7 +509,7 @@ com.example.ex6.Ex6NamedTool in package "com.example.ex6"
 hello from the unnamed package
 ```
 
-The class without a `package` line sits directly in `src/` and `out/`, has the package name `""`, and is run by its simple name. It can import [`Ex6NamedTool`](../../code/18-packages-imports-and-access-modifiers/src/com/example/ex6/Ex6NamedTool.java), but `Ex6NamedTool` can't refer to it at all (`'.' expected` / `cannot find symbol`).
+The class without a `package` line sits directly in `src/` and `out/`, has the package name `""`, and is run by its simple name. It can import [`Ex6NamedTool`](../../code/part-1-core-java/18-packages-imports-and-access-modifiers/src/com/example/ex6/Ex6NamedTool.java), but `Ex6NamedTool` can't refer to it at all (`'.' expected` / `cannot find symbol`).
 
 ## Recap
 

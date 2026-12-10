@@ -64,7 +64,7 @@ An annotation is `@` plus the name of an annotation interface, optionally follow
 public static void helper() {}
 ```
 
-Annotations count as **modifiers**, so `public @Note("x") static void helper()` is legal, though unusual. Most kinds of declaration can be annotated ([Exercise 1](../../code/19-annotations/Ex1Placement.java)):
+Annotations count as **modifiers**, so `public @Note("x") static void helper()` is legal, though unusual. Most kinds of declaration can be annotated ([Exercise 1](../../code/part-1-core-java/19-annotations/Ex1Placement.java)):
 
 ```java
 @Note("on a class")
@@ -100,7 +100,7 @@ Records, enums, enum constants, interfaces, packages (in a `package-info.java` f
 
 ### `@Override`
 
-The classic mistake: writing `equals` with your own type as the parameter. That is an **overload**, not an override, and `List.contains`, `HashSet` and friends call `equals(Object)`, so they never see it ([Exercise 2](../../code/19-annotations/Ex2CompilerChecks.java)):
+The classic mistake: writing `equals` with your own type as the parameter. That is an **overload**, not an override, and `List.contains`, `HashSet` and friends call `equals(Object)`, so they never see it ([Exercise 2](../../code/part-1-core-java/19-annotations/Ex2CompilerChecks.java)):
 
 ```java
 public boolean equals(Ex2BadPoint other) { ... }   // compiles, silently unused
@@ -134,7 +134,7 @@ The error points at the interface itself, so it fires even before any lambda use
 
 ### `@Deprecated`
 
-`@Deprecated` marks an API that callers should stop using. Since Java 9 it has two optional elements: `since` (a version string) and `forRemoval` (`true` means "this will be deleted"). The Javadoc tag `@deprecated` (lower case, inside `/** */`) is a separate thing that explains *why* and what to use instead; good code has both ([Exercise 3](../../code/19-annotations/Ex3Deprecation.java)):
+`@Deprecated` marks an API that callers should stop using. Since Java 9 it has two optional elements: `since` (a version string) and `forRemoval` (`true` means "this will be deleted"). The Javadoc tag `@deprecated` (lower case, inside `/** */`) is a separate thing that explains *why* and what to use instead; good code has both ([Exercise 3](../../code/part-1-core-java/19-annotations/Ex3Deprecation.java)):
 
 ```java
 /** @deprecated since 2.0; use {@link #total(int...)} instead. */
@@ -204,7 +204,7 @@ An annotation interface is declared with `@interface`. Its "methods" are **eleme
 }
 ```
 
-Using it, you give values as `name = value` pairs, in any order, and may leave out any element that has a default ([Exercise 4](../../code/19-annotations/Ex4CustomAnnotation.java)):
+Using it, you give values as `name = value` pairs, in any order, and may leave out any element that has a default ([Exercise 4](../../code/part-1-core-java/19-annotations/Ex4CustomAnnotation.java)):
 
 ```java
 @Ex4Info(author = "Ada")
@@ -290,7 +290,7 @@ flowchart LR
     JVM -.-> R3["read by frameworks<br/>via reflection"]
 ```
 
-[Exercise 5](../../code/19-annotations/Ex5Retention.java) puts one annotation of each policy on the same class and asks at run time which ones are there:
+[Exercise 5](../../code/part-1-core-java/19-annotations/Ex5Retention.java) puts one annotation of each policy on the same class and asks at run time which ones are there:
 
 ```text
 SOURCE  visible at run time? false
@@ -316,7 +316,7 @@ RuntimeInvisibleAnnotations:
 
 ### `@Target`: where it may go
 
-`@Target` takes one or more `ElementType` constants: `TYPE` (class, interface, enum, record), `FIELD`, `METHOD`, `PARAMETER`, `CONSTRUCTOR`, `LOCAL_VARIABLE`, `ANNOTATION_TYPE`, `PACKAGE`, `RECORD_COMPONENT`, `TYPE_USE` and a few more. Using an annotation anywhere else is an error. [Exercise 6](../../code/19-annotations/Ex6MetaAnnotations.java) declares `Ex6Endpoint` with `@Target(ElementType.METHOD)`; putting it on a class gives:
+`@Target` takes one or more `ElementType` constants: `TYPE` (class, interface, enum, record), `FIELD`, `METHOD`, `PARAMETER`, `CONSTRUCTOR`, `LOCAL_VARIABLE`, `ANNOTATION_TYPE`, `PACKAGE`, `RECORD_COMPONENT`, `TYPE_USE` and a few more. Using an annotation anywhere else is an error. [Exercise 6](../../code/part-1-core-java/19-annotations/Ex6MetaAnnotations.java) declares `Ex6Endpoint` with `@Target(ElementType.METHOD)`; putting it on a class gives:
 
 ```text
 Ex6MetaAnnotations.java:101: error: annotation interface not applicable to this kind of declaration
@@ -404,7 +404,7 @@ Your code doesn't call these frameworks; they find your code by its annotations.
 
 ## Full example
 
-### [`AnnotationReport.java`](../../code/19-annotations/AnnotationReport.java)
+### [`AnnotationReport.java`](../../code/part-1-core-java/19-annotations/AnnotationReport.java)
 
 A tiny "TODO report" tool: a framework in miniature. It declares `@ReportOwner("team")` for classes (with an optional `contact`), a repeatable `@ReportTodo("text")` for methods (with a `priority` enum defaulting to `NORMAL`) and its container `@ReportTodos`, all `RUNTIME`; plus `@ReportDraft`, a `SOURCE` marker for human readers. Three service classes with empty methods carry them:
 
@@ -452,16 +452,16 @@ The two `@ReportTodo`s on `createInvoice` come back in source order from their c
 
 ## Exercises
 
-All code for this lesson is in [`code/19-annotations/`](../../code/19-annotations/). Compile and run it from there:
+All code for this lesson is in [`code/part-1-core-java/19-annotations/`](../../code/part-1-core-java/19-annotations/). Compile and run it from there:
 
 ```bash
-cd code/19-annotations
+cd code/part-1-core-java/19-annotations
 javac -d out *.java
 java -cp out AnnotationReport
 java -cp out Ex1Placement      # ...and so on for each class
 ```
 
-### 1. Where annotations go: [`Ex1Placement.java`](../../code/19-annotations/Ex1Placement.java)
+### 1. Where annotations go: [`Ex1Placement.java`](../../code/part-1-core-java/19-annotations/Ex1Placement.java)
 
 ```text
 Hello, Ada
@@ -476,7 +476,7 @@ helper has 2 run-time annotations (@SuppressWarnings is not kept)
 
 An annotation with no `@Target` goes on six kinds of declaration and comes back at run time from all but the local variable. `helper()` keeps `@Deprecated` and `@Ex1Note`, not the `SOURCE`-retention `@SuppressWarnings`.
 
-### 2. `@Override` and `@FunctionalInterface`: [`Ex2CompilerChecks.java`](../../code/19-annotations/Ex2CompilerChecks.java)
+### 2. `@Override` and `@FunctionalInterface`: [`Ex2CompilerChecks.java`](../../code/part-1-core-java/19-annotations/Ex2CompilerChecks.java)
 
 ```text
 bad.contains(equal point)  = false
@@ -487,7 +487,7 @@ round 1234 = 1230
 
 The `equals(Ex2BadPoint)` overload is silently ignored by `List.contains`; the comments show the error `@Override` gives for it. `Ex2Rounder` works with lambdas without `@FunctionalInterface`.
 
-### 3. Deprecation and warnings: [`Ex3Deprecation.java`](../../code/19-annotations/Ex3Deprecation.java)
+### 3. Deprecation and warnings: [`Ex3Deprecation.java`](../../code/part-1-core-java/19-annotations/Ex3Deprecation.java)
 
 ```text
 old sum = 3, old add = 3, new total = 3
@@ -500,7 +500,7 @@ total() deprecated? false
 
 The folder compiles with no warnings because `@SuppressWarnings` and `@SafeVarargs` cover each one; the comments hold the full warnings without them, with and without `-Xlint`. `@Deprecated` is `RUNTIME`, so its `since` and `forRemoval` can be read back while the program runs.
 
-### 4. Custom annotations: [`Ex4CustomAnnotation.java`](../../code/19-annotations/Ex4CustomAnnotation.java)
+### 4. Custom annotations: [`Ex4CustomAnnotation.java`](../../code/part-1-core-java/19-annotations/Ex4CustomAnnotation.java)
 
 ```text
 defaultsOnly: @Ex4Info(handler=java.lang.Object.class, version=1, level=NORMAL, tags={}, contact=@Ex4Contact(email="", name="nobody"), author="Ada")
@@ -515,7 +515,7 @@ annotationType = Ex4Info, is an interface? true
 
 Defaults fill in whatever a use leaves out, and `PREFIX + "2"` is accepted because `PREFIX` is a constant. The header lists the errors for bad types, `null`, and missing or misspelt elements.
 
-### 5. Retention: [`Ex5Retention.java`](../../code/19-annotations/Ex5Retention.java)
+### 5. Retention: [`Ex5Retention.java`](../../code/part-1-core-java/19-annotations/Ex5Retention.java)
 
 ```text
 SOURCE  visible at run time? false
@@ -532,7 +532,7 @@ Ex5Runtime retention: RUNTIME
 
 Four annotations sit on one class, and only the `RUNTIME` one is visible to running code; leaving out `@Retention` means `CLASS`. The `@Retention` on `Override` and `Deprecated` can itself be read, because `@Retention` is `RUNTIME`.
 
-### 6. Meta-annotations: [`Ex6MetaAnnotations.java`](../../code/19-annotations/Ex6MetaAnnotations.java)
+### 6. Meta-annotations: [`Ex6MetaAnnotations.java`](../../code/part-1-core-java/19-annotations/Ex6MetaAnnotations.java)
 
 ```text
 endpoint on status(): /status
