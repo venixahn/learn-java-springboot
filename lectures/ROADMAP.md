@@ -37,7 +37,7 @@ Byte-sized lessons: notes live here in `lectures/NN-topic.md`, and the matching 
 - [x] [28 — `pom.xml`, dependencies & the Maven lifecycle](28-pom-dependencies-and-lifecycle.md)
 - [x] [29 — Unit testing with JUnit](29-unit-testing-with-junit.md)
 - [x] [30 — Logging (SLF4J & Logback)](30-logging-with-slf4j-and-logback.md)
-- [ ] 31 — Gradle at a glance (vs Maven)
+- [x] [31 — Gradle at a glance (vs Maven)](31-gradle-at-a-glance.md)
 
 ## Part 3 — Spring Boot
 

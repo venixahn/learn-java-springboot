@@ -1,7 +1,7 @@
 # 30 — Logging (SLF4J & Logback)
 
 <!-- nav -->
-[← 29 — Unit testing with JUnit](29-unit-testing-with-junit.md) · [📋 Roadmap](ROADMAP.md) · 31 — Gradle at a glance (vs Maven) (coming soon) →
+[← 29 — Unit testing with JUnit](29-unit-testing-with-junit.md) · [📋 Roadmap](ROADMAP.md) · [31 — Gradle at a glance (vs Maven) →](31-gradle-at-a-glance.md)
 <!-- /nav -->
 
 > **Goal:** Replace `System.out.println` with real logging: call the SLF4J API from your code, let Logback decide what gets written where, and control levels, formats and files from a `logback.xml` instead of from the code.
@@ -553,5 +553,5 @@ Each time `app.log` grew past 1 KB it was renamed with the date and an index, an
 ---
 
 <!-- nav -->
-[← 29 — Unit testing with JUnit](29-unit-testing-with-junit.md) · [📋 Roadmap](ROADMAP.md) · 31 — Gradle at a glance (vs Maven) (coming soon) →
+[← 29 — Unit testing with JUnit](29-unit-testing-with-junit.md) · [📋 Roadmap](ROADMAP.md) · [31 — Gradle at a glance (vs Maven) →](31-gradle-at-a-glance.md)
 <!-- /nav -->

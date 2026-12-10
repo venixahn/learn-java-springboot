@@ -1,0 +1,22 @@
+// The same kind of build as ex4, written in the Groovy DSL (build.gradle, no .kts).
+plugins {
+    id 'application'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+dependencies {
+    implementation 'com.google.code.gson:gson:2.15.0'
+}
+
+application {
+    mainClass = 'com.example.groovydsl.GroovyDslApp'
+}
+
+tasks.register('hello') {
+    doLast { println "hello from a Groovy DSL task" }
+}
