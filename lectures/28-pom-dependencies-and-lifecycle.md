@@ -1,7 +1,7 @@
 # 28 — `pom.xml`, dependencies & the Maven lifecycle
 
 <!-- nav -->
-[← 27 — Why build tools? Maven basics & project layout](27-maven-basics-and-project-layout.md) · [📋 Roadmap](ROADMAP.md) · 29 — Unit testing with JUnit (coming soon) →
+[← 27 — Why build tools? Maven basics & project layout](27-maven-basics-and-project-layout.md) · [📋 Roadmap](ROADMAP.md) · [29 — Unit testing with JUnit →](29-unit-testing-with-junit.md)
 <!-- /nav -->
 
 > **Goal:** Add libraries to a Maven project and read the dependency tree it produces, control what lands on which classpath (transitive dependencies, conflicts, exclusions, scopes), and understand what `mvn package` actually runs: lifecycle phases, plugin goals, and the plugins that build a runnable fat jar.
@@ -571,5 +571,5 @@ None of the three dependencies has a `<version>` tag; all versions come from `<d
 ---
 
 <!-- nav -->
-[← 27 — Why build tools? Maven basics & project layout](27-maven-basics-and-project-layout.md) · [📋 Roadmap](ROADMAP.md) · 29 — Unit testing with JUnit (coming soon) →
+[← 27 — Why build tools? Maven basics & project layout](27-maven-basics-and-project-layout.md) · [📋 Roadmap](ROADMAP.md) · [29 — Unit testing with JUnit →](29-unit-testing-with-junit.md)
 <!-- /nav -->
