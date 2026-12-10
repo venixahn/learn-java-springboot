@@ -1,0 +1,12 @@
+<configuration>
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <!-- %X{requestId}: the MDC value for that key; %kvp: the key-value pairs of the event -->
+            <pattern>[%thread] [req=%X{requestId}] %-5level %msg %kvp%n</pattern>
+        </encoder>
+    </appender>
+
+    <root level="INFO">
+        <appender-ref ref="CONSOLE"/>
+    </root>
+</configuration>

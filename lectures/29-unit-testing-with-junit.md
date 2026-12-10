@@ -1,7 +1,7 @@
 # 29 — Unit testing with JUnit
 
 <!-- nav -->
-[← 28 — `pom.xml`, dependencies & the Maven lifecycle](28-pom-dependencies-and-lifecycle.md) · [📋 Roadmap](ROADMAP.md) · 30 — Logging (SLF4J & Logback) (coming soon) →
+[← 28 — `pom.xml`, dependencies & the Maven lifecycle](28-pom-dependencies-and-lifecycle.md) · [📋 Roadmap](ROADMAP.md) · [30 — Logging (SLF4J & Logback) →](30-logging-with-slf4j-and-logback.md)
 <!-- /nav -->
 
 > **Goal:** Write unit tests with JUnit's Jupiter API, run them with `mvn test`, read what a failure tells you, and use the tools that keep a test suite readable: lifecycle methods, nested and parameterized tests, and fluent assertions.
@@ -566,5 +566,5 @@ Lists, strings, numbers and exceptions (`assertThatThrownBy(...).isInstanceOf(..
 ---
 
 <!-- nav -->
-[← 28 — `pom.xml`, dependencies & the Maven lifecycle](28-pom-dependencies-and-lifecycle.md) · [📋 Roadmap](ROADMAP.md) · 30 — Logging (SLF4J & Logback) (coming soon) →
+[← 28 — `pom.xml`, dependencies & the Maven lifecycle](28-pom-dependencies-and-lifecycle.md) · [📋 Roadmap](ROADMAP.md) · [30 — Logging (SLF4J & Logback) →](30-logging-with-slf4j-and-logback.md)
 <!-- /nav -->
