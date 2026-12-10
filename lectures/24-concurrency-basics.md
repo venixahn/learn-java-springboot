@@ -1,7 +1,7 @@
 # 24 — Concurrency basics (threads, executors, virtual threads)
 
 <!-- nav -->
-[← 23 — File I/O (`java.nio.file`) & console input](23-file-io-and-console-input.md) · [📋 Roadmap](ROADMAP.md) · 25 — JDK, JVM & classpath in depth (memory, garbage collection) (coming soon) →
+[← 23 — File I/O (`java.nio.file`) & console input](23-file-io-and-console-input.md) · [📋 Roadmap](ROADMAP.md) · [25 — JDK, JVM & classpath in depth (memory, garbage collection) →](25-jvm-and-classpath-in-depth.md)
 <!-- /nav -->
 
 > **Goal:** Start threads and wait for them, see why shared counters lose updates and fix them, hand work to an `ExecutorService` and collect results through `Future`s, and use virtual threads for many blocking tasks at once.
@@ -555,5 +555,5 @@ Concurrent `merge` calls on a plain `HashMap` lose counts. On a `ConcurrentHashM
 ---
 
 <!-- nav -->
-[← 23 — File I/O (`java.nio.file`) & console input](23-file-io-and-console-input.md) · [📋 Roadmap](ROADMAP.md) · 25 — JDK, JVM & classpath in depth (memory, garbage collection) (coming soon) →
+[← 23 — File I/O (`java.nio.file`) & console input](23-file-io-and-console-input.md) · [📋 Roadmap](ROADMAP.md) · [25 — JDK, JVM & classpath in depth (memory, garbage collection) →](25-jvm-and-classpath-in-depth.md)
 <!-- /nav -->

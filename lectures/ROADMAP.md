@@ -31,7 +31,7 @@ Byte-sized lessons: notes live here in `lectures/NN-topic.md`, and the matching 
 
 ## Part 2 — Ecosystem
 
-- [ ] 25 — JDK, JVM & classpath in depth (memory, garbage collection)
+- [x] [25 — JDK, JVM & classpath in depth (memory, garbage collection)](25-jvm-and-classpath-in-depth.md)
 - [ ] 26 — Packaging with `jar`
 - [ ] 27 — Why build tools? Maven basics & project layout
 - [ ] 28 — `pom.xml`, dependencies & the Maven lifecycle
