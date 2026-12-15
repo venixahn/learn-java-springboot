@@ -53,7 +53,7 @@ Each idea is built by hand in plain Java first, then you see how Spring does it 
 - [x] [39 — Configuration & profiles](part-3-spring-boot/39-configuration-and-profiles.md)
 - [x] [40 — Layered architecture & DTOs](part-3-spring-boot/40-layered-architecture-and-dtos.md)
 - [x] [41 — Databases: SQL & JDBC](part-3-spring-boot/41-sql-and-jdbc.md)
-- [ ] 42 — ORM & Spring Data JPA
+- [x] [42 — ORM & Spring Data JPA](part-3-spring-boot/42-orm-and-spring-data-jpa.md)
 - [ ] 43 — Validation & error handling
 - [ ] 44 — Testing Spring Boot apps
 - [ ] 45 — Getting ready for production (Actuator, executable jar, prod config)

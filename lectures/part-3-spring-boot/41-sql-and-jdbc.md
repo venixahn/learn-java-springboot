@@ -1,7 +1,7 @@
 # 41 — Databases: SQL & JDBC
 
 <!-- nav -->
-[← 40 — Layered architecture & DTOs](40-layered-architecture-and-dtos.md) · [📋 Roadmap](../ROADMAP.md) · 42 — ORM & Spring Data JPA (coming soon) →
+[← 40 — Layered architecture & DTOs](40-layered-architecture-and-dtos.md) · [📋 Roadmap](../ROADMAP.md) · [42 — ORM & Spring Data JPA →](42-orm-and-spring-data-jpa.md)
 <!-- /nav -->
 
 > **Goal:** Store books in a real relational database: write the basic SQL statements, then send them from Java with plain JDBC (connections, prepared statements, result sets, transactions), and see how much hand-written mapping code that takes.
@@ -551,5 +551,5 @@ query failed: SELECT * FROM books
 ---
 
 <!-- nav -->
-[← 40 — Layered architecture & DTOs](40-layered-architecture-and-dtos.md) · [📋 Roadmap](../ROADMAP.md) · 42 — ORM & Spring Data JPA (coming soon) →
+[← 40 — Layered architecture & DTOs](40-layered-architecture-and-dtos.md) · [📋 Roadmap](../ROADMAP.md) · [42 — ORM & Spring Data JPA →](42-orm-and-spring-data-jpa.md)
 <!-- /nav -->

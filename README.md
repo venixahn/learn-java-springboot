@@ -14,7 +14,7 @@
 |---|---|---|
 | **1. [Core Java](lectures/part-1-core-java/)** | types, OOP, collections, generics, lambdas, streams, annotations, reflection, I/O, concurrency | ✅ 24 / 24 |
 | **2. [Ecosystem](lectures/part-2-ecosystem/)** | JVM, jar, Maven, JUnit, logging, Gradle | ✅ 7 / 7 |
-| **3. [Spring Boot](lectures/part-3-spring-boot/)** | HTTP, IoC/DI, MVC, REST, config, JDBC & JPA, validation, testing, Docker | ⏳ 12 / 15 |
+| **3. [Spring Boot](lectures/part-3-spring-boot/)** | HTTP, IoC/DI, MVC, REST, config, JDBC & JPA, validation, testing, Docker | ⏳ 13 / 15 |
 
 👉 **Full lesson list: [ROADMAP](lectures/ROADMAP.md)**
 
