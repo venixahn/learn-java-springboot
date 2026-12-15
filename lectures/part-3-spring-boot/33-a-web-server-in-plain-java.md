@@ -1,7 +1,7 @@
 # 33 — A web server in plain Java
 
 <!-- nav -->
-[← 32 — How the web works (HTTP, REST, JSON, `curl`)](32-how-the-web-works.md) · [📋 Roadmap](../ROADMAP.md) · 34 — Inversion of Control & dependency injection (by hand) (coming soon) →
+[← 32 — How the web works (HTTP, REST, JSON, `curl`)](32-how-the-web-works.md) · [📋 Roadmap](../ROADMAP.md) · [34 — Inversion of Control & dependency injection (by hand) →](34-ioc-and-dependency-injection.md)
 <!-- /nav -->
 
 > **Goal:** Serve the `/books` API from [lesson 32](32-how-the-web-works.md) with nothing but the JDK's built-in `HttpServer`: routing, path ids, request bodies, JSON, status codes and headers, all written by hand. All that hand-written plumbing is the work a framework like Spring does for you.
@@ -555,5 +555,5 @@ The program starts the same one-second handler twice and fires three requests at
 ---
 
 <!-- nav -->
-[← 32 — How the web works (HTTP, REST, JSON, `curl`)](32-how-the-web-works.md) · [📋 Roadmap](../ROADMAP.md) · 34 — Inversion of Control & dependency injection (by hand) (coming soon) →
+[← 32 — How the web works (HTTP, REST, JSON, `curl`)](32-how-the-web-works.md) · [📋 Roadmap](../ROADMAP.md) · [34 — Inversion of Control & dependency injection (by hand) →](34-ioc-and-dependency-injection.md)
 <!-- /nav -->
