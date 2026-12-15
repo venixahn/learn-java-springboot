@@ -1,7 +1,7 @@
 # 43 — Validation and Error Handling
 
 <!-- nav -->
-[← 42 — ORM & Spring Data JPA](42-orm-and-spring-data-jpa.md) · [📋 Roadmap](../ROADMAP.md) · 44 — Testing Spring Boot apps (coming soon) →
+[← 42 — ORM & Spring Data JPA](42-orm-and-spring-data-jpa.md) · [📋 Roadmap](../ROADMAP.md) · [44 — Testing Spring Boot apps →](44-testing-spring-boot-apps.md)
 <!-- /nav -->
 
 > **Goal:** Reject bad input with Bean Validation (`@NotBlank`, `@Size`, `@Min`/`@Max`, `@Valid`), replace "not found" return values with a `BookNotFoundException`, and turn every error into one consistent, safe JSON format: `ProblemDetail` (RFC 9457), written by a `@RestControllerAdvice`.
@@ -554,5 +554,5 @@ The second body (4520 bytes; cut at `...`) hands the password, the internal host
 ---
 
 <!-- nav -->
-[← 42 — ORM & Spring Data JPA](42-orm-and-spring-data-jpa.md) · [📋 Roadmap](../ROADMAP.md) · 44 — Testing Spring Boot apps (coming soon) →
+[← 42 — ORM & Spring Data JPA](42-orm-and-spring-data-jpa.md) · [📋 Roadmap](../ROADMAP.md) · [44 — Testing Spring Boot apps →](44-testing-spring-boot-apps.md)
 <!-- /nav -->

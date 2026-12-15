@@ -55,6 +55,6 @@ Each idea is built by hand in plain Java first, then you see how Spring does it 
 - [x] [41 — Databases: SQL & JDBC](part-3-spring-boot/41-sql-and-jdbc.md)
 - [x] [42 — ORM & Spring Data JPA](part-3-spring-boot/42-orm-and-spring-data-jpa.md)
 - [x] [43 — Validation & error handling](part-3-spring-boot/43-validation-and-error-handling.md)
-- [ ] 44 — Testing Spring Boot apps
+- [x] [44 — Testing Spring Boot apps](part-3-spring-boot/44-testing-spring-boot-apps.md)
 - [ ] 45 — Getting ready for production (Actuator, executable jar, prod config)
 - [ ] 46 — Deploying with Docker (Dockerfile, Compose & PostgreSQL)
