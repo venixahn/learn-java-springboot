@@ -49,7 +49,7 @@ Each idea is built by hand in plain Java first, then you see how Spring does it 
 - [x] [35 — The MVC pattern (by hand)](part-3-spring-boot/35-the-mvc-pattern.md)
 - [x] [36 — What Spring & Spring Boot are (Spring Initializr, starters, auto-configuration)](part-3-spring-boot/36-what-spring-boot-is.md)
 - [x] [37 — The Spring container: beans & dependency injection](part-3-spring-boot/37-the-spring-container-and-beans.md)
-- [ ] 38 — Spring MVC & REST controllers
+- [x] [38 — Spring MVC & REST controllers](part-3-spring-boot/38-spring-mvc-and-rest-controllers.md)
 - [ ] 39 — Configuration & profiles
 - [ ] 40 — Layered architecture & DTOs
 - [ ] 41 — Databases: SQL & JDBC

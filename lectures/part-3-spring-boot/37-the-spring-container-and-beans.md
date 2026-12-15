@@ -1,7 +1,7 @@
 # 37 — The Spring container: beans & dependency injection
 
 <!-- nav -->
-[← 36 — What Spring & Spring Boot are (Spring Initializr, starters, auto-configuration)](36-what-spring-boot-is.md) · [📋 Roadmap](../ROADMAP.md) · 38 — Spring MVC & REST controllers (coming soon) →
+[← 36 — What Spring & Spring Boot are (Spring Initializr, starters, auto-configuration)](36-what-spring-boot-is.md) · [📋 Roadmap](../ROADMAP.md) · [38 — Spring MVC & REST controllers →](38-spring-mvc-and-rest-controllers.md)
 <!-- /nav -->
 
 > **Goal:** Understand Spring's `ApplicationContext` as the grown-up version of lesson 34's toy container: how classes become beans (`@Component`, `@Service`, `@Configuration` + `@Bean`), how constructor injection picks among several candidates (`@Primary`, `@Qualifier`), what scopes and lifecycle callbacks are, and how `CommandLineRunner` runs code at startup.
@@ -526,5 +526,5 @@ Spring's messages name the constructor parameter, the missing type or the compet
 ---
 
 <!-- nav -->
-[← 36 — What Spring & Spring Boot are (Spring Initializr, starters, auto-configuration)](36-what-spring-boot-is.md) · [📋 Roadmap](../ROADMAP.md) · 38 — Spring MVC & REST controllers (coming soon) →
+[← 36 — What Spring & Spring Boot are (Spring Initializr, starters, auto-configuration)](36-what-spring-boot-is.md) · [📋 Roadmap](../ROADMAP.md) · [38 — Spring MVC & REST controllers →](38-spring-mvc-and-rest-controllers.md)
 <!-- /nav -->
