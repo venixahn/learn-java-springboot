@@ -1,7 +1,7 @@
 # 39 — Configuration and profiles
 
 <!-- nav -->
-[← 38 — Spring MVC & REST controllers](38-spring-mvc-and-rest-controllers.md) · [📋 Roadmap](../ROADMAP.md) · 40 — Layered architecture & DTOs (coming soon) →
+[← 38 — Spring MVC & REST controllers](38-spring-mvc-and-rest-controllers.md) · [📋 Roadmap](../ROADMAP.md) · [40 — Layered architecture & DTOs →](40-layered-architecture-and-dtos.md)
 <!-- /nav -->
 
 > **Goal:** Move settings out of the code: read them with `@Value` or bind a whole group into a `@ConfigurationProperties` record, switch sets of settings with profiles (`dev`, `prod`), and know which source wins when the same setting is given in a file, an environment variable and on the command line.
@@ -548,5 +548,5 @@ This is the real list behind the precedence diagram. Entry 1 is not a source of 
 ---
 
 <!-- nav -->
-[← 38 — Spring MVC & REST controllers](38-spring-mvc-and-rest-controllers.md) · [📋 Roadmap](../ROADMAP.md) · 40 — Layered architecture & DTOs (coming soon) →
+[← 38 — Spring MVC & REST controllers](38-spring-mvc-and-rest-controllers.md) · [📋 Roadmap](../ROADMAP.md) · [40 — Layered architecture & DTOs →](40-layered-architecture-and-dtos.md)
 <!-- /nav -->
