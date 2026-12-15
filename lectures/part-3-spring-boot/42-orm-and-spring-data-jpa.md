@@ -1,7 +1,7 @@
 # 42 — ORM and Spring Data JPA
 
 <!-- nav -->
-[← 41 — Databases: SQL & JDBC](41-sql-and-jdbc.md) · [📋 Roadmap](../ROADMAP.md) · 43 — Validation & error handling (coming soon) →
+[← 41 — Databases: SQL & JDBC](41-sql-and-jdbc.md) · [📋 Roadmap](../ROADMAP.md) · [43 — Validation & error handling →](43-validation-and-error-handling.md)
 <!-- /nav -->
 
 > **Goal:** Let an ORM write the SQL and the row mapping from lesson 41: map `Book` to a table with JPA annotations, replace the bookshelf's in-memory repository with a Spring Data JPA interface on H2, read the SQL Hibernate generates, and wrap changes in `@Transactional`.
@@ -555,5 +555,5 @@ The foreign key and the `JOIN` are the ones lesson 41 wrote by hand. Only `Book`
 ---
 
 <!-- nav -->
-[← 41 — Databases: SQL & JDBC](41-sql-and-jdbc.md) · [📋 Roadmap](../ROADMAP.md) · 43 — Validation & error handling (coming soon) →
+[← 41 — Databases: SQL & JDBC](41-sql-and-jdbc.md) · [📋 Roadmap](../ROADMAP.md) · [43 — Validation & error handling →](43-validation-and-error-handling.md)
 <!-- /nav -->
