@@ -1,0 +1,8 @@
+# Not sent to the Docker daemon as part of the build context.
+target/
+.git/
+.idea/
+.vscode/
+*.iml
+Dockerfile
+compose.yaml

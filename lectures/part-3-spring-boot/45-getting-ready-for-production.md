@@ -1,7 +1,7 @@
 # 45 — Getting Ready for Production
 
 <!-- nav -->
-[← 44 — Testing Spring Boot apps](44-testing-spring-boot-apps.md) · [📋 Roadmap](../ROADMAP.md) · 46 — Deploying with Docker (Dockerfile, Compose & PostgreSQL) (coming soon) →
+[← 44 — Testing Spring Boot apps](44-testing-spring-boot-apps.md) · [📋 Roadmap](../ROADMAP.md) · [46 — Deploying with Docker (Dockerfile, Compose & PostgreSQL) →](46-deploying-with-docker.md)
 <!-- /nav -->
 
 > **Goal:** Make the bookshelf something a server can run and watch: Actuator endpoints for health, info and metrics (exposed on purpose, not all at once), a close look at the executable jar and its layers, a `prod` profile driven by environment variables, graceful shutdown, and JSON log lines.
@@ -555,5 +555,5 @@ The plain pattern drops the key-values (lesson 30 needed `%kvp` for them); every
 ---
 
 <!-- nav -->
-[← 44 — Testing Spring Boot apps](44-testing-spring-boot-apps.md) · [📋 Roadmap](../ROADMAP.md) · 46 — Deploying with Docker (Dockerfile, Compose & PostgreSQL) (coming soon) →
+[← 44 — Testing Spring Boot apps](44-testing-spring-boot-apps.md) · [📋 Roadmap](../ROADMAP.md) · [46 — Deploying with Docker (Dockerfile, Compose & PostgreSQL) →](46-deploying-with-docker.md)
 <!-- /nav -->

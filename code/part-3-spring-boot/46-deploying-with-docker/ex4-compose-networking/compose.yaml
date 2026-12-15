@@ -1,0 +1,14 @@
+# Two services from one image. No "ports": nothing is reachable from the host,
+# but both containers share the project network "ex4-compose-networking_default".
+services:
+  server:
+    build: .
+    image: ex4-ping
+    # CMD from the Dockerfile: PingServer
+
+  client:
+    image: ex4-ping
+    command: ["com.example.docker.PingClient"]   # replaces CMD; ENTRYPOINT stays
+    depends_on:
+      - server
+    profiles: ["tools"]                          # not started by "up", only by "run"

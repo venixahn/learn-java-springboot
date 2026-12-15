@@ -1,0 +1,43 @@
+# The bookshelf and its PostgreSQL database, started together with "docker compose up".
+# The project name (prefix of containers, network and volume) is the folder name: bookshelf.
+services:
+
+  db:
+    image: postgres:18.7-alpine
+    environment:
+      POSTGRES_DB: bookshelf
+      POSTGRES_USER: bookshelf
+      POSTGRES_PASSWORD: change-me     # fine on a laptop; use a secret store on a real server
+    volumes:
+      - db-data:/var/lib/postgresql    # postgres 18 images keep their data below this folder
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bookshelf -d bookshelf"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+    # no "ports": only the app (on the same network) can reach the database
+
+  app:
+    build: .                           # the Dockerfile in this folder
+    image: bookshelf:0.0.1
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      BOOKSHELF_SEEDDATA: "true"       # seeds only an empty database (BookSeeder)
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/bookshelf   # "db" is the service name
+      SPRING_DATASOURCE_USERNAME: bookshelf
+      SPRING_DATASOURCE_PASSWORD: change-me
+    ports:
+      - "8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy     # wait for pg_isready, not just for the container to exist
+    healthcheck:
+      test: ["CMD", "curl", "-fs", "http://localhost:8080/actuator/health/readiness"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 20s
+    restart: unless-stopped
+
+volumes:
+  db-data:
