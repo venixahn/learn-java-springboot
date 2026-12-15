@@ -14,8 +14,6 @@ A **container image** puts the jar *and* the Java runtime *and* a minimal operat
 
 The runs in this lesson used Docker 29.10.2 and Docker Compose v5.8.1 on Linux. Output is real; long Docker and log output is trimmed with `...`.
 
----
-
 ## Containers vs virtual machines
 
 A **virtual machine** (VM) emulates a whole computer: each VM boots its own operating system kernel on top of a hypervisor. A **container** is just a normal process on the host, isolated by the host's Linux kernel: it sees its own file system, its own process list, its own network and hostname, and can be limited in CPU and memory. No second kernel boots, so a container starts in milliseconds and costs little more than the program inside it.
@@ -40,8 +38,6 @@ flowchart TB
 
 A VM is the stronger wall (a separate kernel) and weighs gigabytes; a container weighs megabytes to a few hundred megabytes and adds almost no start time beyond the JVM's own. On macOS and Windows, Docker runs a small Linux VM in the background and the containers run inside it; Linux containers always need a Linux kernel.
 
----
-
 ## Images and containers
 
 Two words are easy to mix up:
@@ -63,8 +59,6 @@ flowchart LR
 Base images come from a **registry**; Docker Hub is the default. This lesson uses three, all pinned to an exact version: `eclipse-temurin:25.0.5.1_2-jdk-noble` (Temurin JDK 25.0.5.1 on Ubuntu 24.04 "noble", 561 MB on disk), `eclipse-temurin:25.0.5.1_2-jre-noble` (only the runtime, 442 MB) and `postgres:18.7-alpine` (PostgreSQL 18.7 on Alpine Linux, 449 MB).
 
 A tag such as `25-jre-noble` or `latest` moves when a new release comes out; on the day of these runs `25-jre-noble` and `25.0.5.1_2-jre-noble` had the same digest, but only the second will still mean the same thing next year. **Pin tags**, just as the poms pin plugin versions.
-
----
 
 ## A Dockerfile for the bookshelf
 
@@ -153,8 +147,6 @@ docker build -t bookshelf:0.0.1 .
 
 That is why `pom.xml` is copied before `src`: the slow download step only reruns when the pom changes. And in the final image only the `application` layer is new. `docker history bookshelf:0.0.1` lists the layer sizes: 201 MB for the JRE itself, 5.67 MB for `curl`, 58.1 MB of `dependencies`, 721 kB `spring-boot-loader`, 4.1 kB (empty) `snapshot-dependencies`, and 197 kB `application`. A new version of the bookshelf is a new 197 kB layer; a server that already has the previous version downloads only that.
 
----
-
 ## Running a container
 
 ```bash
@@ -190,8 +182,6 @@ CONTAINER ID   IMAGE             COMMAND                  CREATED         STATUS
 ```
 
 The stop took 0.4 s, and the log ended with lesson 45's `Commencing graceful shutdown` and `Graceful shutdown complete`. Exit code 143 is 128 + 15, "ended by signal 15 (SIGTERM)". A stopped container still exists (`docker ps -a` lists it, `docker start` would restart it) until `docker rm bookshelf`; `docker run --rm` removes it automatically when it ends.
-
----
 
 ## Configuration comes from the environment
 
@@ -236,8 +226,6 @@ Lesson 45 left the `prod` profile on embedded H2, which forgets everything at ev
 3. [`BookSeeder`](../../code/part-3-spring-boot/46-deploying-with-docker/bookshelf/src/main/java/com/example/bookshelf/BookSeeder.java) now seeds only an empty shelf (if `repository.count() > 0` it logs `N books already on the shelf, not seeding`). With a database that survives restarts, seeding every start would add the three books again each time.
 
 The jar and the image contain no database address and no password; they come from wherever the container is started. Next: from Compose.
-
----
 
 ## Docker Compose: the app and its database
 
@@ -363,19 +351,39 @@ $ docker compose exec db psql -U bookshelf -d bookshelf -c 'select * from book'
 
 `docker compose down -v` also deletes the volume (`Volume bookshelf_db-data Removed`): the clean slate, and the end of the data.
 
----
-
 ## Without a Dockerfile: `spring-boot:build-image`
 
 The Boot Maven plugin can also build an image with no Dockerfile at all, using **Cloud Native Buildpacks** (the Paketo project). A large "builder" image inspects the project, picks a JRE, adds a memory calculator that sizes the heap from the container limit, splits the jar into layers, and assembles a non-root image named after the project, here `bookshelf:0.0.1-SNAPSHOT`:
 
-```bash
-mvn spring-boot:build-image
+```text
+$ mvn spring-boot:build-image
+...
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Building image 'docker.io/library/bookshelf:0.0.1-SNAPSHOT'
+[INFO]  > Pulling builder image 'docker.io/paketobuildpacks/ubuntu-resolute-builder:latest' 100%
+...
+[INFO]     [creator]     6 of 26 buildpacks participating
+...
+[INFO]     [creator]     paketo-buildpacks/spring-boot       5.42.1
+...
+[INFO]     [creator]         Using Java version 25 extracted from MANIFEST.MF
+[INFO]     [creator]       BellSoft Liberica JRE 25.0.5+1.5: Reusing cached layer
+...
+[INFO] Successfully built image 'docker.io/library/bookshelf:0.0.1-SNAPSHOT'
+[INFO] BUILD SUCCESS
 ```
 
-The first run downloads the builder and a run image, which are much bigger than the base images above; while this lesson was written that download never completed, so it shows no output here. The trade-off: buildpacks give good defaults with no file to maintain; a Dockerfile gives full control and needs only the small base images. The rest of this lesson uses the Dockerfile.
+This was a second run (36 s); the first one also had to download the builder image, 4.6 GB on disk, and the JRE. The builder read Java 25 from the jar's manifest and chose a BellSoft Liberica JRE by itself. The image runs as a non-root user (`1002:1001`), and its start script sizes the JVM from the container's memory limit, the job the Dockerfile left to the JVM's defaults:
 
----
+```text
+$ docker run -m 1g -p 8080:8080 bookshelf:0.0.1-SNAPSHOT
+Calculated JVM Memory Configuration: -XX:MaxDirectMemorySize=10M -Xmx416538K -XX:MaxMetaspaceSize=120037K -XX:ReservedCodeCacheSize=240M -Xss1M (Total Memory: 1G, Thread Count: 250, ...
+$ docker run -m 512m bookshelf:0.0.1-SNAPSHOT
+unable to calculate memory configuration
+fixed memory regions require 632037K which is greater than 512M available for allocation: ...
+```
+
+With 512 MB the calculator refuses to start at all (exit code 82): code cache, metaspace and 250 thread stacks already need 632 MB before any heap. The trade-off: buildpacks give good defaults with no file to maintain but a large builder; a Dockerfile gives full control and needs only the small base images. The rest of this lesson uses the Dockerfile.
 
 ## Full example: the bookshelf in containers
 
@@ -392,8 +400,6 @@ docker compose down                     # keeps the data; "down -v" deletes it
 ```
 
 The captures are the ones above.
-
----
 
 ## Exercises
 
@@ -525,8 +531,6 @@ ex5  Up 16 seconds (unhealthy)
 
 `health: starting` until the first successful check, then `healthy`; after three failed checks in a row, `unhealthy`. The process was still `Up`: Docker reports the state, and it is up to whoever reads it (Compose's `depends_on`, a load balancer, an orchestrator) to act on it. Compose's `healthcheck:` key in the bookshelf is the same mechanism, written in YAML.
 
----
-
 ## Where to go next
 
 This course stops here; these are the natural next topics, each a course of its own:
@@ -547,8 +551,6 @@ This course stops here; these are the natural next topics, each a course of its 
 - **Docker Compose** runs several services on one network where service names are host names; `healthcheck` (Actuator readiness, `pg_isready`), `depends_on: condition: service_healthy`, and a **named volume** keep the startup order right and the data safe across `down`/`up`. `down -v` deletes the volume.
 
 From `System.out.println("Hello")` in lesson 1 to a tested, configurable, observable REST service with a database, running in containers: that is the whole path of this course. Thanks for following it to the end.
-
----
 
 <!-- nav -->
 [← 45 — Getting ready for production (Actuator, executable jar, prod config)](45-getting-ready-for-production.md) · [📋 Roadmap](../ROADMAP.md) · The end 🎉
