@@ -240,7 +240,7 @@ An ordinary `main` hands control to `SpringApplication.run`. `@SpringBootApplica
 | `@EnableAutoConfiguration` | Switch on auto-configuration. |
 | `@ComponentScan` | Find annotated classes (such as `@RestController`) in this package and its sub-packages, and turn them into beans. |
 
-That last row is why the application class sits in the top package `com.example.bookshelf`: every class the app adds later lives in that package or below it, so the scan finds it. Lesson 34's toy container looked for its own `@Component`-like annotation in a similar way.
+That last row is why the application class sits in the top package `com.example.bookshelf`: every class the app adds later lives in that package or below it, so the scan finds it. Lesson 34's toy container also kept only classes with its own `@Component`, but it was handed the candidate classes in a list; Spring finds them by scanning packages.
 
 ```mermaid
 flowchart TB

@@ -492,7 +492,7 @@ framework: shut down
   [email] the shelf is full
 ```
 
-The same `ToyContainer`, fed broken setups (the classes are public static nested classes, lesson 21). A cycle of constructor dependencies can never be built, by a container or by hand, because each object must exist before the other. Spring's container fails on the same three problems; for its ordinary (singleton) beans it reports them while the application starts, not later on first use (lesson 37).
+The same `ToyContainer`, fed broken setups (the classes are public static nested classes, lesson 21). A cycle of constructor dependencies can never be built, by a container or by hand, because each object must exist before the other. Spring's container fails on the first three problems too (the fourth it resolves, see lesson 37); for its ordinary (singleton) beans it reports them while the application starts, not later on first use (lesson 37).
 
 ## Recap
 

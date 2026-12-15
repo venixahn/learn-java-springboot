@@ -28,7 +28,7 @@ bookshelf.seed-data=true
 ```
 
 - **Keys** are dotted names, lower-case, with dashes between words (`max-limit`). This *kebab-case* form is the canonical one.
-- **Boot's own keys** start with a known prefix: `server.*` (port...), `spring.*` (application, profiles, later `spring.datasource.*` in lesson 42), `logging.*`. The reference documentation lists them all under "Common Application Properties".
+- **Boot's own keys** start with a known prefix: `server.*` (port...), `spring.*` (application, profiles, later `spring.jpa.*` in lesson 42 and `spring.datasource.*` in lesson 46), `logging.*`. The reference documentation lists them all under "Common Application Properties".
 - **Our own keys** get a prefix of their own, here `bookshelf.*`, so they can't clash with Boot's.
 - **Values are text.** Spring converts them to whatever type the code asks for: `20` to `int`, `true` to `boolean`, `1500ms` to a `Duration`, `a,b,c` to a `List`.
 

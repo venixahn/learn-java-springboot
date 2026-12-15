@@ -96,7 +96,7 @@ public interface BookRepository {
 }
 ```
 
-The method names aren't random. `findAll`, `findById`, `save`, `existsById`, `deleteById` and `count` are the names Spring Data uses, and `findByAuthorContainingIgnoreCase` is a name Spring Data can turn into a query by itself. Lesson 42 will make `BookRepository` extend Spring Data's `JpaRepository` and delete the in-memory class; the service keeps calling the same methods.
+The method names aren't random. `findAll`, `findById`, `save`, `existsById`, `deleteById` and `count` are the names Spring Data uses, and `findByAuthorContainingIgnoreCase` is a name Spring Data can turn into a query by itself. Lesson 42 will make `BookRepository` extend Spring Data's `JpaRepository` and delete the in-memory class; the service keeps calling almost the same methods (only the list queries gain a sort order).
 
 [`InMemoryBookRepository`](../../code/part-3-spring-boot/40-layered-architecture-and-dtos/bookshelf/src/main/java/com/example/bookshelf/repository/InMemoryBookRepository.java) is the map from lesson 37's `BookCatalog`, and nothing else:
 
@@ -437,7 +437,7 @@ java.lang.IllegalArgumentException: year 2999 is in the future
 ...
 ```
 
-Calls go down and results come back up, never sideways. The "no future books" rule throws a plain `IllegalArgumentException` from the service, which knows nothing about HTTP. Nothing maps that exception to a status yet, so the client gets a 500; lesson 43 turns it into a proper 400.
+Calls go down and results come back up, never sideways. The "no future books" rule throws a plain `IllegalArgumentException` from the service, which knows nothing about HTTP. Nothing maps that exception to a status yet, so the client gets a 500; lesson 43 shows how to turn such a rule into a proper 400.
 
 ### 2. What DTOs protect: [`ex2-what-dtos-protect/`](../../code/part-3-spring-boot/40-layered-architecture-and-dtos/ex2-what-dtos-protect/)
 
@@ -534,7 +534,7 @@ Without a DTO, an internal refactoring would have changed `"author"` from a stri
 
 - A **layered architecture** gives each job one home: the **web layer** (`@RestController`, DTOs) translates HTTP, the **service layer** (`@Service`) holds the rules, and the **repository layer** (`@Repository`) stores and finds domain objects.
 - **Dependencies point one way**: web → service → repository, and all of them → domain. An upward dependency creates a cycle that Spring refuses to start with.
-- The service depends on the **`BookRepository` interface**, not on `InMemoryBookRepository`. Its Spring Data-style method names prepare lesson 42, where JPA replaces the in-memory class and the service keeps calling the same repository methods.
+- The service depends on the **`BookRepository` interface**, not on `InMemoryBookRepository`. Its Spring Data-style method names prepare lesson 42, where JPA replaces the in-memory class and the service keeps calling (almost) the same repository methods.
 - The service speaks **domain objects** and knows nothing of `ResponseEntity`, JSON or DTOs; "not found" comes back as an empty `Optional` or `false`, and the controller turns it into a 404.
 - **DTOs** (`BookRequest`, `BookResponse`) are records that define the API's JSON. They block over-posting (no `id` in the request; Jackson 3 ignores unknown properties by default), hide internal fields, and keep the JSON stable when the domain changes.
 - The **controller does the mapping** (`BookResponse.from(book)`), so the service has no imports from the web package.

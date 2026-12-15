@@ -404,7 +404,7 @@ Reading it:
 
 - **Three Spring contexts** were started, one per Spring test class. The first took 6.2 seconds (it also paid for loading Hibernate and Tomcat classes into the JVM); the slices took under a second each. **`BookServiceTest`** started none: 4 tests in 0.31 seconds.
 - The port (36401) is different in every run. The `[notify]` lines come from the real `ConsoleNotifier`: in the end-to-end test nothing is mocked. The web slice has no `Tomcat started` line.
-- `mvn package` runs the same tests before building the jar, and stops if one fails (lesson 27's lifecycle).
+- `mvn package` runs the same tests before building the jar, and stops if one fails (lesson 28's lifecycle).
 
 ---
 

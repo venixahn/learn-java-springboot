@@ -491,7 +491,7 @@ $ mvn test
 [INFO] BUILD SUCCESS
 ```
 
-Because a controller takes a `Request` record and returns a `Result` record, the tests just call `controller.get(new Request("GET", "/books/2", Map.of("id", "2"), null, null))` and check the status and the model object, with no port, no `curl` and no response text to pick apart. `RouterTest` checks the table with dummy lambdas. Lesson 44 does the same kind of controller testing in Spring.
+Because a controller takes a `Request` record and returns a `Result` record, the tests just call `controller.get(new Request("GET", "/books/2", Map.of("id", "2"), null, null))` and check the status and the model object, with no port, no `curl` and no response text to pick apart. `RouterTest` checks the table with dummy lambdas. Lesson 44 tests Spring controllers without a port too, through `MockMvcTester`.
 
 ### 5. One place for everything: [`ex5-one-place-for-everything/`](../../code/part-3-spring-boot/35-the-mvc-pattern/ex5-one-place-for-everything/)
 

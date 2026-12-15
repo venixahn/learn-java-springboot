@@ -20,7 +20,7 @@ That `ApplicationContext` **is** a DI container, built on the same idea. Every n
 | the `singletons` map: one instance per class | **singleton scope**, the default |
 | `create()`: the only public constructor, `getBean` for each parameter | **constructor injection**, resolved the same way, dependencies first |
 | two matching classes: `IllegalStateException` | an error too (`NoUniqueBeanDefinitionException`), unless `@Primary` or `@Qualifier` decides |
-| `inCreation` set: "dependency cycle" | "Requested bean is currently in creation" |
+| `inCreation` list: "dependency cycle" | "Requested bean is currently in creation" |
 | a JDK class can't carry our annotation | `@Configuration` classes with `@Bean` methods |
 | created, and that's it | lifecycle callbacks: `@PostConstruct`, `@PreDestroy` |
 | created lazily, on the first `getBean` | all singletons created **at startup** |
@@ -57,7 +57,7 @@ ShelfRepository both   = context.getBean("shelfRepository", ShelfRepository.clas
 
 All three calls return the same object ([exercise 1](../../code/part-3-spring-boot/37-the-spring-container-and-beans/ex1-beans-and-the-context/)). Every bean has a **name**. For a scanned class it is the class name with a lower-case first letter (`ShelfRepository` becomes `shelfRepository`; a name starting with two capitals, such as `URLParser`, stays as it is), unless the annotation gives one: `@Component("formatter")`.
 
-Calling `getBean` by hand is rare in real code, just as lesson 34's `BookshelfApp` called it only once. Usually beans receive each other through their constructors, and nobody asks the container directly.
+Calling `getBean` by hand is rare in real code, just as lesson 34's `BookshelfApp` needed it only to get the `BookService` (its other two calls just checked the singletons). Usually beans receive each other through their constructors, and nobody asks the container directly.
 
 Before creating anything, the container collects **bean definitions**: recipes saying which class to create, with which scope, from which `@Bean` method, and so on. Only then does it create the objects, in dependency order. Beans come from three sources:
 
@@ -264,7 +264,7 @@ public Book add(String title, String author, int year) {
 }
 ```
 
-`findAll`, `findById` and `count` complete it. Lesson 38 puts a REST API in front of exactly these methods. The controller receives the catalog the same way any bean does:
+`findAll`, `findById` and `count` complete it. Lesson 38 puts a REST API in front of these methods (adding `update` and `delete`). The controller receives the catalog the same way any bean does:
 
 ```java
 @RestController
@@ -460,7 +460,7 @@ Each class counts its instances. Cart #1 was made at startup, while the singleto
 
 ### 6. When the container can't wire: [`ex6-startup-failures/`](../../code/part-3-spring-boot/37-the-spring-container-and-beans/ex6-startup-failures/)
 
-The same three mistakes as lesson 34's exercise 5, each in its own sub-package with a setup class (`@Configuration @ComponentScan`) that scans only that package. For each one Boot logs a WARN line with the full exception and then a failure report. The first case in full, with the long jar paths replaced by `...`:
+The first three mistakes of lesson 34's exercise 5 (missing, ambiguous, cycle), each in its own sub-package with a setup class (`@Configuration @ComponentScan`) that scans only that package. For each one Boot logs a WARN line with the full exception and then a failure report. The first case in full, with the long jar paths replaced by `...`:
 
 ```text
 1) missing

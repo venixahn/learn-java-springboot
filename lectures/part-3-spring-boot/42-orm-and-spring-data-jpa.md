@@ -469,7 +469,7 @@ books stored afterwards: []
 com.example.tx.ShelfService$$SpringCGLIB$$0
 ```
 
-Cases 1 and 2 repeat lesson 41's exercise 4: without a transaction the first book stays; with `@Transactional` it's rolled back. Hibernate caught the `null` author itself (there's no second `INSERT`), and Spring translated the error into a `DataIntegrityViolationException`. Cases 3 and 4 show the default rule: a checked exception commits unless `rollbackFor` says otherwise.
+Cases 1 and 2 repeat the idea of lesson 41's exercise 4 (there a loan row, here a book): without a transaction the first book stays; with `@Transactional` it's rolled back. Hibernate caught the `null` author itself (there's no second `INSERT`), and Spring translated the error into a `DataIntegrityViolationException`. Cases 3 and 4 show the default rule: a checked exception commits unless `rollbackFor` says otherwise.
 
 ### 4. The persistence context: [`ex4-persistence-context/`](../../code/part-3-spring-boot/42-orm-and-spring-data-jpa/ex4-persistence-context/)
 
@@ -550,7 +550,7 @@ The foreign key and the `JOIN` are the ones lesson 41 wrote by hand. Only `Book`
 - `@Transactional` replaces `setAutoCommit(false)`/`commit()`/`rollback()` through a proxy. It rolls back on unchecked exceptions only, unless `rollbackFor` says otherwise, and only for calls from outside the bean.
 - Inside a transaction, loaded entities are managed: one object per row, and changes are written at commit (dirty checking), with no `save()` needed.
 - `@ManyToOne` / `@OneToMany(mappedBy = ...)` map foreign keys. Lazy collections can cause N+1 queries; `join fetch` loads them in one query.
-- The bookshelf's API is unchanged; only the repository layer, the `Book` class and a few service lines changed, as lesson 40's layering promised.
+- The bookshelf's API is unchanged apart from the new search endpoint; only the repository layer, the `Book` class and a few service lines changed, as lesson 40's layering promised.
 
 ---
 

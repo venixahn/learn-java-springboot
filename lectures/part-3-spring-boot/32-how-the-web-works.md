@@ -513,7 +513,7 @@ raw query     q=Head+First+%26+Patterns
 decoded query q=Head+First+&+Patterns
 ```
 
-Splitting the path on `/` is how a server finds the `2` in `/books/2` (lesson 33 does exactly this). The last line is a trap: `URI.getQuery()` decodes `%26` to `&` but leaves `+` alone, which makes the decoded query ambiguous; `URLDecoder` (which turns `+` into a space) applied to each raw value is the correct way.
+Taking the path apart is how a server finds the `2` in `/books/2` (lesson 33 cuts off the `/books/` prefix and parses the rest). The last line is a trap: `URI.getQuery()` decodes `%26` to `&` but leaves `+` alone, which makes the decoded query ambiguous; `URLDecoder` (which turns `+` into a space) applied to each raw value is the correct way.
 
 ### 6. The `/books` API as a table: [`Ex6BooksApi.java`](../../code/part-3-spring-boot/32-how-the-web-works/Ex6BooksApi.java)
 
@@ -536,7 +536,7 @@ Requests:
   GET    /authors    => 404 Not Found
 ```
 
-The matcher first looks for any endpoint whose path pattern fits, then for one whose method fits: a known path with the wrong method is `405`, an unknown path (including a non-numeric id) is `404`. This is the routing logic lesson 33 writes inside a real server.
+The matcher first looks for any endpoint whose path pattern fits, then for one whose method fits: a known path with the wrong method is `405`, an unknown path (including a non-numeric id) is `404`. Lesson 33 writes this routing logic inside a real server, with one difference: there `/books/abc` matches the `/books/{id}` shape and the bad id is answered with `400`.
 
 ---
 
