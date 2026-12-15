@@ -1,7 +1,7 @@
 # 31 — Gradle at a glance (vs Maven)
 
 <!-- nav -->
-[← 30 — Logging (SLF4J & Logback)](30-logging-with-slf4j-and-logback.md) · [📋 Roadmap](../ROADMAP.md) · 32 — What Spring & Spring Boot are (Spring Initializr) (coming soon) →
+[← 30 — Logging (SLF4J & Logback)](30-logging-with-slf4j-and-logback.md) · [📋 Roadmap](../ROADMAP.md) · [32 — How the web works (HTTP, REST, JSON, `curl`) →](../part-3-spring-boot/32-how-the-web-works.md)
 <!-- /nav -->
 
 > **Goal:** Read and run a small Gradle build, map every part of it to the `pom.xml` you already know, and see what Gradle does differently: a task graph instead of a fixed lifecycle, up-to-date checks, a build cache and a background daemon.
@@ -565,5 +565,5 @@ The build file is named `build.gradle`, so Gradle reads it as Groovy: `id 'appli
 ---
 
 <!-- nav -->
-[← 30 — Logging (SLF4J & Logback)](30-logging-with-slf4j-and-logback.md) · [📋 Roadmap](../ROADMAP.md) · 32 — What Spring & Spring Boot are (Spring Initializr) (coming soon) →
+[← 30 — Logging (SLF4J & Logback)](30-logging-with-slf4j-and-logback.md) · [📋 Roadmap](../ROADMAP.md) · [32 — How the web works (HTTP, REST, JSON, `curl`) →](../part-3-spring-boot/32-how-the-web-works.md)
 <!-- /nav -->

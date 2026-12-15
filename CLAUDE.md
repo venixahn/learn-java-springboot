@@ -26,7 +26,7 @@ From lesson 27 on, code is built with Maven (or Gradle in lesson 31) instead of 
 ### Spring Boot lessons (32–46)
 
 - **Concept first, then Spring.** Lessons 33–35 and 41 build the idea by hand in plain Java (Maven projects with no dependencies, or only the JDBC driver). The matching Spring lessons (37 ↔ 34, 38 ↔ 35, 42 ↔ 41) point back to that code.
-- **One growing app.** Lessons 36–46 grow one REST API, `bookshelf/` (package `com.example.bookshelf`, Spring Boot parent pinned in lesson 36). Each lesson folder holds a **complete, runnable copy** of the app as it stands after that lesson, copied from the previous lesson's copy and then changed. Exercises stay small separate projects.
+- **One growing app.** Lessons 36–46 (except the plain-JDBC lesson 41) grow one REST API, `bookshelf/` (package `com.example.bookshelf`, Spring Boot parent pinned in lesson 36). Each lesson folder holds a **complete, runnable copy** of the app as it stands after that lesson, copied from the previous lesson's copy and then changed. Exercises stay small separate projects.
 - **Servers in captured output.** Start the app, capture the startup log (trimmed with `...`), call it with `curl -s` (add `-i` when status/headers matter), and stop it. Use port 8080 unless a lesson is about changing the port. Show the `curl` command together with its real response.
 - **Docker (lesson 46 only).** Capture real `docker` output. Afterwards remove the containers, images, volumes and networks the lesson created.
 

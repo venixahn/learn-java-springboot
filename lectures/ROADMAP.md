@@ -43,7 +43,7 @@ Byte-sized lessons: notes live here in `lectures/part-…/NN-topic.md`, and the 
 
 Each idea is built by hand in plain Java first, then you see how Spring does it for you.
 
-- [ ] 32 — How the web works (HTTP, REST, JSON, `curl`)
+- [x] [32 — How the web works (HTTP, REST, JSON, `curl`)](part-3-spring-boot/32-how-the-web-works.md)
 - [ ] 33 — A web server in plain Java (`HttpServer`)
 - [ ] 34 — Inversion of Control & dependency injection (by hand)
 - [ ] 35 — The MVC pattern (by hand)
