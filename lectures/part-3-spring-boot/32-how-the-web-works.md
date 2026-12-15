@@ -1,7 +1,7 @@
 # 32 — How the web works (HTTP, REST, JSON, `curl`)
 
 <!-- nav -->
-[← 31 — Gradle at a glance (vs Maven)](../part-2-ecosystem/31-gradle-at-a-glance.md) · [📋 Roadmap](../ROADMAP.md) · 33 — A web server in plain Java (`HttpServer`) (coming soon) →
+[← 31 — Gradle at a glance (vs Maven)](../part-2-ecosystem/31-gradle-at-a-glance.md) · [📋 Roadmap](../ROADMAP.md) · [33 — A web server in plain Java (`HttpServer`) →](33-a-web-server-in-plain-java.md)
 <!-- /nav -->
 
 > **Goal:** Understand what actually travels between a client and a server (HTTP requests and responses, methods, status codes, headers, JSON), talk to a real server with `curl` and Java's `HttpClient`, and design the `/books` REST API that the rest of Part 3 builds.
@@ -556,5 +556,5 @@ The matcher first looks for any endpoint whose path pattern fits, then for one w
 ---
 
 <!-- nav -->
-[← 31 — Gradle at a glance (vs Maven)](../part-2-ecosystem/31-gradle-at-a-glance.md) · [📋 Roadmap](../ROADMAP.md) · 33 — A web server in plain Java (`HttpServer`) (coming soon) →
+[← 31 — Gradle at a glance (vs Maven)](../part-2-ecosystem/31-gradle-at-a-glance.md) · [📋 Roadmap](../ROADMAP.md) · [33 — A web server in plain Java (`HttpServer`) →](33-a-web-server-in-plain-java.md)
 <!-- /nav -->
