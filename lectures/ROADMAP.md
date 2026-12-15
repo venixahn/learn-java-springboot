@@ -41,12 +41,20 @@ Byte-sized lessons: notes live here in `lectures/part-…/NN-topic.md`, and the 
 
 ## Part 3 — Spring Boot
 
-- [ ] 32 — What Spring & Spring Boot are (Spring Initializr)
-- [ ] 33 — Inversion of Control, dependency injection & beans
-- [ ] 34 — Your first REST controller
-- [ ] 35 — Configuration (`application.properties`, profiles)
-- [ ] 36 — Layered architecture (controller → service → repository)
-- [ ] 37 — Spring Data JPA & databases
-- [ ] 38 — Validation & error handling
-- [ ] 39 — Testing Spring Boot apps
-- [ ] 40 — Next steps (security, Actuator, Docker)
+Each idea is built by hand in plain Java first, then you see how Spring does it for you.
+
+- [ ] 32 — How the web works (HTTP, REST, JSON, `curl`)
+- [ ] 33 — A web server in plain Java (`HttpServer`)
+- [ ] 34 — Inversion of Control & dependency injection (by hand)
+- [ ] 35 — The MVC pattern (by hand)
+- [ ] 36 — What Spring & Spring Boot are (Spring Initializr, starters, auto-configuration)
+- [ ] 37 — The Spring container: beans & dependency injection
+- [ ] 38 — Spring MVC & REST controllers
+- [ ] 39 — Configuration & profiles
+- [ ] 40 — Layered architecture & DTOs
+- [ ] 41 — Databases: SQL & JDBC
+- [ ] 42 — ORM & Spring Data JPA
+- [ ] 43 — Validation & error handling
+- [ ] 44 — Testing Spring Boot apps
+- [ ] 45 — Getting ready for production (Actuator, executable jar, prod config)
+- [ ] 46 — Deploying with Docker (Dockerfile, Compose & PostgreSQL)

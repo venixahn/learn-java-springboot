@@ -14,7 +14,7 @@
 |---|---|---|
 | **1. [Core Java](lectures/part-1-core-java/)** | types, OOP, collections, generics, lambdas, streams, annotations, reflection, I/O, concurrency | ✅ 24 / 24 |
 | **2. [Ecosystem](lectures/part-2-ecosystem/)** | JVM, jar, Maven, JUnit, logging, Gradle | ✅ 7 / 7 |
-| **3. [Spring Boot](lectures/part-3-spring-boot/)** | DI, REST, config, JPA, validation, testing | ⏳ 0 / 9 |
+| **3. [Spring Boot](lectures/part-3-spring-boot/)** | HTTP, IoC/DI, MVC, REST, config, JDBC & JPA, validation, testing, Docker | ⏳ 0 / 15 |
 
 👉 **Full lesson list: [ROADMAP](lectures/ROADMAP.md)**
 
@@ -37,7 +37,7 @@ Lessons 18 and later use packages. Each of those lessons shows its exact command
 ```
 lectures/   📖 notes  →  part-1-core-java/     01–24   NN-topic.md
                          part-2-ecosystem/     25–31
-                         part-3-spring-boot/   32–40
+                         part-3-spring-boot/   32–46
 code/       ☕ code   →  the same part folders, NN-topic/ per lesson
 ```
 

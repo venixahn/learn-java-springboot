@@ -4,7 +4,7 @@ This repo is a beginner's path through core Java, the Java ecosystem, and Spring
 
 ## Layout: notes and code are kept separate
 
-- `lectures/<part>/NN-topic.md` holds markdown notes only, in one folder per part: `part-1-core-java/` (01–24), `part-2-ecosystem/` (25–31), `part-3-spring-boot/` (32–40). Link to code with relative links like ``[`Ex1Foo.java`](../../code/<part>/NN-topic/Ex1Foo.java)``. Links to lessons in the same part are just `NN-topic.md`; to another part, `../part-…/NN-topic.md`; the roadmap is `../ROADMAP.md`. In `ROADMAP.md`, lesson links include the part folder.
+- `lectures/<part>/NN-topic.md` holds markdown notes only, in one folder per part: `part-1-core-java/` (01–24), `part-2-ecosystem/` (25–31), `part-3-spring-boot/` (32–46). Link to code with relative links like ``[`Ex1Foo.java`](../../code/<part>/NN-topic/Ex1Foo.java)``. Links to lessons in the same part are just `NN-topic.md`; to another part, `../part-…/NN-topic.md`; the roadmap is `../ROADMAP.md`. In `ROADMAP.md`, lesson links include the part folder.
 - `code/<part>/NN-topic/` holds runnable code only, in the same part folders as the notes:
   - one or more full example programs,
   - plus exercises named `Ex1<Name>.java` … `ExN<Name>.java` (usually 5–7).
@@ -22,6 +22,13 @@ From lesson 27 on, code is built with Maven (or Gradle in lesson 31) instead of 
 - Run from inside the project folder (`mvn -q package`, `mvn test`, `java -jar target/....jar`). The notes show the exact commands.
 - Captured Maven output is real but may be trimmed to the relevant lines; mark trims with `...` and say so once.
 - `target/`, `build/` and `.gradle/` are git-ignored; delete them after running. Commit the Gradle wrapper (`gradlew`, `gradle/wrapper/`) so no Gradle install is needed.
+
+### Spring Boot lessons (32–46)
+
+- **Concept first, then Spring.** Lessons 33–35 and 41 build the idea by hand in plain Java (Maven projects with no dependencies, or only the JDBC driver). The matching Spring lessons (37 ↔ 34, 38 ↔ 35, 42 ↔ 41) point back to that code.
+- **One growing app.** Lessons 36–46 grow one REST API, `bookshelf/` (package `com.example.bookshelf`, Spring Boot parent pinned in lesson 36). Each lesson folder holds a **complete, runnable copy** of the app as it stands after that lesson, copied from the previous lesson's copy and then changed. Exercises stay small separate projects.
+- **Servers in captured output.** Start the app, capture the startup log (trimmed with `...`), call it with `curl -s` (add `-i` when status/headers matter), and stop it. Use port 8080 unless a lesson is about changing the port. Show the `curl` command together with its real response.
+- **Docker (lesson 46 only).** Capture real `docker` output. Afterwards remove the containers, images, volumes and networks the lesson created.
 
 ## Lesson notes format
 
