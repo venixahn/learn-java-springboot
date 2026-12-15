@@ -1,7 +1,7 @@
 # 38 — Spring MVC: REST controllers
 
 <!-- nav -->
-[← 37 — The Spring container: beans & dependency injection](37-the-spring-container-and-beans.md) · [📋 Roadmap](../ROADMAP.md) · 39 — Configuration & profiles (coming soon) →
+[← 37 — The Spring container: beans & dependency injection](37-the-spring-container-and-beans.md) · [📋 Roadmap](../ROADMAP.md) · [39 — Configuration & profiles →](39-configuration-and-profiles.md)
 <!-- /nav -->
 
 > **Goal:** Build the full `/books` REST API with Spring MVC: see the `DispatcherServlet` play the front controller from lesson 35, map requests with `@GetMapping` and friends, take input with `@PathVariable`, `@RequestParam` and `@RequestBody`, let Jackson handle the JSON, and choose status codes and headers with `ResponseEntity`.
@@ -558,5 +558,5 @@ Neither the 404's reason (`no title at index 7`) nor the 500's message reaches t
 ---
 
 <!-- nav -->
-[← 37 — The Spring container: beans & dependency injection](37-the-spring-container-and-beans.md) · [📋 Roadmap](../ROADMAP.md) · 39 — Configuration & profiles (coming soon) →
+[← 37 — The Spring container: beans & dependency injection](37-the-spring-container-and-beans.md) · [📋 Roadmap](../ROADMAP.md) · [39 — Configuration & profiles →](39-configuration-and-profiles.md)
 <!-- /nav -->

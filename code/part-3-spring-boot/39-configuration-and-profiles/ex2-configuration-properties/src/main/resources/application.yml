@@ -1,0 +1,21 @@
+# The same kind of settings as a .properties file, written as YAML:
+# nesting by indentation instead of repeating the prefix.
+spring:
+  application:
+    name: ex2-configuration-properties
+  main:
+    banner-mode: "off"        # quoted: in YAML a bare off means the boolean false
+    log-startup-info: false
+
+library:
+  name: City Library
+  open-days: [MONDAY, WEDNESDAY, FRIDAY]
+  loan-period: 21d
+  max-upload: 5MB
+  contact:
+    email: desk@library.example
+    phone: "+1 555 0100"
+  fees:
+    late-per-day: 0.25
+    lost-book: 30
+  # max-loans is not set: the @DefaultValue (5) is used
