@@ -48,7 +48,7 @@ Each idea is built by hand in plain Java first, then you see how Spring does it 
 - [x] [34 — Inversion of Control & dependency injection (by hand)](part-3-spring-boot/34-ioc-and-dependency-injection.md)
 - [x] [35 — The MVC pattern (by hand)](part-3-spring-boot/35-the-mvc-pattern.md)
 - [x] [36 — What Spring & Spring Boot are (Spring Initializr, starters, auto-configuration)](part-3-spring-boot/36-what-spring-boot-is.md)
-- [ ] 37 — The Spring container: beans & dependency injection
+- [x] [37 — The Spring container: beans & dependency injection](part-3-spring-boot/37-the-spring-container-and-beans.md)
 - [ ] 38 — Spring MVC & REST controllers
 - [ ] 39 — Configuration & profiles
 - [ ] 40 — Layered architecture & DTOs

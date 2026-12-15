@@ -1,7 +1,7 @@
 # 36 — What Spring & Spring Boot are
 
 <!-- nav -->
-[← 35 — The MVC pattern (by hand)](35-the-mvc-pattern.md) · [📋 Roadmap](../ROADMAP.md) · 37 — The Spring container: beans & dependency injection (coming soon) →
+[← 35 — The MVC pattern (by hand)](35-the-mvc-pattern.md) · [📋 Roadmap](../ROADMAP.md) · [37 — The Spring container: beans & dependency injection →](37-the-spring-container-and-beans.md)
 <!-- /nav -->
 
 > **Goal:** Know what the Spring Framework, its container and its ecosystem are, what Spring Boot adds on top (starters, auto-configuration, an embedded server, sensible defaults, an executable jar), and create the `bookshelf` app with the real Spring Initializr.
@@ -556,5 +556,5 @@ The pom has no Boot parent, only `org.springframework:spring-context:7.1.0`, wit
 ---
 
 <!-- nav -->
-[← 35 — The MVC pattern (by hand)](35-the-mvc-pattern.md) · [📋 Roadmap](../ROADMAP.md) · 37 — The Spring container: beans & dependency injection (coming soon) →
+[← 35 — The MVC pattern (by hand)](35-the-mvc-pattern.md) · [📋 Roadmap](../ROADMAP.md) · [37 — The Spring container: beans & dependency injection →](37-the-spring-container-and-beans.md)
 <!-- /nav -->
