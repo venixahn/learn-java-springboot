@@ -1,7 +1,7 @@
 # 44 — Testing Spring Boot Apps
 
 <!-- nav -->
-[← 43 — Validation & error handling](43-validation-and-error-handling.md) · [📋 Roadmap](../ROADMAP.md) · 45 — Getting ready for production (Actuator, executable jar, prod config) (coming soon) →
+[← 43 — Validation & error handling](43-validation-and-error-handling.md) · [📋 Roadmap](../ROADMAP.md) · [45 — Getting ready for production (Actuator, executable jar, prod config) →](45-getting-ready-for-production.md)
 <!-- /nav -->
 
 > **Goal:** Give the bookshelf a real test suite, and know which kind of test to write: a plain unit test with Mockito for the service, a `@WebMvcTest` slice for the controller, a `@DataJpaTest` slice for the repository, and one `@SpringBootTest` that starts the whole app on a random port and calls it over real HTTP.
@@ -553,5 +553,5 @@ The second class got the same context (same identity hash) and the same server o
 ---
 
 <!-- nav -->
-[← 43 — Validation & error handling](43-validation-and-error-handling.md) · [📋 Roadmap](../ROADMAP.md) · 45 — Getting ready for production (Actuator, executable jar, prod config) (coming soon) →
+[← 43 — Validation & error handling](43-validation-and-error-handling.md) · [📋 Roadmap](../ROADMAP.md) · [45 — Getting ready for production (Actuator, executable jar, prod config) →](45-getting-ready-for-production.md)
 <!-- /nav -->
