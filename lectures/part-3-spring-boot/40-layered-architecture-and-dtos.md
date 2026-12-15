@@ -1,7 +1,7 @@
 # 40 — Layered architecture and DTOs
 
 <!-- nav -->
-[← 39 — Configuration & profiles](39-configuration-and-profiles.md) · [📋 Roadmap](../ROADMAP.md) · 41 — Databases: SQL & JDBC (coming soon) →
+[← 39 — Configuration & profiles](39-configuration-and-profiles.md) · [📋 Roadmap](../ROADMAP.md) · [41 — Databases: SQL & JDBC →](41-sql-and-jdbc.md)
 <!-- /nav -->
 
 > **Goal:** Split the bookshelf into a web layer, a service layer and a repository layer that depend on each other in one direction only, and put request and response DTOs between the HTTP world and the domain objects.
@@ -543,5 +543,5 @@ Without a DTO, an internal refactoring would have changed `"author"` from a stri
 ---
 
 <!-- nav -->
-[← 39 — Configuration & profiles](39-configuration-and-profiles.md) · [📋 Roadmap](../ROADMAP.md) · 41 — Databases: SQL & JDBC (coming soon) →
+[← 39 — Configuration & profiles](39-configuration-and-profiles.md) · [📋 Roadmap](../ROADMAP.md) · [41 — Databases: SQL & JDBC →](41-sql-and-jdbc.md)
 <!-- /nav -->

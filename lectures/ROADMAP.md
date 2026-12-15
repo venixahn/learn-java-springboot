@@ -52,7 +52,7 @@ Each idea is built by hand in plain Java first, then you see how Spring does it 
 - [x] [38 — Spring MVC & REST controllers](part-3-spring-boot/38-spring-mvc-and-rest-controllers.md)
 - [x] [39 — Configuration & profiles](part-3-spring-boot/39-configuration-and-profiles.md)
 - [x] [40 — Layered architecture & DTOs](part-3-spring-boot/40-layered-architecture-and-dtos.md)
-- [ ] 41 — Databases: SQL & JDBC
+- [x] [41 — Databases: SQL & JDBC](part-3-spring-boot/41-sql-and-jdbc.md)
 - [ ] 42 — ORM & Spring Data JPA
 - [ ] 43 — Validation & error handling
 - [ ] 44 — Testing Spring Boot apps
