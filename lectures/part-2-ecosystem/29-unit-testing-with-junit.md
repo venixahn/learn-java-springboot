@@ -383,7 +383,7 @@ but there were differences at these indexes:
   - element at index 1: expected "Emma" but was "Persuasion"
 ```
 
-Both styles are common; Spring Boot's test starter (lesson 39) brings in AssertJ alongside JUnit.
+Both styles are common; Spring Boot's test starter (lesson 44) brings in AssertJ alongside JUnit.
 
 ---
 
@@ -399,7 +399,7 @@ flowchart LR
 - **One behaviour per test.** `refusesOverdraft` tests one rule. When it fails, the name alone says what broke. Several assertions are fine if they describe the same behaviour.
 - **Names that state the behaviour**: `refusesOverdraft`, `canEmptyExactly`, not `test1` or `testWithdraw`. `@DisplayName` can turn them into sentences.
 - **Edge cases.** Bugs live at the boundaries: zero, negative, empty, `null`, exactly the limit and one past it, `Integer.MIN_VALUE`. Exercise 5 tests both ends of every grade band; the main example withdraws exactly the balance and one cent more.
-- **Independent, repeatable and fast.** No test relies on another having run, on the time of day, or on the network; hidden `static` state undoes the fresh instance per test. A test that needs a database or a web server is an integration test (lesson 39). For dependencies that are slow or awkward to create, **mocking** libraries such as Mockito make stand-in objects; they come with Spring testing in lesson 39.
+- **Independent, repeatable and fast.** No test relies on another having run, on the time of day, or on the network; hidden `static` state undoes the fresh instance per test. A test that needs a database or a web server is an integration test (lesson 44). For dependencies that are slow or awkward to create, **mocking** libraries such as Mockito make stand-in objects; they come with Spring testing in lesson 44.
 
 ---
 
@@ -561,7 +561,7 @@ Lists, strings, numbers and exceptions (`assertThatThrownBy(...).isInstanceOf(..
 - `@BeforeAll`/`@AfterAll` (static, once) and `@BeforeEach`/`@AfterEach` (around every test); every test method gets a new instance of the test class.
 - `@DisplayName` and `@Nested` turn a test class into a readable specification; `@Disabled` skips with a reason; `@Tag` enables `-Dgroups` / `-DexcludedGroups`.
 - `@ParameterizedTest` with `@ValueSource`, `@CsvSource` or `@MethodSource` runs one method for many inputs, each counted as its own test. AssertJ's `assertThat(actual)...` is a fluent alternative with detailed messages.
-- Good tests: Arrange-Act-Assert, one behaviour each, names that state the behaviour, edge cases at every boundary, independent and fast. Mocking (Mockito) comes with Spring testing in lesson 39.
+- Good tests: Arrange-Act-Assert, one behaviour each, names that state the behaviour, edge cases at every boundary, independent and fast. Mocking (Mockito) comes with Spring testing in lesson 44.
 
 ---
 

@@ -416,7 +416,7 @@ With `OFF` the console stays empty, while `logs/orders.log` still receives all 2
 
 ## Logging in Spring Boot
 
-Spring Boot (Part 3, from lesson 32) uses exactly this stack by default: SLF4J and Logback arrive with its starters, and classes declare their loggers the same way. Levels can then also be set in `application.properties` (lesson 35), for example `logging.level.com.example=DEBUG`.
+Spring Boot (Part 3, from lesson 36) uses exactly this stack by default: SLF4J and Logback arrive with its starters, and classes declare their loggers the same way. Levels can then also be set in `application.properties` (lesson 39), for example `logging.level.com.example=DEBUG`.
 
 ---
 
@@ -548,7 +548,7 @@ Each time `app.log` grew past 1 KB it was renamed with the date and an index, an
 - Pass the exception as the **last argument** to get its stack trace and causes.
 - `src/main/resources/logback.xml`: appenders (console, file, rolling file) with pattern encoders (`%d %thread %-5level %logger %msg %n`), `<logger>` levels per package, and the `<root>` level and appenders.
 - The **MDC** adds per-thread context, such as a request id, to every line via `%X{key}`.
-- Timestamps and thread names vary between runs. Spring Boot (lesson 32 on) uses SLF4J and Logback out of the box.
+- Timestamps and thread names vary between runs. Spring Boot (lesson 36 on) uses SLF4J and Logback out of the box.
 
 ---
 

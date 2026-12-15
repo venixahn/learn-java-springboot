@@ -170,7 +170,7 @@ Real projects avoid it, for three reasons:
 - **No namespace.** Every project's `Main` and `Utils` would collide.
 - **No structure** for access control: everything is in one package, so package-private hides nothing.
 
-The JLS itself describes unnamed packages as a convenience for small or temporary programs. Everything from here on, including Maven projects (lesson 27) and Spring Boot (lesson 32+), uses named packages.
+The JLS itself describes unnamed packages as a convenience for small or temporary programs. Everything from here on, including Maven projects (lesson 27) and Spring Boot (lesson 36+), uses named packages.
 
 ---
 
@@ -359,7 +359,7 @@ Making an override *more* visible (a `protected` method overridden as `public`) 
 | helpers used by a few classes of the same package | package-private |
 | hooks meant for subclasses | `protected`, sparingly |
 
-How to cut packages: **package-by-layer** groups classes by technical role (`controller`, `service`, `repository`), and **package-by-feature** groups them by business area (`cart`, `catalog`, `payment`). Package-by-feature lets package-private hide a whole feature's internals, while package-by-layer forces almost everything to be `public`. Spring Boot projects (lesson 32+) are always split into packages, and lesson 36 shows the layered style. Maven (lesson 27) puts the source tree under `src/main/java/` instead of `src/`, with the same `com/example/...` folders below it.
+How to cut packages: **package-by-layer** groups classes by technical role (`controller`, `service`, `repository`), and **package-by-feature** groups them by business area (`cart`, `catalog`, `payment`). Package-by-feature lets package-private hide a whole feature's internals, while package-by-layer forces almost everything to be `public`. Spring Boot projects (lesson 36+) are always split into packages, and lesson 40 shows the layered style. Maven (lesson 27) puts the source tree under `src/main/java/` instead of `src/`, with the same `com/example/...` folders below it.
 
 ### Beyond packages: modules
 

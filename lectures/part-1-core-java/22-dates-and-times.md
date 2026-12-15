@@ -319,7 +319,7 @@ static class Ex7Coupon {
 
 With `Clock.fixed(Instant.parse("2026-12-31T23:30:00Z"), ZoneId.of("Europe/Berlin"))`, `LocalDate.now(clock)` is `2027-01-01`, but the same clock in UTC gives `2026-12-31`. A coupon expiring `2027-01-01` is valid at that clock and invalid on `Clock.offset(fixed, Duration.ofDays(1))`.
 
-The clock's zone decides what "today" is: the same instant is already 2027 in Berlin but still 2026 in UTC. Production code passes `Clock.systemDefaultZone()` (or a configured zone); tests pass a fixed clock. Lesson 29 writes such tests with JUnit, and a Spring app can provide the `Clock` as a bean (lesson 33).
+The clock's zone decides what "today" is: the same instant is already 2027 in Berlin but still 2026 in UTC. Production code passes `Clock.systemDefaultZone()` (or a configured zone); tests pass a fixed clock. Lesson 29 writes such tests with JUnit, and a Spring app can provide the `Clock` as a bean (lesson 37).
 
 ```mermaid
 flowchart LR
@@ -341,7 +341,7 @@ Date legacy = Date.from(instant);     // new -> old; getTime() is 1772953200000
 Instant back = legacy.toInstant();    // old -> new; 2026-03-08T07:00:00Z, equals(instant) is true
 ```
 
-`Calendar` has `toInstant()` too, and `GregorianCalendar.from(zonedDateTime)` goes the other way. Convert at the boundary with the old library and use `java.time` everywhere else. (`java.sql.Date` and `java.sql.Timestamp` have similar bridges; JDBC 4.2 maps `LocalDate`, `LocalDateTime` and `OffsetDateTime` directly, and JPA, lesson 37, also handles `Instant`.)
+`Calendar` has `toInstant()` too, and `GregorianCalendar.from(zonedDateTime)` goes the other way. Convert at the boundary with the old library and use `java.time` everywhere else. (`java.sql.Date` and `java.sql.Timestamp` have similar bridges; JDBC 4.2 maps `LocalDate`, `LocalDateTime` and `OffsetDateTime` directly, and JPA, lesson 42, also handles `Instant`.)
 
 ---
 

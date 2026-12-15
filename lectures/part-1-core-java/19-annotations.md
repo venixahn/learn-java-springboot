@@ -396,7 +396,7 @@ flowchart TB
 
 - **The compiler** handles the `java.lang` annotations, as above.
 - **Annotation processors** are plug-ins that `javac` runs while compiling. They read annotations (often `SOURCE` or `CLASS` ones) and typically generate new source files: **MapStruct** generates object-to-object mapping code from a `@Mapper` interface, and **Lombok** generates getters, constructors and more from `@Getter` and friends. (Lombok goes beyond the standard processor API: it hooks into `javac`'s internals to change the class being compiled.) Build tools set processors up (lessons 27–28).
-- **Frameworks** scan your classes while the program runs and act on `RUNTIME` annotations. JUnit runs every method marked `@Test` (lesson 29). Spring creates and connects objects marked `@Component` and `@Autowired` (lesson 33), and sends web requests to methods marked `@GetMapping` (lesson 34). Spring also uses meta-annotations heavily: `@RestController` is itself annotated with `@Controller` and `@ResponseBody`.
+- **Frameworks** scan your classes while the program runs and act on `RUNTIME` annotations. JUnit runs every method marked `@Test` (lesson 29). Spring creates and connects objects marked `@Component` and `@Autowired` (lesson 37), and sends web requests to methods marked `@GetMapping` (lesson 38). Spring also uses meta-annotations heavily: `@RestController` is itself annotated with `@Controller` and `@ResponseBody`.
 
 Your code doesn't call these frameworks; they find your code by its annotations.
 
@@ -556,7 +556,7 @@ The subclass appears to carry the `@Inherited` annotation but not the other one,
 - `@Deprecated(since = ..., forRemoval = ...)` warns callers: `forRemoval` warnings show by default, plain deprecation needs `-Xlint:deprecation`. `@SuppressWarnings("name")` hides named warnings on the smallest scope; `@SafeVarargs` covers generic varargs.
 - `@interface` declares an annotation. Elements may have defaults; their types are limited to primitives, `String`, `Class`, enums, annotations and arrays of these; values must be constants, never `null`. An element named `value` can be set without its name when it is alone.
 - Meta-annotations: `@Retention` (`SOURCE`, `CLASS` by default, `RUNTIME`), `@Target`, `@Documented`, `@Inherited` (class annotations only) and `@Repeatable` (needs a container; read with `getAnnotationsByType`).
-- Only `RUNTIME` annotations are visible to running code through `isAnnotationPresent` and `getAnnotation`. That is why framework annotations such as JUnit's `@Test` (lesson 29) and Spring's `@Component`, `@Autowired` and `@GetMapping` (lessons 33–34) are `RUNTIME`. Reflection itself is lesson 20.
+- Only `RUNTIME` annotations are visible to running code through `isAnnotationPresent` and `getAnnotation`. That is why framework annotations such as JUnit's `@Test` (lesson 29) and Spring's `@Component`, `@Autowired` and `@GetMapping` (lessons 37–38) are `RUNTIME`. Reflection itself is lesson 20.
 
 ---
 

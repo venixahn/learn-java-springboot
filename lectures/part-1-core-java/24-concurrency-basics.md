@@ -13,7 +13,7 @@ Every program so far did one thing at a time, on one **thread**: a single path o
 - **Waiting.** Most real work waits: for a database, a file, another web service. While one task waits for an answer, another one can run. This is the common case in server code.
 - **Computing.** A machine has several CPU cores (this one reports 16). Splitting a big calculation over several threads can use more of them at once.
 
-A web server is the classic example. Fifty users send requests at the same moment; each request spends most of its time waiting for the database. Handling them one by one would make the fiftieth user wait for the other forty-nine. Spring Boot (lesson 32 onwards) handles each request on its own thread, so your controller code runs concurrently with itself, even if you never write the word `Thread`.
+A web server is the classic example. Fifty users send requests at the same moment; each request spends most of its time waiting for the database. Handling them one by one would make the fiftieth user wait for the other forty-nine. Spring Boot (lesson 36 onwards) handles each request on its own thread, so your controller code runs concurrently with itself, even if you never write the word `Thread`.
 
 ```mermaid
 flowchart LR
@@ -370,7 +370,7 @@ flowchart TB
     P --> R
 ```
 
-Don't pool virtual threads; create one per task. Spring Boot can serve every web request on a virtual thread with one configuration property, `spring.threads.virtual.enabled=true` (configuration is lesson 35). **Structured concurrency** (`StructuredTaskScope`), which treats a group of related subtasks as one unit, is still a **preview** API in JDK 25 and not covered here.
+Don't pool virtual threads; create one per task. Spring Boot can serve every web request on a virtual thread with one configuration property, `spring.threads.virtual.enabled=true` (configuration is lesson 39). **Structured concurrency** (`StructuredTaskScope`), which treats a group of related subtasks as one unit, is still a **preview** API in JDK 25 and not covered here.
 
 ---
 
