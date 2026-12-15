@@ -47,7 +47,7 @@ Each idea is built by hand in plain Java first, then you see how Spring does it 
 - [x] [33 — A web server in plain Java (`HttpServer`)](part-3-spring-boot/33-a-web-server-in-plain-java.md)
 - [x] [34 — Inversion of Control & dependency injection (by hand)](part-3-spring-boot/34-ioc-and-dependency-injection.md)
 - [x] [35 — The MVC pattern (by hand)](part-3-spring-boot/35-the-mvc-pattern.md)
-- [ ] 36 — What Spring & Spring Boot are (Spring Initializr, starters, auto-configuration)
+- [x] [36 — What Spring & Spring Boot are (Spring Initializr, starters, auto-configuration)](part-3-spring-boot/36-what-spring-boot-is.md)
 - [ ] 37 — The Spring container: beans & dependency injection
 - [ ] 38 — Spring MVC & REST controllers
 - [ ] 39 — Configuration & profiles

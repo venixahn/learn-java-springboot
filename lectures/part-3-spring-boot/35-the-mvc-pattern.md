@@ -1,7 +1,7 @@
 # 35 — The MVC pattern (by hand)
 
 <!-- nav -->
-[← 34 — Inversion of Control & dependency injection (by hand)](34-ioc-and-dependency-injection.md) · [📋 Roadmap](../ROADMAP.md) · 36 — What Spring & Spring Boot are (Spring Initializr, starters, auto-configuration) (coming soon) →
+[← 34 — Inversion of Control & dependency injection (by hand)](34-ioc-and-dependency-injection.md) · [📋 Roadmap](../ROADMAP.md) · [36 — What Spring & Spring Boot are (Spring Initializr, starters, auto-configuration) →](36-what-spring-boot-is.md)
 <!-- /nav -->
 
 > **Goal:** Split lesson 33's do-everything handler into Model, View and Controller, with one front controller that looks up a route table, so the same books can be served as JSON or as HTML. That's the shape Spring MVC uses.
@@ -550,5 +550,5 @@ A few lines in `FrontController` give every response an `X-Request-Id` header an
 ---
 
 <!-- nav -->
-[← 34 — Inversion of Control & dependency injection (by hand)](34-ioc-and-dependency-injection.md) · [📋 Roadmap](../ROADMAP.md) · 36 — What Spring & Spring Boot are (Spring Initializr, starters, auto-configuration) (coming soon) →
+[← 34 — Inversion of Control & dependency injection (by hand)](34-ioc-and-dependency-injection.md) · [📋 Roadmap](../ROADMAP.md) · [36 — What Spring & Spring Boot are (Spring Initializr, starters, auto-configuration) →](36-what-spring-boot-is.md)
 <!-- /nav -->
