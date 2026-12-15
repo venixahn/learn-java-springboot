@@ -1,7 +1,7 @@
 # 34 — Inversion of Control & dependency injection (by hand)
 
 <!-- nav -->
-[← 33 — A web server in plain Java (`HttpServer`)](33-a-web-server-in-plain-java.md) · [📋 Roadmap](../ROADMAP.md) · 35 — The MVC pattern (by hand) (coming soon) →
+[← 33 — A web server in plain Java (`HttpServer`)](33-a-web-server-in-plain-java.md) · [📋 Roadmap](../ROADMAP.md) · [35 — The MVC pattern (by hand) →](35-the-mvc-pattern.md)
 <!-- /nav -->
 
 > **Goal:** See why a class that builds its own collaborators with `new` is hard to change and to test, fix it with interfaces and constructor injection, and then build a tiny container that creates and wires the objects for you, the same job Spring's container does from lesson 37 on.
@@ -508,5 +508,5 @@ The same `ToyContainer`, fed broken setups (the classes are public static nested
 ---
 
 <!-- nav -->
-[← 33 — A web server in plain Java (`HttpServer`)](33-a-web-server-in-plain-java.md) · [📋 Roadmap](../ROADMAP.md) · 35 — The MVC pattern (by hand) (coming soon) →
+[← 33 — A web server in plain Java (`HttpServer`)](33-a-web-server-in-plain-java.md) · [📋 Roadmap](../ROADMAP.md) · [35 — The MVC pattern (by hand) →](35-the-mvc-pattern.md)
 <!-- /nav -->
