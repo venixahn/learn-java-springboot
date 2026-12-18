@@ -29,6 +29,28 @@ A dependency is named by the same three coordinates as your own project (GAV: `g
 
 `${gson.version}` refers to a property, so the version is written once, at the top, where it is easy to find and change.
 
+### Finding a library's coordinates
+
+Adding a library takes no special command. The GAV is looked up and the `<dependency>` block is written into the pom by hand:
+
+1. **Search Maven Central** at <https://central.sonatype.com>. Each library's page lists its versions and shows a ready-made `<dependency>` snippet (and the Gradle equivalent, lesson 31).
+2. **Paste the snippet** into `<dependencies>`. Moving the version into `<properties>`, as above, is optional.
+3. **Build.** The next `mvn compile` or `mvn package` sees the new entry and downloads whatever is missing (next section). IDEs do the same when they reload the pom.
+
+Readers who know Node.js will look for an equivalent of `npm install <package>`, a command that edits `package.json` and downloads in one step. Maven has none. The rest maps closely:
+
+| npm | Maven |
+|---|---|
+| `package.json` | `pom.xml` |
+| `npm install <package>` | write the `<dependency>` into the pom |
+| `npm install` (fetch everything listed) | nothing to run: every build downloads what is missing |
+| `node_modules/` in each project | `~/.m2/repository/`, shared by every project on the machine |
+| `devDependencies` | `<scope>test</scope>` (scopes, below) |
+| `npm ls` | `mvn dependency:tree` (below) |
+| `package-lock.json` | no lock file: the pom names exact versions, and conflicts are settled by a fixed rule (nearest wins, below) |
+
+The name `mvn install` is a trap: it does **not** fetch dependencies. It builds your own project and copies its jar into `~/.m2`, so that other projects on the same machine can depend on it (the `mvn install` section below).
+
 ### Where it comes from
 
 The first build that needs Gson downloads `gson-2.15.0.pom` and then `gson-2.15.0.jar` from **Maven Central** (the same `Downloading from central` lines [lesson 27](27-maven-basics-and-project-layout.md#where-the-plugins-come-from-m2repository) showed for plugins). The pom comes first: Maven has to read Gson's own dependencies before it knows what else to download. Both files are stored in `~/.m2/repository/com/google/code/gson/gson/2.15.0/`, and every later build, in every project on the machine, reuses them.
@@ -559,7 +581,7 @@ None of the three dependencies has a `<version>` tag; all versions come from `<d
 
 ## Recap
 
-- A dependency is a GAV in `<dependencies>`. Maven downloads its pom and jar from **Maven Central** into `~/.m2/repository/<group>/<artifact>/<version>/` once, and puts the jar on the classpath. `<properties>` keep versions in one place.
+- A dependency is a GAV in `<dependencies>`, copied from its page on Maven Central (central.sonatype.com). There is no `npm install`-style command, and none is needed: every build downloads whatever is missing. Maven downloads its pom and jar from **Maven Central** into `~/.m2/repository/<group>/<artifact>/<version>/` once, and puts the jar on the classpath. `<properties>` keep versions in one place.
 - Dependencies have dependencies: **transitive** ones arrive automatically. `mvn dependency:tree` shows the graph (`-Dverbose` shows what was omitted), and `dependency:analyze` flags imports you rely on without declaring.
 - Conflicts are settled by **nearest wins** (then first declared), not by the highest version. `<exclusions>` remove a transitive branch; `<dependencyManagement>` pins a version everywhere, transitive ones included.
 - Scopes: `compile` (everywhere), `provided` (compile but not run), `runtime` (run but not compile), `test` (tests only). Main code can't import test-scope classes: `package org.junit.jupiter.api does not exist`.
