@@ -87,6 +87,8 @@ flowchart LR
     CLS --> D["@DeleteMapping(#quot;/{id}#quot;)<br/>DELETE /books/{id}"]
 ```
 
+Together these cover **CRUD**: create, read, update and delete, the four basic operations on stored data. A REST API maps them to `POST`, `GET`, `PUT` and `DELETE`; lesson 41 meets the same four in SQL.
+
 As with lesson 35's router, a path that matches but a method that doesn't gives **405** with an `Allow` header, and a path that matches nothing gives **404**. No code needed for either.
 
 ---

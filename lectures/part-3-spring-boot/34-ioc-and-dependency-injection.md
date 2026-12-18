@@ -18,6 +18,8 @@ Lesson 33 kept its books in a map inside the server. Real applications split tha
 
 `BookService` cannot do its job alone: it **depends on** a repository and a notifier. Those are its **dependencies**. This whole lesson is about one question: *who creates those dependencies, and who decides which ones `BookService` gets?*
 
+The two names follow common conventions. A **service** holds the application's rules. A **repository** stores objects and finds them again, and hides where they actually live: a map here, a database in lessons 41 and 42. Lesson 40 turns both into layers.
+
 Every program here is a console program; no server is involved. The domain is the course's bookshelf: `Book(Long id, String title, String author, int year)`, seeded with "Effective Java", "Clean Code" and "Head First Design Patterns".
 
 ---
@@ -221,7 +223,7 @@ Without `RUNTIME`, `isAnnotationPresent` would return `false` and the container 
 
 ### The container
 
-[`ToyContainer`](../../code/part-3-spring-boot/34-ioc-and-dependency-injection/bookshelf-di/src/main/java/com/example/di/container/ToyContainer.java) is about 100 lines. It is given a list of candidate classes and keeps those marked `@Component`. Real containers find the classes themselves by scanning packages on the classpath; a list keeps the toy short. The heart is `getBean` (shown without its logging):
+[`ToyContainer`](../../code/part-3-spring-boot/34-ioc-and-dependency-injection/bookshelf-di/src/main/java/com/example/di/container/ToyContainer.java) is about 100 lines. It is given a list of candidate classes and keeps those marked `@Component`. Real containers find the classes themselves by scanning packages on the classpath; a list keeps the toy short. The objects a container creates and manages are called **beans**, hence the method name. The heart is `getBean` (shown without its logging):
 
 ```java
 public <T> T getBean(Class<T> type) {

@@ -38,6 +38,8 @@ flowchart TD
 
 `@Service` and `@Repository` are both `@Component`s (lesson 37): component scan finds them the same way. The different names mainly document the layer. (`@Repository` also marks the class for Spring's translation of database exceptions into its own `DataAccessException` types; a map throws none.)
 
+The **domain objects** are the ones that model what the application is about: here, `Book`. They carry the data the rules work on and depend on no other layer, so they can pass between all three. This sets them apart from the DTOs below, which are shaped for the JSON format. (In lesson 42, `Book` also becomes a JPA entity, mapped to a table.)
+
 ### Why each layer exists
 
 - **Web layer.** HTTP details (paths, query parameters, `ResponseEntity`, 201 versus 404) stay in one place. A controller method should be short: read the input, call the service, map the result.
