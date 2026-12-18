@@ -377,7 +377,7 @@ Jars always go to `build/libs/`, named `<project name>-<version>.jar`. Gradle al
 
 - **Maven** is the long-standing default in enterprise Java and in most Spring tutorials and books. Its XML is verbose but rigid, so Maven projects all look alike.
 - **Gradle** is what Android Studio builds with, and common in large multi-module builds (Spring Boot's own source code is built with Gradle), where up-to-date checks and the build cache save a lot of time. The freedom of a script also means two Gradle builds can look very different.
-- **Spring Initializr** offers both: "Gradle - Groovy", "Gradle - Kotlin" and "Maven". Part 3 of this course (lesson 32 on) uses Maven; everything above maps across to a Gradle project.
+- **Spring Initializr** offers both: "Gradle - Groovy", "Gradle - Kotlin" and "Maven". Part 3 of this course uses Maven from lesson 33 on; everything above maps across to a Gradle project.
 
 ---
 

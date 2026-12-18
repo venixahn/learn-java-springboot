@@ -252,7 +252,7 @@ The `Implementation-*` attributes give a program its own version number without 
 String version = Main.class.getPackage().getImplementationVersion();
 ```
 
-From `out/` there is no manifest, so every value is `null`; a program should be ready for that. The full example prints the version of the app and of its library, each from its own jar. Maven can fill these attributes from `pom.xml` (lesson 28), and Spring Boot prints the version in its start-up log line when it is present.
+From `out/` there is no manifest, so every value is `null`; a program should be ready for that. The full example prints the version of the app and of its library, each from its own jar. Maven can fill these attributes from `pom.xml` (lesson 36 shows them in a Spring Boot jar), and Spring Boot prints the version in its start-up log line when it is present.
 
 ## Modular jars, briefly
 
